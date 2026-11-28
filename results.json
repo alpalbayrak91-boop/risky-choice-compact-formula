@@ -1,0 +1,121 @@
+{
+ "note": "Aggregate numbers only. Keys: choices13k = 9,831 feedback, non-ambiguous problems; splits = 50 random 90/10 splits, seeds 0..49, numpy default_rng(seed).permutation, first 983 indices = test.",
+ "choices13k_50_splits": {
+  "full_model_internal_order": {
+   "sinama_ort": 0.009640353069532879,
+   "sh": 6.357663646485162e-05,
+   "min": 0.008452578684993065,
+   "max": 0.010571194574075682
+  },
+  "full_model_public_file_order": {
+   "ort": 0.009634393718617606,
+   "sh": 5.916378965728139e-05,
+   "min": 0.008799956966892227,
+   "max": 0.010665762813919337
+  },
+  "ablation_a_no_scale_normalisation": {
+   "sinama_ort": 0.014046629491171112,
+   "sh": 0.00010194985075210429,
+   "tam_ile_eslesmis_fark_ort": 0.004406276421638235,
+   "tam_ile_eslesmis_fark_sh": 6.772836545429183e-05
+  },
+  "ablation_c_no_sign_term": {
+   "sinama_ort": 0.009886099879571326,
+   "sh": 6.652468468084745e-05,
+   "tam_ile_eslesmis_fark_ort": 0.00024574681003844775,
+   "tam_ile_eslesmis_fark_sh": 1.7367797648874026e-05
+  },
+  "ablation_d_no_lottery_bias": {
+   "sinama_ort": 0.009921701923042474,
+   "sh": 6.309359222529547e-05,
+   "tam_ile_eslesmis_fark_ort": 0.00028134885350959476,
+   "tam_ile_eslesmis_fark_sh": 1.2682307262101972e-05
+  },
+  "ablation_b_no_win_term_earlier_run_cap400": {
+   "ort": 0.01100504403341972,
+   "sh": 6.727618976816335e-05
+  },
+  "ablation_e_no_probability_weighting_earlier_run_cap400": {
+   "ort": 0.01190211891943212,
+   "sh": 7.21881484476888e-05
+  },
+  "baseline_cpt_tk92_earlier_run_cap400": {
+   "ort": 0.020936833147332797,
+   "sh": 0.00012223336617279135
+  },
+  "baseline_beast_light_earlier_run_cap400": {
+   "ort": 0.020963736208616197,
+   "sh": 0.00012148579162557544
+  },
+  "noise_floor_mean_sd2_over_n": 0.006789,
+  "noise_floor_mean_sd2_over_n_minus_1": 0.007232
+ },
+ "parameters_search": {
+  "g": 0.6584864446218511,
+  "d": 0.7921010366410883,
+  "a": 0.7684843845294657,
+  "bsc": 0.9054999379896341,
+  "w_rdu": 2.5255804668176625,
+  "w_win": 0.5559475217081705,
+  "tau_s": 4.334568235872028,
+  "w_lot": 0.12963839740711164
+ },
+ "parameters_fit_on_9831": {
+  "a": 0.7689851285281077,
+  "bsc": 0.9062529207651187,
+  "d": 0.7871856530459375,
+  "g": 0.6592554416222672,
+  "tau_s": 4.190314258805451,
+  "w_lot": 0.12113259285620373,
+  "w_rdu": 2.492607776539483,
+  "w_win": 0.5649568991295177
+ },
+ "cpc18_transfer": {
+  "menus": 180,
+  "menus_A_not_lottery": 165,
+  "games": 182,
+  "trials_blocks2to5": 354400,
+  "subjects": 686,
+  "keys": "T1 = blocks 2-5 (feedback), T2 = blocks 1-5; mse_180 = menu-level MSE over 180 distinct menus; 182_oyun = per game id",
+  "this_formula_fit_9831": {
+   "T1_blok2_5_mse_180": 0.014500756246877008,
+   "T2_blok1_5_mse_180": 0.012767157621381319,
+   "T1_blok2_5_mse_165_LotNumA1": 0.014453047022805714,
+   "T2_blok1_5_mse_165_LotNumA1": 0.012562894601770874,
+   "T1_mse_182_oyun": 0.014748333885805022,
+   "T1_brier_trial": 0.19490446612605553,
+   "T1_logloss_trial": 0.5682964704139023
+  },
+  "this_formula_search_values": {
+   "T1_blok2_5_mse_180": 0.014497799726815143,
+   "T2_blok1_5_mse_180": 0.012731829422483163,
+   "T1_blok2_5_mse_165_LotNumA1": 0.014452067375443366,
+   "T2_blok1_5_mse_165_LotNumA1": 0.012530475510972965,
+   "T1_mse_182_oyun": 0.014755931875688293,
+   "T1_brier_trial": 0.1949182770232899,
+   "T1_logloss_trial": 0.5682517931366701
+  },
+  "cpt_tk92_fit_9831": {
+   "T1_blok2_5_mse_180": 0.0324254271155275,
+   "T2_blok1_5_mse_180": 0.0290636149406323,
+   "T1_blok2_5_mse_165_LotNumA1": 0.033239506551905315,
+   "T2_blok1_5_mse_165_LotNumA1": 0.029659670724779773,
+   "T1_mse_182_oyun": 0.032498960407835405,
+   "T1_brier_trial": 0.21200750087258288,
+   "T1_logloss_trial": 0.613603663101137
+  },
+  "beast_light_fit_9831": {
+   "T1_blok2_5_mse_180": 0.03255127500569291,
+   "T2_blok1_5_mse_180": 0.02923598047986018,
+   "T1_blok2_5_mse_165_LotNumA1": 0.033467601927346664,
+   "T2_blok1_5_mse_165_LotNumA1": 0.029824848133303855,
+   "T1_mse_182_oyun": 0.03258040547182759,
+   "T1_brier_trial": 0.212275048412899,
+   "T1_logloss_trial": 0.6141281168770739
+  },
+  "constant_0.5": {
+   "T1_blok2_5": 0.07203022150765953,
+   "T2_blok1_5": 0.06822903215460813
+  }
+ }
+}
