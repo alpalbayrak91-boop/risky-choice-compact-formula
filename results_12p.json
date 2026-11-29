@@ -1,0 +1,154 @@
+{
+ "note": "Aggregate numbers for the second formula (12 parameters). Produced by reproduce_12p.py (choices13k_50splits from the stored log; cpc18_numpy_rerun from a fresh run) and by the search's expression interpreter (cpc18_interpreter, source files listed in README).",
+ "choices13k_50_splits_single_start_protocol": {
+  "p12": {
+   "n_splits": 50,
+   "mean_test_mse": 0.009126975618731444,
+   "se": 5.326938731917124e-05,
+   "mean_train_mse": 0.009106659128496918,
+   "min": 0.008336594040530982,
+   "max": 0.010034264217844632
+  },
+  "p8": {
+   "n_splits": 50,
+   "mean_test_mse": 0.009634394088572197,
+   "se": 5.916383415818753e-05,
+   "mean_train_mse": 0.009628577546746547,
+   "min": 0.008799963044899873,
+   "max": 0.010665762932329906
+  },
+  "paired_p8_minus_p12": {
+   "n_splits": 50,
+   "mean": 0.0005074184698407528,
+   "se": 2.9356194114815393e-05,
+   "p12_better_in": 50,
+   "median": 0.0005108152176007347
+  }
+ },
+ "cpc18_interpreter_run_29Nov2026": {
+  "p12_fit_on_9831": {
+   "T1_180": 0.014178748230697301,
+   "T2_180": 0.012325296929191218,
+   "T1_165_Asimple": 0.014090538362255727,
+   "T2_165_Asimple": 0.01205904195807974,
+   "T1_15_Alottery": 0.015149056783554583
+  },
+  "p12_search_values_no_refit": {
+   "T1_180": 0.01427479984929661,
+   "T2_180": 0.012404932505272843,
+   "T1_165_Asimple": 0.014212884359128595,
+   "T2_165_Asimple": 0.012162261088978088,
+   "T1_15_Alottery": 0.014955870241144791
+  },
+  "p12_params_fit_on_9831": {
+   "d": 0.8288054330921617,
+   "d2": 0.8188141465118188,
+   "ap": 0.602727278255464,
+   "lam": 6.116903071816804,
+   "su": 5.395143733328614,
+   "weq": 0.1848644819222192,
+   "c1": 0.8353893381504888,
+   "c2": 0.11894016168069169,
+   "bsc": 0.8353905063925525,
+   "gl": 0.11090519385312794,
+   "w_win": 0.46036096382848113,
+   "kn": -0.1551019483875814
+  },
+  "p12_train_mse_9831": 0.009107432267425669,
+  "p8_fit_on_9831_literal_treatment_of_A_lottery_menus": {
+   "T1_180": 0.014904307098644057,
+   "T2_180": 0.013066155401397047,
+   "T1_165_Asimple": 0.014453043966468782,
+   "T2_165_Asimple": 0.012562893347488651,
+   "T1_15_Alottery": 0.01986820155257209
+  },
+  "keys": "T1 = blocks 2-5 target, T2 = blocks 1-5; _180 all menus, _165_Asimple menus where A is not a lottery, _15_Alottery the 15 menus where A is a lottery"
+ },
+ "cpc18_numpy_rerun_reproduce_12p": {
+  "n_menus": 180,
+  "n_menus_A_lottery": 15,
+  "p8": {
+   "train_mse_9831": 0.009628274117301317,
+   "params_fit_on_9831": {
+    "g": 0.659255554073001,
+    "d": 0.7871853103580035,
+    "a": 0.768985138367,
+    "bsc": 0.9062525809426479,
+    "w_rdu": 2.492605500535511,
+    "w_win": 0.5649568898129157,
+    "tau_s": 4.190302851028821,
+    "w_lot": 0.12113204834610247
+   },
+   "menu_mse_blocks2to5_all180": 0.014500761809699518,
+   "menu_mse_blocks1to5_all180": 0.012767163143495923,
+   "menu_mse_blocks2to5_165_A_not_lottery": 0.014453053614021496,
+   "menu_mse_blocks1to5_165_A_not_lottery": 0.01256290107731054,
+   "menu_mse_blocks2to5_15_A_lottery": 0.015025551962157761
+  },
+  "p12": {
+   "train_mse_9831": 0.009107432440498392,
+   "params_fit_on_9831": {
+    "d": 0.8287942837410763,
+    "d2": 0.8188055408912687,
+    "ap": 0.6027067112876779,
+    "lam": 6.131768354019815,
+    "su": 5.408250264982983,
+    "weq": 0.18484418515181178,
+    "c1": 0.8353905349703429,
+    "c2": 0.11892587975543635,
+    "bsc": 0.8355119070664876,
+    "gl": 0.11091621679553704,
+    "w_win": 0.46032331133374593,
+    "kn": -0.15509753777596055
+   },
+   "menu_mse_blocks2to5_all180": 0.014178220963770891,
+   "menu_mse_blocks1to5_all180": 0.012324796074855518,
+   "menu_mse_blocks2to5_165_A_not_lottery": 0.014089911637349094,
+   "menu_mse_blocks1to5_165_A_not_lottery": 0.0120584521173363,
+   "menu_mse_blocks2to5_15_A_lottery": 0.01514962355441066
+  },
+  "paired_bootstrap_p8_minus_p12_blocks2to5_all180": {
+   "mean": 0.00032254084592862637,
+   "ci95": [
+    -0.0010228876334669771,
+    0.0016381439299906677
+   ],
+   "menus_p12_closer": 85,
+   "n_menus": 180
+  },
+  "paired_bootstrap_p8_minus_p12_blocks2to5_165_A_not_lottery": {
+   "mean": 0.00036314197667240174,
+   "ci95": [
+    -0.0009793682029735594,
+    0.0016801002420777692
+   ],
+   "menus_p12_closer": 78,
+   "n_menus": 165
+  }
+ },
+ "reproduction_check_first_3_splits_numpy_vs_stored_log": {
+  "p12_test_mse_numpy": [
+   0.008492508356528818,
+   0.009223352732080964,
+   0.009460416843714755
+  ]
+ },
+ "same_search_family_other_candidate": {
+  "candidate2_50_splits_mean_test_mse": 0.009231971536416706,
+  "candidate2_se": 5.6826316814297305e-05,
+  "candidate3_cpc18_fit_on_9831": {
+   "T1_180": 0.014158843827507416,
+   "T2_180": 0.012217082378424839,
+   "T1_165_Asimple": 0.014125552578233273,
+   "T2_165_Asimple": 0.012000706920462914,
+   "T1_15_Alottery": 0.014525047569522994
+  },
+  "candidate2_cpc18_fit_on_9831": {
+   "T1_180": 0.014646257914426973,
+   "T2_180": 0.012768297518616174,
+   "T1_165_Asimple": 0.014565761320456396,
+   "T2_165_Asimple": 0.012502147856419121,
+   "T1_15_Alottery": 0.015531720448103333
+  }
+ }
+}

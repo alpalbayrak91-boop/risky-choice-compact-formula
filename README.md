@@ -230,6 +230,140 @@ above.
 - `results.json`: aggregate numbers reported above.
 - `LICENSE`: MIT, for the code in this repository (not for the data sets, which are not included).
 
+## 11. Second formula (12 parameters)
+
+Status: addition of 29 November 2026. Not peer reviewed. This section adds a second formula next to the 8-parameter
+formula of Sections 2-10; nothing above was changed. As above, no claim of novelty or of being best is made. Numbers
+come from `results/choices13k_50splits_8p_vs_12p.jsonl`, `results_12p.json` and `reproduce_12p.py`.
+
+### 11.1 Definition
+
+Same notation as Section 2 (B has outcomes x_j with probabilities p_j; A pays H_A with probability p_A, else L_A;
+N_B is the number of outcomes of the generator lottery in B, `LotNum_B`). For an option X with n_X distinct outcomes, the
+signed power is `spow(a, b) = sign(a) |a|^b` (0 for a = 0). Decision weights, utility, scale and value:
+
+```math
+\pi^X_j = \operatorname{spow}\big(P(X \ge x_j), \delta_1\big) - \operatorname{spow}\big(P(X > x_j), \delta_2\big) + \frac{\varepsilon}{n_X},
+\qquad u(x) = s(x)\,\operatorname{sign}(x)\,|x|^{\alpha},\quad s(x) = \sigma \text{ if } x \ge 0,\ \lambda \text{ otherwise}
+```
+
+```math
+q = c_1 p_A + c_2, \qquad S = \sum_j \pi^B_j \big[\, b_j + q\,(a_j - b_j) \,\big], \quad a_j = |u(x_j) - u(H_A)|,\ b_j = |u(x_j) - u(L_A)|
+```
+
+```math
+V_X = \frac{\sum_j \pi^X_j\, u(x_j)}{S^{\beta}} + \frac{\kappa}{n_X}, \qquad
+E = w_{\text{win}} \sum_j p_j^{\delta_2}\big[\, s^L_j + q\,(s^H_j - s^L_j) \,\big],\quad s^H_j = \operatorname{sign}(x_j - H_A),\ s^L_j = \operatorname{sign}(x_j - L_A)
+```
+
+```math
+P(\text{choose } B) = \sigma_{\text{logistic}}\!\left(\frac{V_B - V_A}{N_B^{\,\gamma}} + E\right)
+```
+
+A division by a denominator below 1e-9 gives 0; z is clipped to [-50, 50]. The decision weights are not normalised to
+sum to 1. S and E are computed from B's distribution and the generator entries (H_A, p_A, L_A); for the 15 CPC18
+menus where A is a lottery they use the generator parameters as written (no extension was designed for them), while V_A
+uses A's full distribution. The formula contains no other fitted constants (the verifier counted 12 parameters).
+
+| symbol | code name | role | search value | fit on 9,831 |
+|---|---|---|---|---|
+| delta_1 | d | exponent on P(X >= x_j) | 0.8140451 | 0.82879 |
+| delta_2 | d2 | exponent on P(X > x_j) and on p_j in E | 0.8045896 | 0.81881 |
+| alpha | ap | utility exponent | 0.6025299 | 0.60271 |
+| lambda | lam | scale of losses | 6.6038902 | 6.13177 |
+| sigma | su | scale of gains | 5.644662 | 5.40825 |
+| epsilon | weq | equal-weight term, epsilon / n_X | 0.1856903 | 0.18484 |
+| c_1 | c1 | slope of mixing weight q in p_A | 0.8455196 | 0.83539 |
+| c_2 | c2 | intercept of mixing weight q | 0.107755 | 0.11893 |
+| beta | bsc | exponent of the scale S | 0.8367681 | 0.83551 |
+| gamma | gl | temperature exponent of N_B | 0.1164891 | 0.11092 |
+| w_win | w_win | weight of the win term E | 0.4555746 | 0.46032 |
+| kappa | kn | precision term, kappa / n_X | -0.1475962 | -0.15510 |
+
+"Fit on 9,831" values are from the numpy re-run (`results_12p.json`, key `cpc18_numpy_rerun_reproduce_12p`); the
+interpreter run gave the same values within about 0.3 %.
+
+### 11.2 choices13k, 50 splits
+
+Same 50 splits as `fit_eval.py` (seeds 0..49, public file order, 983 test problems). Fitting procedure for BOTH rows
+below: one start at the model's search values, up to two rounds of L-BFGS-B (1,200 evaluations each); see the header of
+`reproduce_12p.py`. This differs from Section 3 (no extra starts, no Nelder-Mead polish).
+
+| model | parameters | mean test MSE | SE over splits | mean train MSE |
+|---|---|---|---|---|
+| 8-parameter formula (Section 2), this procedure | 8 | 0.009634 | 0.000059 | 0.009629 |
+| second formula | 12 | 0.009127 | 0.000053 | 0.009107 |
+
+Paired difference (8-parameter minus 12-parameter, per split): +0.000507, paired SE 0.000029 (t about 17); the
+12-parameter formula has the lower test MSE on 50 of 50 splits (median difference 0.000511). The 8-parameter mean under
+this procedure (0.009634) equals the public-order figure of Section 4. Train-test gap: 0.000020 (12 parameters) and
+0.000006 (8 parameters). Range of split test MSE: 0.00834-0.01003 (12 parameters). Noise floor: 0.0068 (Section 4).
+
+Component removal, 3 splits only (seeds 0-2; run with the search's expression interpreter, NOT reproduced by
+`reproduce_12p.py`; no SE): full formula 0.009059; kappa set to 0: 0.009111 (+0.000052); epsilon and kappa both set to 0:
+0.010682 (+0.001623). The equal-weight term epsilon / n_X carries most of the gain over a plain power-weighted RDU in
+this family; the other components were not ablated.
+
+Comparison with Section 5 (same protocol class, numbers there are copied, not re-verified here): 0.009127 is below the
+gradient-boosted trees with combined features (0.00957) and above BEAST-GB (0.00843). Fitting procedures and splits
+differ across sources, so only differences much larger than the SE are informative.
+
+### 11.3 Transfer to CPC18 (frozen parameters)
+
+Set-up as in Section 6 (fit on 9,831, freeze, menu-level MSE on the 180 risk menus; target: blocks 2-5, alternative
+blocks 1-5). The 8-parameter row uses the extension of Section 2 for the 15 menus where A is a lottery; the 12-parameter
+row uses the literal treatment described in 11.1.
+
+| model | blocks 2-5, 180 menus | blocks 1-5, 180 menus | blocks 2-5, 165 menus (A not a lottery) | blocks 2-5, 15 menus (A a lottery) |
+|---|---|---|---|---|
+| second formula, fit on 9,831 | 0.01418 | 0.01233 | 0.01409 | 0.01515 |
+| second formula, search values (no re-fit) | 0.01428 | 0.01241 | 0.01421 | 0.01496 |
+| 8-parameter formula, fit on 9,831 | 0.01450 | 0.01277 | 0.01445 | 0.01503 |
+
+Paired bootstrap over menus (new computation in `reproduce_12p.py`, seed 0, 4,000 resamples; blocks 2-5): mean
+squared-error difference (8-parameter minus 12-parameter) +0.00032 on 180 menus, 95 % interval [-0.00102, 0.00164], the
+12-parameter formula is closer on 85 of 180 menus; on the 165 menus: +0.00036, [-0.00098, 0.00168], 78 of 165. The
+CPC18 advantage is therefore not distinguishable from zero at this sample size, and on the 15 menus where A is a lottery
+the 12-parameter formula is not better (0.01515 versus 0.01503). Treating those 15 menus literally for the 8-parameter
+formula as well gives 0.01490 for the 180 menus (interpreter run, `results_12p.json`), so the 180-menu comparison
+depends on that choice; the 165-menu column does not. Rule gating (Seror, Table 5) is 0.0148 on the 180 menus.
+
+### 11.4 Limits specific to this formula
+
+- The formula was the best-scoring submission of the search (as of 28 November 2026) on a held-out set of 2,949
+  problems that is a subset of the 9,831 used for the splits, and it was picked among several 12-parameter submissions
+  of the same search. The 50-split number is therefore not free of selection (Section 7 applies). Another submission
+  of the same search has 50-split test MSE 0.009232 (SE 0.000057), and on CPC18 (blocks 2-5, 180 menus) a third one has
+  0.01416, marginally below 0.01418 here; this formula is not the unique best on every measure.
+- Single-start fits: 2 of 50 splits used about 2,400 evaluations (two full rounds), the others stopped earlier; whether every
+  fit reached its optimum was not checked (no multi-start), unlike the 8-parameter fits of Section 3.
+- The 1/n_X terms depend on the number of distinct outcomes, which in choices13k is set by the problem generator; the
+  readings "equal weight" and "precision" are labels, not tested mechanisms.
+- Parameters were chosen on aggregate choice shares; no individual-level or out-of-lab test.
+- CPC18 is one data set of 180 menus (see the bootstrap above).
+
+### 11.5 How it was found and AI use
+
+Found by the same fleet of LLM agents and verifier as in Section 8 (structure and starting values as submitted; the
+verifier counted 12 parameters). It was then re-implemented independently in plain numpy by Claude (Anthropic): on all
+9,831 problems the numpy code and the search's expression interpreter agree to 2e-15 in predicted probability, and
+the 3 splits and the CPC18 fit re-run with this code reproduce the stored interpreter numbers (split test MSE to
+about 2e-7, CPC18 menu MSE to 1e-6). This section, the test file and `reproduce_12p.py` were prepared with Claude Code;
+the repository owner is responsible for the content.
+
+### 11.6 Reproduce and test
+
+```
+python -m unittest discover -s tests         # accuracy tests, no network
+python reproduce_12p.py --from-log results/choices13k_50splits_8p_vs_12p.jsonl   # summarise stored per-split log (seconds)
+python reproduce_12p.py --splits 3           # quick re-fit check (about 6 minutes)
+python reproduce_12p.py                      # full: 50 splits x 2 models + CPC18 (about one hour, single thread)
+```
+
+Files added: `model12.py` (the formula), `reproduce_12p.py`, `tests/test_model12.py`, `results_12p.json`,
+`results/choices13k_50splits_8p_vs_12p.jsonl` (per-split test and train MSE and fitted parameters; 8-parameter rows
+named `p8`, second formula `p12`).
+
 ## References
 
 - Peterson, J. C., Bourgin, D. D., Agrawal, M., Reichman, D., & Griffiths, T. L. (2021). Using large-scale
