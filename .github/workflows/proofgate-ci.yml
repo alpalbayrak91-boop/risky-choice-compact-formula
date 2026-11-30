@@ -1,0 +1,45 @@
+name: ProofGate Portfolio CI
+
+on:
+  push:
+    branches: [main, "feat/**", "audit/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  proofgate-risky-choice-ci:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Risky Choice 12p Model Unittest Suite
+        run: python -W error::DeprecationWarning -m unittest discover -s tests -v
+      - name: Run ProofGate v2.7.2 Composite Action (AST + CWE-436 JSON/JSONL + Vendi + SARIF v2.1.0)
+        uses: alpalbayrak91-boop/proofgate@28e453ced2d4054084bc632c16b8de8f9e63e767
+        with:
+          mode: check-repo-ci
+          target: .
+          allow_network_imports: "true"
+          sarif_out: sarif-out/risky-choice-ci.sarif.json
+        env:
+          INPUT_MODE: check-repo-ci
+          INPUT_TARGET: .
+          INPUT_ALLOW_NETWORK_IMPORTS: "true"
+          INPUT_SARIF_OUT: sarif-out/risky-choice-ci.sarif.json
+      - name: Upload OASIS SARIF v2.1.0 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: risky-choice-proofgate-sarif
+          path: sarif-out/*.sarif.json
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: sarif-out/risky-choice-ci.sarif.json
+          category: proofgate-risky-choice-ci
