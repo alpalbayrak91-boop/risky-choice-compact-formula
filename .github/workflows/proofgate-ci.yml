@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install scientific runtime dependency (numpy)
+        run: python -m pip install --quiet numpy
       - name: Run Risky Choice 12p Model Unittest Suite
         run: python -W error::DeprecationWarning -m unittest discover -s tests -v
       - name: Run ProofGate v2.7.2 Composite Action (AST + CWE-436 JSON/JSONL + Vendi + SARIF v2.1.0)
