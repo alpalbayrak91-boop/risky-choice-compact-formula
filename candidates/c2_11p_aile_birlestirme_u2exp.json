@@ -1,0 +1,198 @@
+{
+ "ad": "aile_birlestirme_rdu_beast_u2exp_utill1_invn_v1",
+ "aciklama": "RDU (P^d) ve BEAST esit agirliklandirmasini (weq/n) kazanc/kayip asimetrik uslu fayda (ap,an), fayda-uzayi L1^bsc olcekleme, RDU+BEAST agirlikli ikili kazanma avantaji ve 1/n kesinlik/sonuc-sayisi etkisiyle tek birlesik formulde birlestirir.",
+ "parametreler": {
+  "d": 0.813672,
+  "ap": 0.582825,
+  "an": 0.623628,
+  "weq": 0.180927,
+  "c1": 0.870766,
+  "c2": 0.086755,
+  "bsc": 0.832963,
+  "t0": 0.80869378,
+  "w_win": 0.450111,
+  "kn": -0.11578392,
+  "b0": -0.067948
+ },
+ "fonksiyonlar": {
+  "u": {
+   "argumanlar": [
+    "v"
+   ],
+   "govde": [
+    "ifpos",
+    "v",
+    [
+     "pow",
+     "v",
+     "ap"
+    ],
+    [
+     "pow",
+     "v",
+     "an"
+    ]
+   ]
+  },
+  "wb": {
+   "argumanlar": [
+    "P1",
+    "P2",
+    "nn"
+   ],
+   "govde": [
+    "add",
+    [
+     "sub",
+     [
+      "pow",
+      "P1",
+      "d"
+     ],
+     [
+      "pow",
+      "P2",
+      "d"
+     ]
+    ],
+    [
+     "div",
+     "weq",
+     "nn"
+    ]
+   ]
+  },
+  "m": {
+   "argumanlar": [
+    "a1",
+    "b1"
+   ],
+   "govde": [
+    "add",
+    "b1",
+    [
+     "mul",
+     [
+      "add",
+      [
+       "mul",
+       "c1",
+       "pHa"
+      ],
+      "c2"
+     ],
+     [
+      "sub",
+      "a1",
+      "b1"
+     ]
+    ]
+   ]
+  }
+ },
+ "deger": [
+  "add",
+  [
+   "div",
+   [
+    "wsum",
+    [
+     "@wb",
+     "Pge",
+     "Pgt",
+     "n"
+    ],
+    [
+     "@u",
+     "x"
+    ]
+   ],
+   [
+    "pow",
+    [
+     "wsum",
+     [
+      "@wb",
+      "PgeB",
+      "PgtB",
+      "nB"
+     ],
+     [
+      "@m",
+      [
+       "abs",
+       [
+        "sub",
+        [
+         "@u",
+         "xB"
+        ],
+        [
+         "@u",
+         "Ha"
+        ]
+       ]
+      ],
+      [
+       "abs",
+       [
+        "sub",
+        [
+         "@u",
+         "xB"
+        ],
+        [
+         "@u",
+         "La"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "bsc"
+   ]
+  ],
+  [
+   "div",
+   "kn",
+   "n"
+  ]
+ ],
+ "ek": [
+  "mul",
+  "w_win",
+  [
+   "wsum",
+   [
+    "@wb",
+    "PgeB",
+    "PgtB",
+    "nB"
+   ],
+   [
+    "@m",
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "Ha"
+     ]
+    ],
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "La"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "secim": {
+  "sicaklik": "t0",
+  "sapma": "b0"
+ },
+ "egitim_hatasi": 0.009212
+}

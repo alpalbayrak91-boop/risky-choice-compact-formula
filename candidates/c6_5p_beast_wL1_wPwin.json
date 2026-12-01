@@ -1,0 +1,129 @@
+{
+ "ad": "beast_wL1_wPwin_51d_5p",
+ "aciklama": "5-parametreli BEAST fayda / BEAST-L1^b + BEAST-agirlikli Pwin (51 dugum, 5 parametre).",
+ "parametreler": {
+  "weq": 0.221418,
+  "a": 0.704729,
+  "b": 0.747016,
+  "ww": 0.408466,
+  "tau": 0.461164
+ },
+ "fonksiyonlar": {
+  "mx": {
+   "argumanlar": [
+    "a1",
+    "b1"
+   ],
+   "govde": [
+    "add",
+    "b1",
+    [
+     "mul",
+     "pHa",
+     [
+      "sub",
+      "a1",
+      "b1"
+     ]
+    ]
+   ]
+  },
+  "wb": {
+   "argumanlar": [
+    "pv",
+    "nv"
+   ],
+   "govde": [
+    "add",
+    "pv",
+    [
+     "div",
+     "weq",
+     "nv"
+    ]
+   ]
+  }
+ },
+ "deger": [
+  "div",
+  [
+   "wsum",
+   [
+    "@wb",
+    "p",
+    "n"
+   ],
+   [
+    "pow",
+    "x",
+    "a"
+   ]
+  ],
+  [
+   "pow",
+   [
+    "wsum",
+    [
+     "@wb",
+     "pB",
+     "nB"
+    ],
+    [
+     "@mx",
+     [
+      "abs",
+      [
+       "sub",
+       "xB",
+       "Ha"
+      ]
+     ],
+     [
+      "abs",
+      [
+       "sub",
+       "xB",
+       "La"
+      ]
+     ]
+    ]
+   ],
+   "b"
+  ]
+ ],
+ "ek": [
+  "mul",
+  "ww",
+  [
+   "wsum",
+   [
+    "@wb",
+    "pB",
+    "nB"
+   ],
+   [
+    "@mx",
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "Ha"
+     ]
+    ],
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "La"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "secim": {
+  "sicaklik": "tau"
+ },
+ "egitim_hatasi": 0.010228
+}

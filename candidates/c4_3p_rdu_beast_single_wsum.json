@@ -1,0 +1,133 @@
+{
+ "ad": "rdu_beast_single_wsum_54d_3p",
+ "aciklama": "3-parametreli (d, weq, a; ww=weq, tau=0.5 serbest sabit) tek-wsum RDU (Pge^d-Pgt^d) + BEAST (weq/n) + olcek-normlu fayda pow(x/L1, a) + Pwin (54 dugum, 3 parametre).",
+ "parametreler": {
+  "d": 0.8940895,
+  "weq": 0.2090555,
+  "a": 0.6720893
+ },
+ "fonksiyonlar": {
+  "mx": {
+   "argumanlar": [
+    "a1",
+    "b1"
+   ],
+   "govde": [
+    "add",
+    "b1",
+    [
+     "mul",
+     "pHa",
+     [
+      "sub",
+      "a1",
+      "b1"
+     ]
+    ]
+   ]
+  },
+  "wb": {
+   "argumanlar": [
+    "P1",
+    "P2",
+    "nn"
+   ],
+   "govde": [
+    "add",
+    [
+     "sub",
+     [
+      "pow",
+      "P1",
+      "d"
+     ],
+     [
+      "pow",
+      "P2",
+      "d"
+     ]
+    ],
+    [
+     "div",
+     "weq",
+     "nn"
+    ]
+   ]
+  }
+ },
+ "deger": [
+  "wsum",
+  [
+   "@wb",
+   "Pge",
+   "Pgt",
+   "n"
+  ],
+  [
+   "add",
+   [
+    "pow",
+    [
+     "div",
+     "x",
+     [
+      "wsum",
+      [
+       "@wb",
+       "PgeB",
+       "PgtB",
+       "nB"
+      ],
+      [
+       "@mx",
+       [
+        "abs",
+        [
+         "sub",
+         "xB",
+         "Ha"
+        ]
+       ],
+       [
+        "abs",
+        [
+         "sub",
+         "xB",
+         "La"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "a"
+   ],
+   [
+    "mul",
+    "weq",
+    [
+     "@mx",
+     [
+      "sign",
+      [
+       "sub",
+       "x",
+       "Ha"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "sub",
+       "x",
+       "La"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "secim": {
+  "sicaklik": 0.5
+ },
+ "egitim_hatasi": 0.009853
+}
