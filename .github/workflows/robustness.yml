@@ -16,7 +16,7 @@ on:
   pull_request:
 
 env:
-  NSHARDS: 60
+  NSHARDS: 30
 
 jobs:
   tests:
