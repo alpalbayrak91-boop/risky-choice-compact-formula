@@ -92,6 +92,23 @@ def main(a):
         tr_gap = [max(r["train_mse"] for r in by[(m, s)].values()) - min(r["train_mse"] for r in by[(m, s)].values()) for s in full]
         res["train_mse_spread_max_minus_min_per_split"] = {"median": float(np.median(tr_gap)) if tr_gap else None,
                                                            "max": float(np.max(tr_gap)) if tr_gap else None}
+        # how single fits relate to the best of the 11 starts: start 0 versus best, and what the non-optimal starts look like
+        ex0, nonopt_ex, nonopt_cap, nonopt_n, opt_cap, opt_n = [], [], 0, 0, 0, 0
+        for s in full:
+            st = by[(m, s)]
+            best = min(r["train_mse"] for r in st.values())
+            ex0.append(st[0]["train_mse"] - best)
+            for r in st.values():
+                capped = r["nfev"] >= 2300
+                if r["train_mse"] <= best + 1e-9:
+                    opt_n += 1; opt_cap += int(capped)
+                else:
+                    nonopt_n += 1; nonopt_cap += int(capped); nonopt_ex.append(r["train_mse"] - best)
+        res["start0_train_mse_excess_over_best_of_11"] = {"quantiles_0_25_50_75_100": [float(q) for q in np.quantile(ex0, [0, .25, .5, .75, 1])] if ex0 else None,
+                                                          "splits_where_start0_is_within_1e-9_of_best": int(sum(e <= 1e-9 for e in ex0))}
+        res["non_optimal_starts"] = {"count": nonopt_n, "share_that_used_at_least_2300_evaluations": (nonopt_cap / nonopt_n) if nonopt_n else None,
+                                     "train_mse_excess_quantiles_10_50_90_100": [float(q) for q in np.quantile(nonopt_ex, [.1, .5, .9, 1])] if nonopt_ex else None}
+        res["optimal_starts"] = {"count": opt_n, "share_that_used_at_least_2300_evaluations": (opt_cap / opt_n) if opt_n else None}
         # parameter spread among the starts that reach the best training MSE (tolerance 1e-8)
         names = list(best_all(by[(m, next(iter(full)))]) ["params"]) if full else []
         spread = {}
