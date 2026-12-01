@@ -154,7 +154,7 @@ splits themselves and the fitting procedures differ, so differences of the order
 | rule gating (12 rules, softmax gate) | interpretable mixture | 0.01168 | 50 x 90/10 | same | Seror, arXiv:2603.04105 (v3), Table 4 |
 | context-dependent network | neural | 0.01344 (0.0113 as quoted from Peterson et al.) | 50 x 90/10 | same | Seror, Table 4; Plonsky et al., arXiv:1904.06866 |
 | neural PT / CPT / EU | neural utility models | 0.02064 / 0.02145 / 0.02215 | 50 x 90/10 | same | Seror, arXiv:2603.04105 (v3), Table 4 |
-| best formula from LLM-guided symbolic regression | closed form, 10 constants | 0.0190 | 80/20 | different | Hong, Fan & Wang, arXiv:2606.10092, Appendix B, Table 5 |
+| best formula from LLM-guided symbolic regression | closed form, 10 constants | 0.0190 | split not stated in Appendix B (the 80/20 split is stated for the main experiment); 8,931 problems | different | Hong, Fan & Wang, arXiv:2606.10092, Appendix B, Table 5 |
 
 The noise floor (0.0068) bounds what any model can reach on this target.
 

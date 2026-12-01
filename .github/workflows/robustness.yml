@@ -37,11 +37,14 @@ jobs:
       full: ${{ steps.f.outputs.full }}
       shards: ${{ steps.f.outputs.shards }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - id: f
         env:
           EVENT: ${{ github.event_name }}
-          MSG: ${{ github.event.pull_request.head.commit.message || '' }}
         run: |
+          MSG="$(git log -1 --format=%B)"
           full=false
           if [ "$EVENT" = "workflow_dispatch" ]; then full=true; fi
           if [ "$EVENT" = "pull_request" ] && echo "$MSG" | grep -q '\[run-full\]'; then full=true; fi
@@ -49,7 +52,7 @@ jobs:
           echo "shards=$(python3 -c "print(list(range($NSHARDS)))")" >> "$GITHUB_OUTPUT"
 
   shard:
-    needs: [plan, tests]
+    needs: [plan]
     if: needs.plan.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
