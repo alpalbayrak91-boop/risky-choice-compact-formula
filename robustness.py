@@ -59,6 +59,11 @@ def subset(v, idx):
     return {k: v[k][idx] for k in LOT_KEYS + ONE_KEYS}
 
 
+def load_data(cache):
+    os.makedirs(cache, exist_ok=True)
+    return FE.load_c13k(cache)
+
+
 def split(seed, n):
     perm = np.random.default_rng(seed).permutation(n)
     return perm[N_TEST:], perm[:N_TEST]  # train, test
@@ -141,7 +146,7 @@ _G = {}
 
 
 def _init(cache):
-    _G["v"], _G["y"] = FE.load_c13k(cache)
+    _G["v"], _G["y"] = load_data(cache)
 
 
 def _job(args):
@@ -166,7 +171,7 @@ def cmd_run(a):
 
 
 def cmd_smoke(a):
-    v, y = FE.load_c13k(a.cache)
+    v, y = load_data(a.cache)
     for m in a.models.split(","):
         r = fit_one(m, 0, 0, v, y)
         print(m, r["train_mse"], r["test_mse"], r["nfev"], r["secs"], "s", flush=True)
@@ -183,7 +188,7 @@ def ids_and_hidden(cache):
 
 
 def cmd_check(a):
-    v, y = FE.load_c13k(a.cache)
+    v, y = load_data(a.cache)
     ids, tr, hid = ids_and_hidden(a.cache)
     reported = {"c1": 0.0090866, "c2": 0.009212, "c3": 0.009341, "c4": 0.009853, "c5": 0.010279, "c6": 0.010228,
                 "p8": None, "p12": None}
