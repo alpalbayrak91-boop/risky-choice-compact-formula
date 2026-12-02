@@ -154,7 +154,7 @@ splits themselves and the fitting procedures differ, so differences of the order
 | rule gating (12 rules, softmax gate) | interpretable mixture | 0.01168 | 50 x 90/10 | same | Seror, arXiv:2603.04105 (v3), Table 4 |
 | context-dependent network | neural | 0.01344 (0.0113 as quoted from Peterson et al.) | 50 x 90/10 | same | Seror, Table 4; Plonsky et al., arXiv:1904.06866 |
 | neural PT / CPT / EU | neural utility models | 0.02064 / 0.02145 / 0.02215 | 50 x 90/10 | same | Seror, arXiv:2603.04105 (v3), Table 4 |
-| best formula from LLM-guided symbolic regression | closed form, 10 constants | 0.0190 | 80/20 | different | Hong, Fan & Wang, arXiv:2606.10092, Appendix B, Table 5 |
+| best formula from LLM-guided symbolic regression | closed form, 10 constants | 0.0190 | split not stated in Appendix B (the 80/20 split is stated for the main experiment); 8,931 problems | different | Hong, Fan & Wang, arXiv:2606.10092, Appendix B, Table 5 |
 
 The noise floor (0.0068) bounds what any model can reach on this target.
 
@@ -364,6 +364,163 @@ Files added: `model12.py` (the formula), `reproduce_12p.py`, `tests/test_model12
 `results/choices13k_50splits_8p_vs_12p.jsonl` (per-split test and train MSE and fitted parameters; 8-parameter rows
 named `p8`, second formula `p12`).
 
+## 12. Robustness checks
+
+Status: addition of 2 December 2026. Not peer reviewed. Nothing above was changed except one cell of the Section 5 table
+(the protocol entry for Hong, Fan & Wang: Appendix B does not state a split; the 80/20 split is stated in the main text for
+the main experiment; Appendix B reports 8,931 problems). Numbers come from `results_robustness.json`, computed from the
+per-fit records in `results/robustness_all_fits.jsonl` (2,500 fits). The fits were run by this repository's workflow
+`.github/workflows/robustness.yml` (GitHub Actions run 46760872191, started manually, 30 shards of about 83 fits each). The workflow now runs only unit
+tests and a smoke fit on pull requests and the full matrix only on manual dispatch; to repeat the full run, execute `python robustness.py run --nshards 1 --procs N --out shards/all.jsonl`
+locally or on another machine (about 23 core-hours) and then `python robustness.py aggregate --in-dir shards`. `results_robustness.json` was produced by running `python robustness.py aggregate` on the downloaded
+shard files (the run's own aggregation job used an earlier version of `aggregate_robustness.py` without the convergence
+counts in 12.1). SHA-256: `results_robustness.json` 91f0c06784daad9d083b4f2ae6f264162a0a47d75811e35aec8459af68567dd5; `results/robustness_all_fits.jsonl` 158d3f21d15d88e2ede981e985490d14480f27a2af41364e4c3a4c02d4220ca0.
+
+Protocol: the same 50 splits as Sections 3 and 11.2; every fit uses the procedure of `reproduce_12p.py` (up to two rounds of
+L-BFGS-B, 1,200 evaluations each, finite-difference gradients). "Paired difference" is the mean over the 50 splits of
+[first model minus second model] in test MSE, with the split-to-split SE of that difference. The 50 random 90/10 splits are drawn from
+the same 9,831 problems and are not independent, so this SE and the t value built on it are optimistic. Where t values are given
+below, "NB t" uses the corrected resampled t-test of Nadeau and Bengio (2003): the variance of the mean difference is multiplied by
+(1/k + n_test/n_train) / (1/k) with k = 50 and n_test/n_train = 983/8,848 (a factor 6.6 in variance, 2.6 in SE).
+
+### 12.1 Multi-start fits (11 starts per model and split)
+
+Start 0 is the search value of the model; starts 1-10 multiply every free parameter by exp(s z), z standard normal
+(s = 0.3 for starts 1-5 and 0.6 for starts 6-10; signs are preserved). For each split the fit with the lowest training MSE
+of the 11 is used for the test MSE.
+
+| model | single start in Section 11.2 | start 0 re-run | best of 11 by training MSE | paired best of 11 minus Section 11.2 value |
+|---|---|---|---|---|
+| 12 parameters | 0.009127 (SE 0.000053) | 0.009127 (SE 0.000053) | 0.009127 (SE 0.000053) | +0.00000013 (SE 0.00000010) |
+| 8 parameters | 0.009634 (SE 0.000059) | 0.009634 (SE 0.000059) | 0.009634 (SE 0.000059) | -0.0000000004 (SE 0.0000000005) |
+
+More digits for the 12-parameter formula: Section 11.2 0.0091270, start 0 re-run 0.0091268, best of 11 0.0091271. The mean
+test MSE of 0.009127 therefore does not change with multiple starts. The paired difference 8 parameters minus 12
+parameters with best-of-11 fits is +0.000507 (SE 0.000029), the 12-parameter formula is lower on 50 of 50 splits; t = 17.3 with the split SE, 6.8 with the Nadeau-Bengio correction.
+
+Whether the starts reach the best training loss (tolerance on the training MSE; 11 starts x 50 splits = 550 fits per model):
+
+| model | starts within 1e-9 of the split's best | within 1e-7 | within 1e-5 | splits in which all 11 starts agree (1e-9) |
+|---|---|---|---|---|
+| 12 parameters | 31 % (169 of 550) | 51 % | 59 % | 0 of 50 |
+| 8 parameters | 99 % (546 of 550) | 99 % | 99 % | 46 of 50 |
+
+For the 12-parameter formula the search-value start (start 0) is within 1e-9 of the best training MSE in 21 of 50 splits; its
+training MSE exceeds the best of the 11 by a median 4e-9 and at most 1.4e-7. The 381 starts that did not reach the best
+have a median excess training MSE of 0.0030 (90th percentile 0.019); 38 % of them stopped at the evaluation cap
+(at least 2,300 evaluations), so local minima cannot be told apart from slow convergence in this run. A single random start
+of the 12-parameter formula, taken alone, gives a mean test MSE of 0.0141 over the 500 random-start fits (maximum 0.044); the
+8-parameter formula gives 0.00974 (maximum 0.028; 4 of 500 fits stopped at a clearly worse point).
+
+Parameter spread (12 parameters). Among the starts that reach the best training MSE of a split (within 1e-8), the parameters
+agree closely: the median over splits of (max - min) / |mean| is below 0.5 % for every parameter (largest: gain and loss scales
+0.49 % and 0.48 %; kappa 0.16 %, c_2 0.13 %). Across splits the parameters vary more: relative SD 6.5 % (sigma), 6.3 % (lambda),
+3.8 % (c_2), 3.4 % (kappa), 2.6 % (gamma), at most 1.4 % for the others. Across all 11 starts, including those that stopped
+elsewhere, the median relative range is 36 % (beta) to 231 % (c_2) per split. Per-parameter numbers are in
+`results_robustness.json` (`T1_multistart`, `parameter_spread`). For the 8-parameter formula the relative range among all starts
+of a split is below 0.01 % for every parameter.
+
+### 12.2 Other formulas from the same search (fewer than 12 parameters)
+
+Six leaderboard formulas were implemented in numpy (`candidates.py`; the submitted JSON expressions are in `candidates/`).
+Each numpy version reproduces the training MSE reported with its submission (70 % subset of the 9,831 problems, seed
+20261128) to within 3e-7 (`results/check_candidates.json`) and the predictions of the search's interpreter to 2e-16 on 8
+problems (`tests/test_candidates.py`). The parameter counts are those of the search's verifier; the two smallest
+formulas also contain a free constant (0.5) that the verifier does not count. Each candidate was fitted from its submitted
+values (one start) on the same 50 splits; the reference is the 12-parameter formula with start 0 (paired difference is the same
+to within 4e-7 against the best-of-11 fits).
+
+| formula | parameters | mean test MSE | SE | paired difference to 12 parameters | paired SE | splits lower than 12 parameters | t (split SE) | NB t |
+|---|---|---|---|---|---|---|---|---|
+| 12-parameter formula (Section 11) | 12 | 0.009127 | 0.000053 | - | - | - | - | - |
+| leaderboard rank 1 (`c1`) | 10 | 0.009101 | 0.000050 | -0.000025 | 0.000009 | 29 of 50 | -2.8 | -1.1 |
+| leaderboard rank 9 (`c2`), other lineage | 11 | 0.009216 | 0.000054 | +0.000089 | 0.000012 | 5 of 50 | 7.5 | 2.9 |
+| leaderboard rank 14 (`c3`), win term on the side of option A | 10 | 0.009301 | 0.000059 | +0.000174 | 0.000011 | 1 of 50 | 15.6 | 6.1 |
+
+With the Nadeau-Bengio correction the paired t value of the 8-parameter formula against the 12-parameter formula (Section 12.1) is 17.3 -> 6.8
+(corrected SE 0.000075). For `c1` it is -2.8 -> -1.1 (corrected SE 0.000023): the 10-parameter leaderboard formula and the 12-parameter formula are
+not distinguishable in this data, and "29 of 50 splits" is close to a coin flip. For `c2` it is 7.5 -> 2.9 and for `c3` 15.6 -> 6.1.
+
+Selection gap. The search scored each submission without re-fitting on a hidden set of 2,949 problems (30 % of the 9,831; the
+split is reproducible from the public file, `robustness.py check`). Recomputed there at the submitted parameters: `c1` 0.009061,
+`c2` 0.009170, `c3` 0.009234, 12 parameters 0.009090, 8 parameters 0.009566. The 50-split mean minus this hidden MSE is
++0.000040 (`c1`), +0.000046 (`c2`), +0.000067 (`c3`), +0.000037 (12 parameters), +0.000068 (8 parameters); that is 0.4 to 0.7 percent
+of the MSE and 0.7 to 1.3 times the SE of a 50-split mean. This gap compares fixed submitted parameters on one subset with re-fitted
+parameters on random splits; it is not a clean measure of selection inflation, because all 50 test sets are drawn from the same
+9,831 problems on which the structures were searched and chosen (Section 7). A measurement on data the search never saw is
+available only for CPC18 (Section 6 and 11.3); it was not repeated for the candidates here.
+
+### 12.3 Removing one component of the 12-parameter formula
+
+Each variant fixes one parameter at a value (or ties two parameters) and re-fits the remaining ones from two starts (the search
+values and one random start, s = 0.3; the better of the two by training MSE is used). Paired difference = variant minus the full
+formula's best-of-11 fit (the difference is within 1e-6 of the one against start 0).
+
+| removed | variant | free parameters | mean test MSE | SE | paired difference | paired SE | splits where variant is lower | evaluation limit reached (of 50) |
+|---|---|---|---|---|---|---|---|---|
+| none | full formula | 12 | 0.009127 | 0.000053 | - | - | - | - |
+| scale normalisation | beta = 0 | 11 | 0.018823 | 0.000375 | +0.009696 | 0.000369 | 0 | 47 |
+| utility curvature | alpha = 1 | 11 | 0.013870 | 0.000088 | +0.004743 | 0.000061 | 0 | 19 |
+| equal-weight term | epsilon = 0 | 11 | 0.010864 | 0.000061 | +0.001737 | 0.000040 | 0 | 50 |
+| neither 1/n_X term | epsilon = kappa = 0 | 10 | 0.010850 | 0.000062 | +0.001723 | 0.000041 | 0 | 50 |
+| no dependence on n_X or LotNum_B | epsilon = kappa = gamma = 0 | 9 | 0.010954 | 0.000064 | +0.001827 | 0.000042 | 0 | 47 |
+| win term | w_win = 0 | 11 | 0.010207 | 0.000062 | +0.001080 | 0.000028 | 0 | 21 |
+| mixing weight q depends on p_A | c_1 = 0 | 11 | 0.010014 | 0.000069 | +0.000887 | 0.000028 | 0 | 14 |
+| temperature N_B^gamma | gamma = 0 | 11 | 0.009243 | 0.000056 | +0.000115 | 0.000008 | 0 | 15 |
+| precision term | kappa = 0 | 11 | 0.009192 | 0.000054 | +0.000065 | 0.000007 | 6 | 4 |
+| loss/gain scale asymmetry | lambda = sigma | 11 | 0.009152 | 0.000054 | +0.000025 | 0.000006 | 13 | 0 |
+| different exponents on P(X >= x), P(X > x) | delta_2 = delta_1 | 11 | 0.009160 | 0.000054 | +0.000033 | 0.000006 | 12 | 0 |
+
+**All differences in this table are upper bounds.** Many of these fits stopped at the evaluation limit (2 rounds x 1,200 evaluations; column "evaluation limit reached" counts the selected fits with at least 2,300 evaluations, derived from the `nfev` field of `results/robustness_all_fits.jsonl`), so they are not converged optima, and a fully converged fit could shrink a difference. Differences between rows must not be ranked or compared: the variants are nested (the 11-parameter variant with epsilon = 0 has a training MSE worse than the 10-parameter variant with epsilon = kappa = 0 in 35 of 50 splits, which cannot happen at the optima), and unequal fractions of fits hit the limit. The statement that epsilon / n_X carries most of the gain below is therefore supported by the size of the difference (about 0.0017 against a training-MSE shortfall of fits that is much smaller), not proven.
+
+Caveats. The variants were fitted with two starts only; for beta = 0 the second start gave the lower training MSE in 24 of 50 splits
+and the split-to-split SE is large (47 of 50 selected fits hit the evaluation limit); the rows with epsilon = 0, epsilon = kappa = 0, epsilon = kappa = gamma = 0 and beta = 0 are the ones where more than half of all fits hit the limit. Removing a parameter by fixing it also changes the scale on which the other parameters act
+(for example sigma and lambda against beta), so a difference measures the loss with all other parameters re-fitted, not the
+component's isolated "contribution".
+
+Reading for the LotNum / LotShape question. The 12-parameter formula has no lottery-shape term; its dependence on the outcome
+count enters through epsilon / n_X, kappa / n_X (n_X: distinct outcomes) and N_B^gamma (LotNum_B). Removing all three costs +0.001827
+(SE 0.000042); almost all of this is epsilon / n_X (+0.001737). The loss is of the same size on the test problems where B is not a
+multi-outcome lottery (LotNum_B = 1, n_X is 1 or 2: +0.001785) as where it is (+0.001876), and the variants without epsilon behave alike
+in both groups. So the term is not only a correction for multi-outcome lotteries; with n_X equal to 1 or 2 it also separates a sure
+outcome from a two-outcome gamble. That the generator ties n_X to its own settings in multi-outcome problems, and that this
+could be a data-set artefact rather than a behavioural regularity, was not tested here (it would need a data set built with a different
+generator, for example CPC18 with n_X varied independently, which this note does not have). The 8-parameter formula's lottery-shape
+bias (Section 4, row (d): +0.000281, SE 0.000013) was not re-run here.
+
+### 12.4 Parameters and test MSE
+
+Mean test MSE over the 50 splits (SE over splits). The 8- and 12-parameter rows use the best of 11 starts, the others one start at
+the submitted values. Figure: `results/complexity_accuracy.png`.
+
+| formula | parameters | mean test MSE | SE |
+|---|---|---|---|
+| leaderboard (`c5`) | 2 (+ constant 0.5) | 0.010248 | 0.000067 |
+| leaderboard (`c4`) | 3 (+ constant 0.5) | 0.009834 | 0.000062 |
+| leaderboard (`c6`) | 5 | 0.010209 | 0.000067 |
+| 8-parameter formula (Section 2) | 8 | 0.009634 | 0.000059 |
+| leaderboard rank 1 (`c1`) | 10 | 0.009101 | 0.000050 |
+| leaderboard (`c3`) | 10 | 0.009301 | 0.000059 |
+| leaderboard (`c2`) | 11 | 0.009216 | 0.000054 |
+| 12-parameter formula (Section 11) | 12 | 0.009127 | 0.000053 |
+| baselines of Section 4, not re-run: CPT / 4-parameter BEAST-inspired mixture | 6 / 4 | 0.020937 / 0.020964 | 0.000122 / 0.000121 |
+
+The relation is not monotone: the 3-parameter formula `c4` (0.009834) is lower than the 5-parameter `c6` (0.010209), and the formulas
+with 10 to 12 parameters lie within 0.0002 of each other. The noise floor of Section 4 is 0.0068.
+
+### 12.5 Limits of these checks
+
+- Structures were searched and selected on the same 9,831 problems from which the splits are drawn (Section 7); none of 12.1-12.4
+  is an evaluation on unseen data.
+- Fits that did not reach the best training MSE (12.1) may be local minima or stopped by the evaluation cap; this was not separated.
+- Candidates were fitted from one start (their submitted values), the component-removal variants from two.
+- The six leaderboard formulas are a small selection of different lineages (ranks 1, 9, 14, 22, 26 and 27 of the leaderboard of 2 December 2026, ranked by hidden MSE rounded to four digits), not the whole table; `c2` and `c3` are not the best formulas of their lineages.
+
+Files added: `robustness.py` (work list, shards, check of the hidden-set recomputation), `aggregate_robustness.py`, `candidates.py`,
+`candidates/*.json`, `tests/test_candidates.py`, `tests/candidate_reference.json`, `results_robustness.json`,
+`results/robustness_all_fits.jsonl`, `results/check_candidates.json`, `results/complexity_accuracy.png`,
+`.github/workflows/robustness.yml`. This section and its code were prepared with Claude Code; the repository owner is responsible for the content.
+
 ## References
 
 - Peterson, J. C., Bourgin, D. D., Agrawal, M., Reichman, D., & Griffiths, T. L. (2021). Using large-scale
@@ -379,4 +536,5 @@ named `p8`, second formula `p12`).
 - Seror, A. (2026). A Random Rule Model. arXiv:2603.04105 (v3).
 - Shoshan, V., Hazan, T., & Plonsky, O. (2024). Decision. doi:10.1037/dec0000247
 - Hong, Fan & Wang (2026). Decision-Making under Combinatorial Risk. arXiv:2606.10092.
+- Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. Machine Learning 52, 239-281. doi:10.1023/A:1024068626366
 - Prelec, D. (1998). The probability weighting function. Econometrica 66(3), 497-527.

@@ -1,0 +1,110 @@
+{
+ "ad": "beast_single_wsum_45d_2p",
+ "aciklama": "2-parametreli (weq, a; tau=0.5 serbest sabit, ww=weq) tek-wsum olcek-degismez BEAST (p+weq/n) + pow(x/L1, a) + Pwin (45 dugum, 2 parametre).",
+ "parametreler": {
+  "weq": 0.1989593,
+  "a": 0.717073
+ },
+ "fonksiyonlar": {
+  "mx": {
+   "argumanlar": [
+    "a1",
+    "b1"
+   ],
+   "govde": [
+    "add",
+    "b1",
+    [
+     "mul",
+     "pHa",
+     [
+      "sub",
+      "a1",
+      "b1"
+     ]
+    ]
+   ]
+  }
+ },
+ "deger": [
+  "wsum",
+  [
+   "add",
+   "p",
+   [
+    "div",
+    "weq",
+    "n"
+   ]
+  ],
+  [
+   "add",
+   [
+    "pow",
+    [
+     "div",
+     "x",
+     [
+      "wsum",
+      [
+       "add",
+       "pB",
+       [
+        "div",
+        "weq",
+        "nB"
+       ]
+      ],
+      [
+       "@mx",
+       [
+        "abs",
+        [
+         "sub",
+         "xB",
+         "Ha"
+        ]
+       ],
+       [
+        "abs",
+        [
+         "sub",
+         "xB",
+         "La"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "a"
+   ],
+   [
+    "mul",
+    "weq",
+    [
+     "@mx",
+     [
+      "sign",
+      [
+       "sub",
+       "x",
+       "Ha"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "sub",
+       "x",
+       "La"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "secim": {
+  "sicaklik": 0.5
+ },
+ "egitim_hatasi": 0.010279
+}

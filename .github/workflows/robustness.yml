@@ -1,0 +1,80 @@
+name: robustness
+
+# Tests for this repository's software.
+#  - pull_request: unit tests plus a quick smoke fit (one split, one start, two formulas).
+#  - workflow_dispatch: additionally the full robustness matrix (manual, not repeated automatically).
+# Data (choices13k, Peterson et al., 2021; the repository has no licence file, see README Section 9) is downloaded at run
+# time by fit_eval.py and is not stored in this repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "work packages (T1 multi-start, T2 other formulas, T3 component removal, T4 small formulas)"
+        default: "T1,T2,T3,T4"
+  pull_request:
+
+env:
+  NSHARDS: 30
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas
+      - run: python -m unittest discover -s tests
+      - name: Quick smoke fit (one split, one start)
+        run: python robustness.py smoke --models c5,c1
+
+  shard:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas
+      - name: Run shard (time-boxed to 26 minutes)
+        run: |
+          python robustness.py run --tasks "${{ github.event.inputs.tasks || 'T1,T2,T3,T4' }}" \
+            --shard ${{ matrix.shard }} --nshards $NSHARDS --procs "$(nproc)" --budget-min 26 \
+            --cache cache --out shards/shard_${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shards/shard_${{ matrix.shard }}.jsonl
+
+  collect:
+    needs: [shard]
+    if: always() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas matplotlib
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - name: Combine
+        run: |
+          mkdir -p out
+          python robustness.py aggregate --in-dir shards --out out/results_robustness.json
+          cat shards/*.jsonl > out/all_fits.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robustness-results
+          path: out/

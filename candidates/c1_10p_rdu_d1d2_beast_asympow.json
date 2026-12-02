@@ -1,0 +1,199 @@
+{
+ "ad": "rdu_d1d2_beast_asympow_uL1_phapowap_pbd2_expinvlot_invn_79d_10p",
+ "aciklama": "79-dugum 10-parametre Lider Tablosu #1 esitlik bozucu kompakt model: u(v) olcek katsayisi su logaritmik sicaklik haritasi exp(ts/LotNumB) icine absorbe edilerek (-1 dugum, -1 parametre) ve pHa^c2 ussu kazancli deger ussu ap ile baglanarak (-1 parametre) 80d/12p siniri kirildi.",
+ "yazan": "hortazork@gmail.com",
+ "parametreler": {
+  "an": 0.6401589,
+  "ap": 0.5840071,
+  "bsc": 0.8178426,
+  "c1": 0.9378532,
+  "d": 0.8106908,
+  "d2": 0.7995591,
+  "kn": -0.1479498,
+  "ts": -0.2719934,
+  "w_win": 0.4681965,
+  "weq": 0.1903517
+ },
+ "fonksiyonlar": {
+  "wb": {
+   "argumanlar": [
+    "P1",
+    "P2",
+    "nn"
+   ],
+   "govde": [
+    "add",
+    [
+     "sub",
+     [
+      "pow",
+      "P1",
+      "d"
+     ],
+     [
+      "pow",
+      "P2",
+      "d2"
+     ]
+    ],
+    [
+     "div",
+     "weq",
+     "nn"
+    ]
+   ]
+  },
+  "u": {
+   "argumanlar": [
+    "v"
+   ],
+   "govde": [
+    "pow",
+    "v",
+    [
+     "ifpos",
+     "v",
+     "ap",
+     "an"
+    ]
+   ]
+  },
+  "m": {
+   "argumanlar": [
+    "a1",
+    "b1"
+   ],
+   "govde": [
+    "add",
+    "b1",
+    [
+     "mul",
+     [
+      "mul",
+      "c1",
+      [
+       "pow",
+       "pHa",
+       "ap"
+      ]
+     ],
+     [
+      "sub",
+      "a1",
+      "b1"
+     ]
+    ]
+   ]
+  }
+ },
+ "deger": [
+  "add",
+  [
+   "div",
+   [
+    "wsum",
+    [
+     "@wb",
+     "Pge",
+     "Pgt",
+     "n"
+    ],
+    [
+     "@u",
+     "x"
+    ]
+   ],
+   [
+    "pow",
+    [
+     "wsum",
+     [
+      "@wb",
+      "PgeB",
+      "PgtB",
+      "nB"
+     ],
+     [
+      "@m",
+      [
+       "abs",
+       [
+        "sub",
+        [
+         "@u",
+         "xB"
+        ],
+        [
+         "@u",
+         "Ha"
+        ]
+       ]
+      ],
+      [
+       "abs",
+       [
+        "sub",
+        [
+         "@u",
+         "xB"
+        ],
+        [
+         "@u",
+         "La"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "bsc"
+   ]
+  ],
+  [
+   "div",
+   "kn",
+   "n"
+  ]
+ ],
+ "ek": [
+  "mul",
+  "w_win",
+  [
+   "wsum",
+   [
+    "pow",
+    "pB",
+    "d2"
+   ],
+   [
+    "@m",
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "Ha"
+     ]
+    ],
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "La"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "secim": {
+  "sicaklik": [
+   "exp",
+   [
+    "div",
+    "ts",
+    "LotNumB"
+   ]
+  ]
+ },
+ "egitim_hatasi": 0.0090866
+}

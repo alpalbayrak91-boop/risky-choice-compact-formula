@@ -1,0 +1,198 @@
+{
+ "ad": "rdu_beast_asym_oznorm_pbgw_v3",
+ "aciklama": "Asimetrik sira-bagimli BEAST (Pge^d-Pgt^d2+weq/n) oz-normlu RDU (E_wt|uB-uA|^bsc) + pB^gw ikili kazanma avantaji",
+ "parametreler": {
+  "d": 0.7985477311445208,
+  "d2": 0.7959303005597637,
+  "weq": 0.20444020985429412,
+  "w1": 1.1586620380684196,
+  "p0": 0.007271473230174231,
+  "a": 0.5930543886303418,
+  "bsc": 0.8461939279607681,
+  "tau": 0.7738247841267742,
+  "k_win": -0.3571337459447993,
+  "gw": 0.8591029772652126
+ },
+ "fonksiyonlar": {
+  "wt": {
+   "argumanlar": [
+    "P1",
+    "P2",
+    "nn"
+   ],
+   "govde": [
+    "div",
+    [
+     "add",
+     [
+      "sub",
+      [
+       "pow",
+       "P1",
+       "d"
+      ],
+      [
+       "pow",
+       "P2",
+       "d2"
+      ]
+     ],
+     [
+      "div",
+      "weq",
+      "nn"
+     ]
+    ],
+    "w1"
+   ]
+  },
+  "u": {
+   "argumanlar": [
+    "v"
+   ],
+   "govde": [
+    "pow",
+    "v",
+    "a"
+   ]
+  },
+  "mix": {
+   "argumanlar": [
+    "w",
+    "a1",
+    "b1"
+   ],
+   "govde": [
+    "add",
+    "b1",
+    [
+     "mul",
+     "w",
+     [
+      "sub",
+      "a1",
+      "b1"
+     ]
+    ]
+   ]
+  }
+ },
+ "deger_A": [
+  "mul",
+  "k_win",
+  [
+   "wsum",
+   [
+    "pow",
+    "pB",
+    "gw"
+   ],
+   [
+    "@mix",
+    "pHa",
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "Ha"
+     ]
+    ],
+    [
+     "sign",
+     [
+      "sub",
+      "xB",
+      "La"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "deger_B": [
+  "div",
+  [
+   "sub",
+   [
+    "wsum",
+    [
+     "@wt",
+     "PgeB",
+     "PgtB",
+     "nB"
+    ],
+    [
+     "@u",
+     "xB"
+    ]
+   ],
+   [
+    "wsum",
+    [
+     "@wt",
+     "PgeA",
+     "PgtA",
+     "nA"
+    ],
+    [
+     "@u",
+     "xA"
+    ]
+   ]
+  ],
+  [
+   "pow",
+   [
+    "wsum",
+    [
+     "@wt",
+     "PgeB",
+     "PgtB",
+     "nB"
+    ],
+    [
+     "@mix",
+     [
+      "@wt",
+      "pHa",
+      "p0",
+      "nA"
+     ],
+     [
+      "abs",
+      [
+       "sub",
+       [
+        "@u",
+        "xB"
+       ],
+       [
+        "@u",
+        "Ha"
+       ]
+      ]
+     ],
+     [
+      "abs",
+      [
+       "sub",
+       [
+        "@u",
+        "xB"
+       ],
+       [
+        "@u",
+        "La"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "bsc"
+  ]
+ ],
+ "secim": {
+  "sicaklik": "tau"
+ },
+ "egitim_hatasi": 0.009341
+}
