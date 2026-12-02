@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "risky-choice-compact-formula: A 12-Parameter Compact Behavioral Formula for Human Risky Choice on choices13k and CPC18"
+message: "If you use this model or evaluation benchmark, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Alp
+    family-names: Albayrak
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+repository-code: "https://github.com/alpalbayrak91-boop/risky-choice-compact-formula"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-02"
+keywords:
+  - decision-theory
+  - risky-choice
+  - choices13k
+  - cpc18
+  - behavioral-economics
