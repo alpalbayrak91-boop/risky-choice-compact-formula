@@ -21,8 +21,11 @@ def paired(a, b):
         return None
     d = np.array([a[i] - b[i] for i in s])
     se = float(d.std(ddof=1) / np.sqrt(len(d))) if len(d) > 1 else None
+    # Nadeau-Bengio corrected resampled t-test: variance factor (1/k + n_test/n_train) instead of 1/k
+    se_nb = float(d.std(ddof=1) * np.sqrt(1.0 / len(d) + 983.0 / 8848.0)) if len(d) > 1 else None
     return {"n_splits": len(s), "mean_diff": float(d.mean()), "se": se,
-            "t": float(d.mean() / se) if se else None, "a_lower_in": int((d < 0).sum()), "median_diff": float(np.median(d))}
+            "t": float(d.mean() / se) if se else None,
+            "se_nadeau_bengio": se_nb, "t_nadeau_bengio": float(d.mean() / se_nb) if se_nb else None, "a_lower_in": int((d < 0).sum()), "median_diff": float(np.median(d))}
 
 
 def load(in_dir):
@@ -173,6 +176,10 @@ def main(a):
              "paired_minus_full_logged": paired(b, logged["p12"]),
              "start1_better_train_in": sum(1 for (mm, s), st in by.items() if mm == name and 1 in st and 0 in st and st[1]["train_mse"] < st[0]["train_mse"] - 1e-10),
              "n_free_params": next(iter(by[(name, s)].values()))["n_free"] if any(k[0] == name for k in by) else None}
+        sel = [best_all(st) for (mm, sd_), st in by.items() if mm == name]
+        allf = [r for (mm, sd_), st in by.items() if mm == name for r in st.values()]
+        e["evaluation_limit_reached"] = {"selected_fits": int(sum(r["nfev"] >= 2300 for r in sel)), "of": len(sel),
+                                         "share_of_all_fits": float(np.mean([r["nfev"] >= 2300 for r in allf]))}
         for grp in ("test_mse_lot", "test_mse_nolot"):
             g = series(name, best_all, grp); g0 = series("p12", best_all, grp) if base12 else {}
             e["paired_" + grp + "_minus_full_best_of_all"] = paired(g, g0)

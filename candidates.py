@@ -3,7 +3,7 @@
 
 Each function has the signature ``predict(v, th)`` of ``model12.predict`` (v: output of ``model.build_arrays``).
 The JSON files in ``candidates/`` are the submissions as scored by the search's verifier (expression language,
-parameters as submitted); ``tests/test_candidates.py`` and ``robustness.py hidden`` check these numpy versions
+parameters as submitted); ``tests/test_candidates.py`` and ``robustness.py check`` check these numpy versions
 against the training MSE reported with each submission.
 
 Conventions (as in the search's interpreter): ``spow(a, b) = sign(a) |a|^b``; protected division (denominator

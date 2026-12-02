@@ -1,9 +1,8 @@
 name: robustness
 
-# Reproduction and robustness checks for the 8- and 12-parameter formulas.
-#  - pull_request: unit tests plus one quick smoke fit; the full matrix runs only when the head commit message contains
-#    "[run-full]".
-#  - workflow_dispatch: unit tests plus the full matrix.
+# Tests for this repository's software.
+#  - pull_request: unit tests plus a quick smoke fit (one split, one start, two formulas).
+#  - workflow_dispatch: additionally the full robustness matrix (manual, not repeated automatically).
 # Data (choices13k, Peterson et al., 2021; the repository has no licence file, see README Section 9) is downloaded at run
 # time by fit_eval.py and is not stored in this repository.
 
@@ -29,38 +28,17 @@ jobs:
       - run: pip install numpy scipy pandas
       - run: python -m unittest discover -s tests
       - name: Quick smoke fit (one split, one start)
-        run: python robustness.py smoke --models p12,c1,c5
-
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      full: ${{ steps.f.outputs.full }}
-      shards: ${{ steps.f.outputs.shards }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - id: f
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          MSG="$(git log -1 --format=%B)"
-          full=false
-          if [ "$EVENT" = "workflow_dispatch" ]; then full=true; fi
-          if [ "$EVENT" = "pull_request" ] && echo "$MSG" | grep -q '\[run-full\]'; then full=true; fi
-          echo "full=$full" >> "$GITHUB_OUTPUT"
-          echo "shards=$(python3 -c "print(list(range($NSHARDS)))")" >> "$GITHUB_OUTPUT"
+        run: python robustness.py smoke --models c5,c1
 
   shard:
-    needs: [plan]
-    if: needs.plan.outputs.full == 'true'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
-        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -77,8 +55,8 @@ jobs:
           path: shards/shard_${{ matrix.shard }}.jsonl
 
   collect:
-    needs: [plan, shard]
-    if: always() && needs.plan.outputs.full == 'true'
+    needs: [shard]
+    if: always() && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

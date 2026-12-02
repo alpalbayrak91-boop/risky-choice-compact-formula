@@ -370,14 +370,18 @@ Status: addition of 2 December 2026. Not peer reviewed. Nothing above was change
 (the protocol entry for Hong, Fan & Wang: Appendix B does not state a split; the 80/20 split is stated in the main text for
 the main experiment; Appendix B reports 8,931 problems). Numbers come from `results_robustness.json`, computed from the
 per-fit records in `results/robustness_all_fits.jsonl` (2,500 fits). The fits were run by this repository's workflow
-`.github/workflows/robustness.yml` (GitHub Actions run 46760872191, 30 shards of about 83 fits each; the same code, `robustness.py`,
-can be run locally). `results_robustness.json` was produced by running `python robustness.py aggregate` on the downloaded
+`.github/workflows/robustness.yml` (GitHub Actions run 46760872191, started manually, 30 shards of about 83 fits each). The workflow now runs only unit
+tests and a smoke fit on pull requests and the full matrix only on manual dispatch; to repeat the full run, execute `python robustness.py run --nshards 1 --procs N --out shards/all.jsonl`
+locally or on another machine (about 23 core-hours) and then `python robustness.py aggregate --in-dir shards`. `results_robustness.json` was produced by running `python robustness.py aggregate` on the downloaded
 shard files (the run's own aggregation job used an earlier version of `aggregate_robustness.py` without the convergence
-counts in 12.1).
+counts in 12.1). SHA-256: `results_robustness.json` 91f0c06784daad9d083b4f2ae6f264162a0a47d75811e35aec8459af68567dd5; `results/robustness_all_fits.jsonl` 158d3f21d15d88e2ede981e985490d14480f27a2af41364e4c3a4c02d4220ca0.
 
 Protocol: the same 50 splits as Sections 3 and 11.2; every fit uses the procedure of `reproduce_12p.py` (up to two rounds of
 L-BFGS-B, 1,200 evaluations each, finite-difference gradients). "Paired difference" is the mean over the 50 splits of
-[first model minus second model] in test MSE, with the split-to-split SE of that difference.
+[first model minus second model] in test MSE, with the split-to-split SE of that difference. The 50 random 90/10 splits are drawn from
+the same 9,831 problems and are not independent, so this SE and the t value built on it are optimistic. Where t values are given
+below, "NB t" uses the corrected resampled t-test of Nadeau and Bengio (2003): the variance of the mean difference is multiplied by
+(1/k + n_test/n_train) / (1/k) with k = 50 and n_test/n_train = 983/8,848 (a factor 6.6 in variance, 2.6 in SE).
 
 ### 12.1 Multi-start fits (11 starts per model and split)
 
@@ -392,7 +396,7 @@ of the 11 is used for the test MSE.
 
 More digits for the 12-parameter formula: Section 11.2 0.0091270, start 0 re-run 0.0091268, best of 11 0.0091271. The mean
 test MSE of 0.009127 therefore does not change with multiple starts. The paired difference 8 parameters minus 12
-parameters with best-of-11 fits is +0.000507 (SE 0.000029), the 12-parameter formula is lower on 50 of 50 splits.
+parameters with best-of-11 fits is +0.000507 (SE 0.000029), the 12-parameter formula is lower on 50 of 50 splits; t = 17.3 with the split SE, 6.8 with the Nadeau-Bengio correction.
 
 Whether the starts reach the best training loss (tolerance on the training MSE; 11 starts x 50 splits = 550 fits per model):
 
@@ -426,12 +430,16 @@ formulas also contain a free constant (0.5) that the verifier does not count. Ea
 values (one start) on the same 50 splits; the reference is the 12-parameter formula with start 0 (paired difference is the same
 to within 4e-7 against the best-of-11 fits).
 
-| formula | parameters | mean test MSE | SE | paired difference to 12 parameters | paired SE | splits lower than 12 parameters |
-|---|---|---|---|---|---|---|
-| 12-parameter formula (Section 11) | 12 | 0.009127 | 0.000053 | - | - | - |
-| leaderboard #1 (`c1`) | 10 | 0.009101 | 0.000050 | -0.000025 | 0.000009 | 29 of 50 |
-| leaderboard, other lineage (`c2`) | 11 | 0.009216 | 0.000054 | +0.000089 | 0.000012 | 5 of 50 |
-| leaderboard, win term on the side of option A (`c3`) | 10 | 0.009301 | 0.000059 | +0.000174 | 0.000011 | 1 of 50 |
+| formula | parameters | mean test MSE | SE | paired difference to 12 parameters | paired SE | splits lower than 12 parameters | t (split SE) | NB t |
+|---|---|---|---|---|---|---|---|---|
+| 12-parameter formula (Section 11) | 12 | 0.009127 | 0.000053 | - | - | - | - | - |
+| leaderboard rank 1 (`c1`) | 10 | 0.009101 | 0.000050 | -0.000025 | 0.000009 | 29 of 50 | -2.8 | -1.1 |
+| leaderboard rank 9 (`c2`), other lineage | 11 | 0.009216 | 0.000054 | +0.000089 | 0.000012 | 5 of 50 | 7.5 | 2.9 |
+| leaderboard rank 14 (`c3`), win term on the side of option A | 10 | 0.009301 | 0.000059 | +0.000174 | 0.000011 | 1 of 50 | 15.6 | 6.1 |
+
+With the Nadeau-Bengio correction the paired t value of the 8-parameter formula against the 12-parameter formula (Section 12.1) is 17.3 -> 6.8
+(corrected SE 0.000075). For `c1` it is -2.8 -> -1.1 (corrected SE 0.000023): the 10-parameter leaderboard formula and the 12-parameter formula are
+not distinguishable in this data, and "29 of 50 splits" is close to a coin flip. For `c2` it is 7.5 -> 2.9 and for `c3` 15.6 -> 6.1.
 
 Selection gap. The search scored each submission without re-fitting on a hidden set of 2,949 problems (30 % of the 9,831; the
 split is reproducible from the public file, `robustness.py check`). Recomputed there at the submitted parameters: `c1` 0.009061,
@@ -448,24 +456,25 @@ Each variant fixes one parameter at a value (or ties two parameters) and re-fits
 values and one random start, s = 0.3; the better of the two by training MSE is used). Paired difference = variant minus the full
 formula's best-of-11 fit (the difference is within 1e-6 of the one against start 0).
 
-| removed | variant | free parameters | mean test MSE | SE | paired difference | paired SE | splits where variant is lower |
-|---|---|---|---|---|---|---|---|
-| none | full formula | 12 | 0.009127 | 0.000053 | - | - | - |
-| scale normalisation | beta = 0 | 11 | 0.018823 | 0.000375 | +0.009696 | 0.000369 | 0 |
-| utility curvature | alpha = 1 | 11 | 0.013870 | 0.000088 | +0.004743 | 0.000061 | 0 |
-| equal-weight term | epsilon = 0 | 11 | 0.010864 | 0.000061 | +0.001737 | 0.000040 | 0 |
-| neither 1/n_X term | epsilon = kappa = 0 | 10 | 0.010850 | 0.000062 | +0.001723 | 0.000041 | 0 |
-| no dependence on n_X or LotNum_B | epsilon = kappa = gamma = 0 | 9 | 0.010954 | 0.000064 | +0.001827 | 0.000042 | 0 |
-| win term | w_win = 0 | 11 | 0.010207 | 0.000062 | +0.001080 | 0.000028 | 0 |
-| mixing weight q depends on p_A | c_1 = 0 | 11 | 0.010014 | 0.000069 | +0.000887 | 0.000028 | 0 |
-| temperature N_B^gamma | gamma = 0 | 11 | 0.009243 | 0.000056 | +0.000115 | 0.000008 | 0 |
-| precision term | kappa = 0 | 11 | 0.009192 | 0.000054 | +0.000065 | 0.000007 | 6 |
-| loss/gain scale asymmetry | lambda = sigma | 11 | 0.009152 | 0.000054 | +0.000025 | 0.000006 | 13 |
-| different exponents on P(X >= x), P(X > x) | delta_2 = delta_1 | 11 | 0.009160 | 0.000054 | +0.000033 | 0.000006 | 12 |
+| removed | variant | free parameters | mean test MSE | SE | paired difference | paired SE | splits where variant is lower | evaluation limit reached (of 50) |
+|---|---|---|---|---|---|---|---|---|
+| none | full formula | 12 | 0.009127 | 0.000053 | - | - | - | - |
+| scale normalisation | beta = 0 | 11 | 0.018823 | 0.000375 | +0.009696 | 0.000369 | 0 | 47 |
+| utility curvature | alpha = 1 | 11 | 0.013870 | 0.000088 | +0.004743 | 0.000061 | 0 | 19 |
+| equal-weight term | epsilon = 0 | 11 | 0.010864 | 0.000061 | +0.001737 | 0.000040 | 0 | 50 |
+| neither 1/n_X term | epsilon = kappa = 0 | 10 | 0.010850 | 0.000062 | +0.001723 | 0.000041 | 0 | 50 |
+| no dependence on n_X or LotNum_B | epsilon = kappa = gamma = 0 | 9 | 0.010954 | 0.000064 | +0.001827 | 0.000042 | 0 | 47 |
+| win term | w_win = 0 | 11 | 0.010207 | 0.000062 | +0.001080 | 0.000028 | 0 | 21 |
+| mixing weight q depends on p_A | c_1 = 0 | 11 | 0.010014 | 0.000069 | +0.000887 | 0.000028 | 0 | 14 |
+| temperature N_B^gamma | gamma = 0 | 11 | 0.009243 | 0.000056 | +0.000115 | 0.000008 | 0 | 15 |
+| precision term | kappa = 0 | 11 | 0.009192 | 0.000054 | +0.000065 | 0.000007 | 6 | 4 |
+| loss/gain scale asymmetry | lambda = sigma | 11 | 0.009152 | 0.000054 | +0.000025 | 0.000006 | 13 | 0 |
+| different exponents on P(X >= x), P(X > x) | delta_2 = delta_1 | 11 | 0.009160 | 0.000054 | +0.000033 | 0.000006 | 12 | 0 |
+
+**All differences in this table are upper bounds.** Many of these fits stopped at the evaluation limit (2 rounds x 1,200 evaluations; column "evaluation limit reached" counts the selected fits with at least 2,300 evaluations, derived from the `nfev` field of `results/robustness_all_fits.jsonl`), so they are not converged optima, and a fully converged fit could shrink a difference. Differences between rows must not be ranked or compared: the variants are nested (the 11-parameter variant with epsilon = 0 has a training MSE worse than the 10-parameter variant with epsilon = kappa = 0 in 35 of 50 splits, which cannot happen at the optima), and unequal fractions of fits hit the limit. The statement that epsilon / n_X carries most of the gain below is therefore supported by the size of the difference (about 0.0017 against a training-MSE shortfall of fits that is much smaller), not proven.
 
 Caveats. The variants were fitted with two starts only; for beta = 0 the second start gave the lower training MSE in 24 of 50 splits
-and the split-to-split SE is large, so that row may be an incomplete fit (it is an upper bound on the loss from removing the
-component, not a converged measurement). Removing a parameter by fixing it also changes the scale on which the other parameters act
+and the split-to-split SE is large (47 of 50 selected fits hit the evaluation limit); the rows with epsilon = 0, epsilon = kappa = 0, epsilon = kappa = gamma = 0 and beta = 0 are the ones where more than half of all fits hit the limit. Removing a parameter by fixing it also changes the scale on which the other parameters act
 (for example sigma and lambda against beta), so a difference measures the loss with all other parameters re-fitted, not the
 component's isolated "contribution".
 
@@ -490,7 +499,7 @@ the submitted values. Figure: `results/complexity_accuracy.png`.
 | leaderboard (`c4`) | 3 (+ constant 0.5) | 0.009834 | 0.000062 |
 | leaderboard (`c6`) | 5 | 0.010209 | 0.000067 |
 | 8-parameter formula (Section 2) | 8 | 0.009634 | 0.000059 |
-| leaderboard #1 (`c1`) | 10 | 0.009101 | 0.000050 |
+| leaderboard rank 1 (`c1`) | 10 | 0.009101 | 0.000050 |
 | leaderboard (`c3`) | 10 | 0.009301 | 0.000059 |
 | leaderboard (`c2`) | 11 | 0.009216 | 0.000054 |
 | 12-parameter formula (Section 11) | 12 | 0.009127 | 0.000053 |
@@ -505,7 +514,7 @@ with 10 to 12 parameters lie within 0.0002 of each other. The noise floor of Sec
   is an evaluation on unseen data.
 - Fits that did not reach the best training MSE (12.1) may be local minima or stopped by the evaluation cap; this was not separated.
 - Candidates were fitted from one start (their submitted values), the component-removal variants from two.
-- The six leaderboard formulas are a small selection (the best of different lineages and three small formulas), not the whole table.
+- The six leaderboard formulas are a small selection of different lineages (ranks 1, 9, 14, 22, 26 and 27 of the leaderboard of 2 December 2026, ranked by hidden MSE rounded to four digits), not the whole table; `c2` and `c3` are not the best formulas of their lineages.
 
 Files added: `robustness.py` (work list, shards, check of the hidden-set recomputation), `aggregate_robustness.py`, `candidates.py`,
 `candidates/*.json`, `tests/test_candidates.py`, `tests/candidate_reference.json`, `results_robustness.json`,
@@ -527,4 +536,5 @@ Files added: `robustness.py` (work list, shards, check of the hidden-set recompu
 - Seror, A. (2026). A Random Rule Model. arXiv:2603.04105 (v3).
 - Shoshan, V., Hazan, T., & Plonsky, O. (2024). Decision. doi:10.1037/dec0000247
 - Hong, Fan & Wang (2026). Decision-Making under Combinatorial Risk. arXiv:2606.10092.
+- Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. Machine Learning 52, 239-281. doi:10.1023/A:1024068626366
 - Prelec, D. (1998). The probability weighting function. Econometrica 66(3), 497-527.

@@ -61,7 +61,9 @@ def subset(v, idx):
 
 def load_data(cache):
     os.makedirs(cache, exist_ok=True)
-    return FE.load_c13k(cache)
+    v, y = FE.load_c13k(cache)
+    assert len(y) == 9831, len(y)
+    return v, y
 
 
 def split(seed, n):
