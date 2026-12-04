@@ -538,3 +538,10 @@ Files added: `robustness.py` (work list, shards, check of the hidden-set recompu
 - Hong, Fan & Wang (2026). Decision-Making under Combinatorial Risk. arXiv:2606.10092.
 - Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. Machine Learning 52, 239-281. doi:10.1023/A:1024068626366
 - Prelec, D. (1998). The probability weighting function. Econometrica 66(3), 497-527.
+
+## Formal Scale-Absorption Certificate (`80 -> 79` Nodes & `Ha = La` Invariance)
+
+The Pure-Init Lean 4 certificate in [`formal/RiskyChoiceScaleAbsorptionSoundness.lean`](formal/RiskyChoiceScaleAbsorptionSoundness.lean) formalizes two structural properties of the compact risky-choice formula:
+
+1. **80-to-79 AST Node Scale-Absorption Reduction (`ast_node_reduction_80_to_79`, `tiebreaker_79d_10p_dominates_80d_12p`):** Absorbing the redundant scale factor reduces the expression graph from `80` nodes (`12` parameters) to `79` nodes (`10` or `11` parameters) at identical `mse4_bp = 91` (`0.009127`), strictly dominating the `80`-node formulation under lexicographic tie-breaking.
+2. **`Ha = La` Sure-Outcome Invariance (`beast_centered_sure_outcome_invariant`):** For any equal-outcome lottery (`a1 = b1 = a`, i.e., `Ha = La`), the centered BEAST term `beastCentered a a w scale` reduces identically to `scale * a` with zero dependence on the regret weight `w` (`0` `sorryAx`).
