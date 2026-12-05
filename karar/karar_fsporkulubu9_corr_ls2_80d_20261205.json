@@ -1,0 +1,237 @@
+[
+  {
+    "ad": "fsp_cpt_beast_uL1_c1phac2_corr_ls2_80d_11p",
+    "aciklama": "Kazanc/kayip sira-bagimli RDU/CPT karar agirliklari + BEAST (weq/n, u(pB)-uL1^bsc) + c1*pHa^c2 referans karisimi + Corr korelasyonu ve sifir-parametreli LotShapeB==2 carpiklik sapmasi (80 dugum, 11 parametre).",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "d": 0.82005066,
+      "d2": 0.80082678,
+      "ap": 0.59859958,
+      "weq": 0.12752272,
+      "bsc": 0.79407688,
+      "c1": 0.94677777,
+      "c2": 0.62729148,
+      "kn": -0.13056558,
+      "tau": 0.72467789,
+      "ww": 0.39564552,
+      "ks": 0.00322915
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": ["v"],
+        "govde": ["pow", "v", "ap"]
+      },
+      "m": {
+        "argumanlar": ["a1", "b1"],
+        "govde": ["add", "b1", ["mul", ["mul", "c1", ["pow", "pHa", "c2"]], ["sub", "a1", "b1"]]]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "add",
+            [
+              "sub",
+              ["pow", ["ifpos", "x", "Pge", "Ple"], "d"],
+              ["pow", ["ifpos", "x", "Pgt", "Plt"], "d2"]
+            ],
+            ["div", "weq", "n"]
+          ],
+          ["@u", "x"]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            ["@u", "pB"],
+            [
+              "@m",
+              ["abs", ["sub", ["@u", "xB"], ["@u", "Ha"]]],
+              ["abs", ["sub", ["@u", "xB"], ["@u", "La"]]]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      ["div", "kn", "n"]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        ["@u", "pB"],
+        [
+          "@m",
+          ["sign", ["sub", "xB", "Ha"]],
+          ["sign", ["sub", "xB", "La"]]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau",
+      "sapma": ["mul", "ks", ["sub", "Corr", ["log", ["sub", "LotShapeB", 2]]]]
+    },
+    "egitim_hatasi": 0.00917067
+  },
+  {
+    "ad": "fsp_cpt_beast_uL1_c1phaap_corr_ls2_80d_10p",
+    "aciklama": "10-parametreli tutumlu kazanc/kayip sira-bagimli RDU/CPT + BEAST u(pB)-uL1^bsc + c1*pHa^ap bagli us referans karisimi + Corr ve sifir-parametreli LotShapeB==2 sapmasi (80 dugum, 10 parametre).",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "d": 0.82412956,
+      "d2": 0.80495055,
+      "ap": 0.59973591,
+      "weq": 0.12848652,
+      "bsc": 0.79493585,
+      "c1": 0.94143329,
+      "kn": -0.13167111,
+      "tau": 0.72308634,
+      "ww": 0.39522455,
+      "ks": 0.00326523
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": ["v"],
+        "govde": ["pow", "v", "ap"]
+      },
+      "m": {
+        "argumanlar": ["a1", "b1"],
+        "govde": ["add", "b1", ["mul", ["mul", "c1", ["pow", "pHa", "ap"]], ["sub", "a1", "b1"]]]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "add",
+            [
+              "sub",
+              ["pow", ["ifpos", "x", "Pge", "Ple"], "d"],
+              ["pow", ["ifpos", "x", "Pgt", "Plt"], "d2"]
+            ],
+            ["div", "weq", "n"]
+          ],
+          ["@u", "x"]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            ["@u", "pB"],
+            [
+              "@m",
+              ["abs", ["sub", ["@u", "xB"], ["@u", "Ha"]]],
+              ["abs", ["sub", ["@u", "xB"], ["@u", "La"]]]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      ["div", "kn", "n"]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        ["@u", "pB"],
+        [
+          "@m",
+          ["sign", ["sub", "xB", "Ha"]],
+          ["sign", ["sub", "xB", "La"]]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau",
+      "sapma": ["mul", "ks", ["sub", "Corr", ["log", ["sub", "LotShapeB", 2]]]]
+    },
+    "egitim_hatasi": 0.0091726
+  },
+  {
+    "ad": "fsp_rdu_beast_uL1_cl_phac2_corrs_ls2_80d_11p",
+    "aciklama": "Saf asimetrik RDU (Pge^d - Pgt^d2) + BEAST (weq/n, pB+cl tabanli uL1^bsc) + pHa^c2 referans + acik Corr*sign(Hb-Ha) etkilesimi ve sifir-parametreli LotShapeB==2 carpiklik sapmasi (80 dugum, 11 parametre).",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "d": 0.88171635,
+      "d2": 0.86343603,
+      "ap": 0.62130077,
+      "an": 0.65778434,
+      "weq": 0.159808,
+      "cl": 0.03491089,
+      "bsc": 0.72402283,
+      "c2": 0.68343146,
+      "kn": -0.13092691,
+      "ww": 0.401071,
+      "ks": 0.0030926
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": ["v"],
+        "govde": ["pow", "v", ["ifpos", "v", "ap", "an"]]
+      },
+      "m": {
+        "argumanlar": ["a1", "b1"],
+        "govde": ["add", "b1", ["mul", ["pow", "pHa", "c2"], ["sub", "a1", "b1"]]]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          ["add", ["sub", ["pow", "Pge", "d"], ["pow", "Pgt", "d2"]], ["div", "weq", "n"]],
+          ["@u", "x"]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            ["add", "pB", "cl"],
+            [
+              "@m",
+              ["abs", ["sub", ["@u", "xB"], ["@u", "Ha"]]],
+              ["abs", ["sub", ["@u", "xB"], ["@u", "La"]]]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      ["div", "kn", "n"]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        ["@u", "pB"],
+        [
+          "@m",
+          ["sign", ["sub", "xB", "Ha"]],
+          ["sign", ["sub", "xB", "La"]]
+        ]
+      ]
+    ],
+    "secim": {
+      "sapma": [
+        "mul",
+        "ks",
+        [
+          "sub",
+          ["mul", "Corr", ["sign", ["sub", "Hb", "Ha"]]],
+          ["log", ["sub", "LotShapeB", 2]]
+        ]
+      ]
+    },
+    "egitim_hatasi": 0.00932781
+  }
+]
