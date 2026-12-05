@@ -1,0 +1,510 @@
+[
+  {
+    "ad": "fsp_rdu_d1d2_beast_uL1_phapowc2_pbd2_corr_80d_11p",
+    "aciklama": "80-dugum 11-parametre RDU (Pge^d-Pgt^d2) + BEAST wb-uL1^bsc + pHa^c2 referans agirligi + pB^d2 kazanma + exp(ts/LotNumB) + Corr korelasyon sapmasi.",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "an": 0.64425388,
+      "ap": 0.58559049,
+      "bsc": 0.80007821,
+      "c2": 0.68669283,
+      "d": 0.79767444,
+      "d2": 0.78661203,
+      "kn": -0.14086254,
+      "ts": -0.24126451,
+      "ww": 0.449944,
+      "weq": 0.17226956,
+      "kc": 0.01821254
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "P1",
+          "P2",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "P1",
+              "d"
+            ],
+            [
+              "pow",
+              "P2",
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          [
+            "ifpos",
+            "v",
+            "ap",
+            "an"
+          ]
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "pow",
+              "pHa",
+              "c2"
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            "Pge",
+            "Pgt",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "PgtB",
+              "nB"
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "d2"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ],
+      "sapma": [
+        "mul",
+        "kc",
+        "Corr"
+      ]
+    },
+    "egitim_hatasi": 0.00919715
+  },
+  {
+    "ad": "fsp_beast_xL1_asympow_pwin_45d_5p",
+    "aciklama": "45-dugum 5-parametre olcek-degismez BEAST (p+weq/n, pB+cl L1) + kazanc/kayip asimetrik fayda + ikili kazanma isareti.",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "weq": 0.20327155,
+      "cl": 0.03585469,
+      "ap": 0.72158142,
+      "an": 0.61344677,
+      "k": 0.42994631
+    },
+    "fonksiyonlar": {
+      "mx": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "mul",
+          "k",
+          [
+            "add",
+            "b1",
+            [
+              "mul",
+              "pHa",
+              [
+                "sub",
+                "a1",
+                "b1"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "weq",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "wsum",
+              [
+                "add",
+                "pB",
+                "cl"
+              ],
+              [
+                "@mx",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    "Ha"
+                  ]
+                ],
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "ifpos",
+            "x",
+            "ap",
+            "an"
+          ]
+        ],
+        [
+          "@mx",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "egitim_hatasi": 0.00997963
+  },
+  {
+    "ad": "fsp_menurange_rdu_uzero_corr_ls2_76d_12p",
+    "aciklama": "L1 capraz-fark bolmesi KULLANMAYAN Parducci/Soltani-Camerer menu-menzili (0.5 + u(max(Ha,Hb)) - u(min(La,Lb)))^bsc + RDU + asimetrik pismanlik + Corr/LotShapeB==2 ailesi.",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "an": 0.67102836,
+      "ap": 0.62634175,
+      "c0": 0.16708952,
+      "bsc": 0.6503403,
+      "c1": 0.91939803,
+      "d": 0.83678263,
+      "d2": 0.81322439,
+      "weq": 0.31791094,
+      "kn": -0.0866196,
+      "ts": -0.41963344,
+      "ww": 0.56999481,
+      "ks": 0.00135795
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          [
+            "sub",
+            "v",
+            "c0"
+          ],
+          [
+            "ifpos",
+            "v",
+            "ap",
+            "an"
+          ]
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "ap"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "add",
+            [
+              "sub",
+              [
+                "pow",
+                "Pge",
+                "d"
+              ],
+              [
+                "pow",
+                "Pgt",
+                "d2"
+              ]
+            ],
+            [
+              "div",
+              "weq",
+              "n"
+            ]
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "add",
+            0.5,
+            [
+              "sub",
+              [
+                "@u",
+                [
+                  "max",
+                  "Ha",
+                  "Hb"
+                ]
+              ],
+              [
+                "@u",
+                [
+                  "min",
+                  "La",
+                  "Lb"
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "d2"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ],
+      "sapma": [
+        "mul",
+        "ks",
+        [
+          "sub",
+          [
+            "mul",
+            10,
+            "Corr"
+          ],
+          [
+            "log",
+            [
+              "sub",
+              "LotShapeB",
+              2
+            ]
+          ]
+        ]
+      ]
+    },
+    "egitim_hatasi": 0.01072518
+  }
+]
