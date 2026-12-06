@@ -1,0 +1,456 @@
+[
+  {
+    "ad": "fsp_rdu_neoadd_uL1_corr_ls2_70d_8p",
+    "aciklama": "70-dugum 8-parametre tek-uslu RDU (Pge^d-Pgt^d+weq/n) + neo-additif alt-kesinlik (c1*pHa^ap) + BEAST tabanli (pB+cl) uL1^bsc yayilim bolmesi + u(pB) baskinlik isareti + Corr ve LotShapeB==2 yapisal sapmasi.",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "ap": 0.62987385,
+      "bsc": 0.73700744,
+      "c1": 0.95667692,
+      "cl": 0.03677789,
+      "d": 0.89986737,
+      "ww": 0.40630136,
+      "weq": 0.17258515,
+      "ks": 0.00382843
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "ap"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "div",
+      [
+        "wsum",
+        [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "Pge",
+              "d"
+            ],
+            [
+              "pow",
+              "Pgt",
+              "d"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "n"
+          ]
+        ],
+        [
+          "@u",
+          "x"
+        ]
+      ],
+      [
+        "pow",
+        [
+          "wsum",
+          [
+            "add",
+            "pB",
+            "cl"
+          ],
+          [
+            "@m",
+            [
+              "abs",
+              [
+                "sub",
+                [
+                  "@u",
+                  "xB"
+                ],
+                [
+                  "@u",
+                  "Ha"
+                ]
+              ]
+            ],
+            [
+              "abs",
+              [
+                "sub",
+                [
+                  "@u",
+                  "xB"
+                ],
+                [
+                  "@u",
+                  "La"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "bsc"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "@u",
+          "pB"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sapma": [
+        "mul",
+        "ks",
+        [
+          "sub",
+          "Corr",
+          [
+            "log",
+            [
+              "sub",
+              "LotShapeB",
+              2
+            ]
+          ]
+        ]
+      ]
+    },
+    "egitim_hatasi": 0.00939663
+  },
+  {
+    "ad": "fsp_rdu_neoadd_uL1_merged_60d_7p",
+    "aciklama": "60-dugum 7-parametre tek-wsum orta-kompakt RDU (Pge^d-Pgt^d+weq/n) + neo-additif alt-kesinlik (c1*pHa^ap) + BEAST (pB+cl) uL1^bsc + sira-agirlikli baskinlik isareti.",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "ap": 0.61138582,
+      "bsc": 0.74013464,
+      "c1": 0.8902122,
+      "cl": 0.04571846,
+      "d": 0.86962085,
+      "ww": 0.48918313,
+      "weq": 0.20780794
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "ap"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "wsum",
+      [
+        "add",
+        [
+          "sub",
+          [
+            "pow",
+            "Pge",
+            "d"
+          ],
+          [
+            "pow",
+            "Pgt",
+            "d"
+          ]
+        ],
+        [
+          "div",
+          "weq",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "div",
+          [
+            "@u",
+            "x"
+          ],
+          [
+            "pow",
+            [
+              "wsum",
+              [
+                "add",
+                "pB",
+                "cl"
+              ],
+              [
+                "@m",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    [
+                      "@u",
+                      "xB"
+                    ],
+                    [
+                      "@u",
+                      "Ha"
+                    ]
+                  ]
+                ],
+                [
+                  "abs",
+                  [
+                    "sub",
+                    [
+                      "@u",
+                      "xB"
+                    ],
+                    [
+                      "@u",
+                      "La"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "bsc"
+          ]
+        ],
+        [
+          "mul",
+          "ww",
+          [
+            "@m",
+            [
+              "sign",
+              [
+                "sub",
+                "x",
+                "Ha"
+              ]
+            ],
+            [
+              "sign",
+              [
+                "sub",
+                "x",
+                "La"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "egitim_hatasi": 0.00945151
+  },
+  {
+    "ad": "fsp_rdu_beast_xL1_tau_49d_6p",
+    "aciklama": "49-dugum 6-parametre ultra-kompakt olcek-degismez odeme-uzayi RDU (Pge^d-Pgt^d+weq/n) + BEAST (pB+cl) xL1 + baskinlik isareti + tau sicakligi.",
+    "yazan": "fsporkulubu9",
+    "parametreler": {
+      "d": 0.8832865,
+      "weq": 0.18802158,
+      "cl": 0.02919634,
+      "ap": 0.66683959,
+      "k": 0.42794744,
+      "tau": 0.94844937
+    },
+    "fonksiyonlar": {
+      "mx": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "mul",
+          "k",
+          [
+            "add",
+            "b1",
+            [
+              "mul",
+              "pHa",
+              [
+                "sub",
+                "a1",
+                "b1"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "wsum",
+      [
+        "add",
+        [
+          "sub",
+          [
+            "pow",
+            "Pge",
+            "d"
+          ],
+          [
+            "pow",
+            "Pgt",
+            "d"
+          ]
+        ],
+        [
+          "div",
+          "weq",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "wsum",
+              [
+                "add",
+                "pB",
+                "cl"
+              ],
+              [
+                "@mx",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    "Ha"
+                  ]
+                ],
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "ap"
+        ],
+        [
+          "@mx",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau"
+    },
+    "egitim_hatasi": 0.00972041
+  }
+]
