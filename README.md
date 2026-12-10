@@ -196,12 +196,48 @@ the formula for the 15 menus where A is a lottery, and the formula ignores the c
 
 ## 7. Limits
 
+### Frozen-transfer audit
+
+Run `python audit_transfer.py --cache cache --predictions cpc18_menus.csv` to reproduce the checks below.
+The script reads the eight full-data parameter values from `results.json`. The optional CSV contains the
+generator descriptors, correlation, observed feedback choice share, frozen prediction, and squared error for
+each menu. It can be joined to another model's predictions for a paired comparison.
+
+| CPC18 calibration menus (feedback blocks 2–5) | Menus | Mean squared error |
+|---|---:|---:|
+| All menus, replicating Section 6 | 180 | 0.014501 |
+| After excluding marginal payoff distributions also found in choices13k | 175 | 0.014716 |
+
+The sensitivity check matches the two marginal payoff distributions after merging equal outcomes and rounding
+probabilities to 12 decimal places. It allows A and B to switch positions and ignores correlation and the
+generator's encoding. Three menus matched in their original order and two matched after reversal. The
+overlap is in the choice problems. The CPC18 participants supplied new choice observations. The published
+rule-gating score of 0.0148 applies to all 180 menus. A comparison on the 175 would require scoring that model
+on those same menus.
+
+With parameters and observed choice shares held fixed, a percentile bootstrap over 180 equally weighted menus
+(20,000 resamples, seed 20261128) gives a 95% interval of **0.01199–0.01723** for the formula's MSE.
+This describes sensitivity to the menu mix under exchangeable menu sampling. It omits participant-sampling
+and fitting uncertainty. Estimating the uncertainty in the difference from rule-gating requires both models'
+predictions on the same menus.
+
+One diagnostic example is CPC18 game 30. Its two possible paired outcomes (A, B) were (0, 0) and (6, 8).
+Across the 2,500 feedback trials participants chose B 2,427 times (97.08%). The frozen prediction is 62.46%.
+The model computes its win cue from independent draws and therefore cannot distinguish payoff couplings when
+the marginals and other inputs stay fixed. This post hoc example motivates a joint-outcome term whose
+predictive value would need testing on separately reserved data.
+
+### Scope of the evidence
+
 - One training data set; the target is an aggregate choice share per problem, not individual behaviour.
 - The parameters returned by the search were chosen on a 70 % subset of the same 9,831 problems that the 50 splits
   draw from, so the formula's structure was selected with access to most of the data; re-fitting on each split
-  controls parameter values, not the choice of structure. The CPC18 test is the only evaluation on data the search
-  never saw.
-- CPC18 transfer is a single data set of 180 menus; no uncertainty interval is reported for it.
+  controls parameter values, not the choice of structure. Only the CPC18 evaluation uses choice responses
+  collected outside the search dataset. Repeated verifier scores could also inform formula selection even
+  when the held-out responses were hidden from agents.
+- CPC18 transfer uses a single calibration data set of 180 menus. The formula and rule-gating have numerically
+  close MSEs on this benchmark. Establishing non-inferiority would require a prespecified margin and a
+  comparison of paired errors.
 - Each component (Prelec weighting, power utility, payoff-difference scaling, probability-of-being-better, gain/loss
   sign cue) appears in earlier work (rank-dependent utility and Prelec weighting; decision field theory for
   difference-over-spread scaling; BEAST's regret and sign sampling tools). The combination in one closed formula is
