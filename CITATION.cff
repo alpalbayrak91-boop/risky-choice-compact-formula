@@ -10,6 +10,7 @@ authors:
 repository-code: "https://github.com/alpalbayrak91-boop/risky-choice-compact-formula"
 abstract: "An 8-parameter closed-form formula (and a 12-parameter second formula) for the aggregate share of choices for option B in binary risky-choice problems. Test MSE on choices13k (50 random 90/10 splits, re-fitted): 0.009640 (SE 0.000064) against 0.00843 for the black-box BEAST-GB under the same protocol, so about 14 percent higher error with eight interpretable parameters. Technical note and code; not peer reviewed."
 license: MIT
+doi: 10.5281/zenodo.25130729
 version: "1.0.0"
 date-released: "2026-12-12"
 keywords:

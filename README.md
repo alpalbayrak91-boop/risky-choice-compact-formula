@@ -1,5 +1,9 @@
 # A rank-dependent, scale-normalised formula for aggregate binary risky choice (technical note)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25130728.svg)](https://doi.org/10.5281/zenodo.25130728)
+
+Cite as: Albayrak, A. (2026). risky-choice-compact-formula, v1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25130729 (version DOI; the badge above is the concept DOI that always resolves to the latest version).
+
 **Author:** Alp Albayrak, Independent researcher, Istanbul, Türkiye (ORCID [0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)).
 **Version:** v1.0.0 (12 December 2026). Software and technical note; MIT licence.
 
