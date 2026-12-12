@@ -1,0 +1,21 @@
+{
+  "title": "risky-choice-compact-formula: compact closed-form models of aggregate risky choice on choices13k and CPC18",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "description": "<p>An 8-parameter closed-form formula (and a 12-parameter second formula) for the aggregate share of choices for option B in binary risky-choice problems (choices13k; transfer to CPC18). Test MSE on choices13k, 50 random 90/10 splits with re-fitting on each split: 0.009640 (SE 0.000064); an independent re-run of the repository's evaluation script gave 0.009634 (SE 0.000059). BEAST-GB (Plonsky et al., arXiv:1904.06866) reaches 0.00843 under the same protocol, so it is more accurate; this formula has about 14 percent higher error but only eight interpretable parameters. Includes code, stored results, tests and a technical note (README). Not peer reviewed.</p><p>The author initiated and directed the project, built and supervised the workflow of AI systems used, decided which results to release, and is responsible for the content; the AI systems contributed substantially to the search for formulas, to writing and running the programs, and to drafting the text.</p>",
+  "creators": [
+    {
+      "name": "Albayrak, Alp",
+      "affiliation": "Independent researcher, Istanbul, Türkiye",
+      "orcid": "0009-0008-9737-4477"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["decision-theory", "risky choice", "choices13k", "CPC18", "behavioral economics", "closed-form model"],
+  "access_right": "open",
+  "related_identifiers": [
+    {"identifier": "https://github.com/alpalbayrak91-boop/risky-choice-compact-formula", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "arXiv:1904.06866", "relation": "references", "scheme": "arxiv"}
+  ]
+}

@@ -1,6 +1,18 @@
 # A rank-dependent, scale-normalised formula for aggregate binary risky choice (technical note)
 
-Status: technical note, 28 November 2026. Not peer reviewed. Numbers below are taken from script outputs (see `results.json`).
+**Author:** Alp Albayrak, Independent researcher, Istanbul, Türkiye (ORCID [0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)).
+**Version:** v1.0.0 (12 December 2026). Software and technical note; MIT licence.
+
+**Summary, stated plainly.** An 8-parameter closed-form formula reaches a test MSE of 0.009640 (SE 0.000064) on choices13k
+(50 random 90/10 splits, re-fitted on each split). The best published model under the same protocol, BEAST-GB
+(a gradient-boosting model, Plonsky et al., arXiv:1904.06866), reaches 0.00843, so it is more accurate: this formula
+has about 14 % higher error (0.009640 / 0.00843 = 1.144). What this formula offers is not accuracy but size and
+readability: eight fitted numbers and one closed expression that can be read, differentiated and criticised, against a black
+box. The 12-parameter formula of Section 11 (0.00913 in the stored 50-split log) is also above BEAST-GB. The target is an
+aggregate choice share with a noise floor of about 0.0068, and the structure was chosen with access to most of the data (Section 7).
+Independent re-run for this release: 50 splits with `fit_eval.py`, mean test MSE 0.009634 (SE 0.000059), see Section 4.
+
+Status: technical note, 28 November 2026 (v1.0.0 release notes added 12 December 2026). Not peer reviewed. Numbers below are taken from script outputs (see `results.json`).
 Wording note: no claim of novelty or of being best is made here; the tables give numbers and state where the
 evaluation protocol is the same as, or different from, the cited work.
 
@@ -158,6 +170,12 @@ splits themselves and the fitting procedures differ, so differences of the order
 
 The noise floor (0.0068) bounds what any model can reach on this target.
 
+How this compares, without spin: BEAST-GB (0.00843) is better than this formula (0.009640) under the same protocol,
+by 0.00121 in MSE, i.e. this formula has about 14 % higher error. The two gradient-boosted tree rows (0.00957, 0.00997)
+are in the same range as this formula. The advantage claimed here is only parsimony and interpretability (8 parameters,
+one expression, versus a black box fed with many engineered features); it is not a claim of lower error. A difference of this
+size is many standard errors (SE about 0.00006), but the splits and fitting procedures of the cited works are not identical to ours.
+
 ## 6. Transfer to CPC18 (frozen parameters)
 
 Set-up follows Seror (arXiv:2603.04105, Section 7.7 and Table 5): fit on all 9,831 choices13k problems, freeze the
@@ -228,6 +246,7 @@ above.
 - `fit_eval.py`: downloads the data, runs the 50-split protocol (optionally a component removal with `--ablation`)
   and the CPC18 transfer (`--cpc18`).
 - `results.json`: aggregate numbers reported above.
+- `check_scale_invariance.py`: scale (gauge) check of the 12-parameter formula (Section 11.4).
 - `LICENSE`: MIT, for the code in this repository (not for the data sets, which are not included).
 
 ## 11. Second formula (12 parameters)
@@ -335,6 +354,16 @@ depends on that choice; the 165-menu column does not. Rule gating (Seror, Table 
   of the same search. The 50-split number is therefore not free of selection (Section 7 applies). Another submission
   of the same search has 50-split test MSE 0.009232 (SE 0.000057), and on CPC18 (blocks 2-5, 180 menus) a third one has
   0.01416, marginally below 0.01418 here; this formula is not the unique best on every measure.
+- Scale (gauge) check, added in v1.0.0 (`check_scale_invariance.py`). The two utility scales `su` and `lam` are not
+  separately identified in a useful sense: scaling both by c multiplies the first part of V by c^(1 - beta) and
+  changes nothing else, so the prediction depends on them only through rho = lam / su and kappa_u = su^(1 - beta)
+  (verified numerically: the logit of the first term at (su, lam) equals kappa_u times its value at (1, rho) to 5e-14 on
+  all 9,831 problems). Over the 50 stored re-fits, `su` has mean 5.41 and relative SD 6.3 %, `lam` mean 6.15 and
+  6.2 %, but rho = 1.1357 (SD 0.0091, 0.8 %) and kappa_u = 1.3199 (SD 0.0075, 0.6 %). On the single fit on all 9,831
+  problems the values are rho = 1.1338 and kappa_u = 1.3200. Reading: the loss-to-gain scale ratio (about 1.14, a
+  mild loss aversion in this utility scale, not the Tversky-Kahneman lambda of about 2.25) and the combined scale are stable; the absolute
+  size of `su` and `lam` taken alone should not be interpreted. This is an invariance of the parametrisation, not
+  evidence that the formula generalises.
 - Single-start fits: 2 of 50 splits used about 2,400 evaluations (two full rounds), the others stopped earlier; whether every
   fit reached its optimum was not checked (no multi-start), unlike the 8-parameter fits of Section 3.
 - The 1/n_X terms depend on the number of distinct outcomes, which in choices13k is set by the problem generator; the
@@ -520,6 +549,20 @@ Files added: `robustness.py` (work list, shards, check of the hidden-set recompu
 `candidates/*.json`, `tests/test_candidates.py`, `tests/candidate_reference.json`, `results_robustness.json`,
 `results/robustness_all_fits.jsonl`, `results/check_candidates.json`, `results/complexity_accuracy.png`,
 `.github/workflows/robustness.yml`. This section and its code were prepared with Claude Code; the repository owner is responsible for the content.
+
+## 13. Reproduction record and statement on authorship and AI use (v1.0.0)
+
+Reproduction for this release (12 December 2026): clean clone, choices13k downloaded from
+`github.com/jcpeterson/choices13k` (`c13k_selections.csv`, 9,831 problems after the filter), the protocol of `fit_eval.py`
+(50 splits, seeds 0-49, three starts per split) run on all 50 splits: mean test MSE 0.009634, SE 0.000059. This agrees with
+the 0.009634 (SE 0.000059) stated in Section 4 for the file-order splits and is within 0.000006 of the 0.009640 headline
+number measured on the earlier internal ordering. The CPC18 transfer, the 12-parameter 50-split numbers and the
+robustness tables were not re-run for this release; they are as stored.
+
+The author initiated and directed this project: he set its goals and priorities, built and supervised the workflow of AI
+systems used here, decided which results to release, and is responsible for the content. Within that workflow the AI
+systems contributed substantially to the search for formulas and arguments, to writing and running the programs, and to
+drafting the text.
 
 ## References
 

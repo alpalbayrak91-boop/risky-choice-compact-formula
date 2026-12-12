@@ -1,15 +1,17 @@
 cff-version: 1.2.0
-title: "risky-choice-compact-formula: A 12-Parameter Compact Behavioral Formula for Human Risky Choice on choices13k and CPC18"
-message: "If you use this model or evaluation benchmark, please cite it using the metadata from this file."
+title: "risky-choice-compact-formula: compact closed-form models of aggregate risky choice on choices13k and CPC18"
+message: "If you use this software or its results, please cite it using the metadata from this file."
 type: software
 authors:
   - given-names: Alp
     family-names: Albayrak
     orcid: "https://orcid.org/0009-0008-9737-4477"
+    affiliation: "Independent researcher, Istanbul, Türkiye"
 repository-code: "https://github.com/alpalbayrak91-boop/risky-choice-compact-formula"
+abstract: "An 8-parameter closed-form formula (and a 12-parameter second formula) for the aggregate share of choices for option B in binary risky-choice problems. Test MSE on choices13k (50 random 90/10 splits, re-fitted): 0.009640 (SE 0.000064) against 0.00843 for the black-box BEAST-GB under the same protocol, so about 14 percent higher error with eight interpretable parameters. Technical note and code; not peer reviewed."
 license: MIT
 version: "1.0.0"
-date-released: "2026-12-02"
+date-released: "2026-12-12"
 keywords:
   - decision-theory
   - risky-choice
