@@ -1,0 +1,586 @@
+[
+  {
+    "ad": "fsp_cpt_neoadd_decws_qc2_b0_80d_12p",
+    "aciklama": "Degerleme (weq/n) ile yayilim (ws/nB) esit-agirlik orneklemesini ayiran ve kazanma olasiligi egriligini neo-additif referans egriligine (q=c2) baglayan 80-dugum 12-parametre CPT-BEAST modeli",
+    "parametreler": {
+      "ap": 0.5879841056,
+      "bsc": 0.8265167866,
+      "c1": 0.9565452683,
+      "c2": 0.6823851098,
+      "d": 0.8407713341,
+      "d2": 0.8244861935,
+      "kn": -0.2334684344,
+      "ts": -0.2576093171,
+      "ww": 0.4399477064,
+      "weq": 0.153479244,
+      "ws": 0.1625335723,
+      "b0": -0.0336062297
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "add",
+            [
+              "sub",
+              [
+                "pow",
+                [
+                  "ifpos",
+                  "x",
+                  "Pge",
+                  "Ple"
+                ],
+                "d"
+              ],
+              [
+                "pow",
+                [
+                  "ifpos",
+                  "x",
+                  "Pgt",
+                  "Plt"
+                ],
+                "d2"
+              ]
+            ],
+            [
+              "div",
+              "weq",
+              "n"
+            ]
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "add",
+              "pB",
+              [
+                "div",
+                "ws",
+                "nB"
+              ]
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "c2"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ],
+      "sapma": "b0"
+    },
+    "egitim_hatasi": 0.009063
+  },
+  {
+    "ad": "fsp_cpt_neoadd_uzero_upb_80d_11p",
+    "aciklama": "Payda u(x-c0) pozitif referans kaymasiyla sifir-sonuc (0 USD) kacinmasini yakalayan ve [@u, pB] egrilik paylasimiyla 80 dugum 11 parametrede genelleme saglayan CPT-BEAST modeli",
+    "parametreler": {
+      "ap": 0.6005256065,
+      "bsc": 0.8200197237,
+      "c1": 0.9579147823,
+      "c2": 0.6522814464,
+      "c0": 0.1955353611,
+      "d": 0.8532329634,
+      "d2": 0.8353727778,
+      "kn": -0.169569858,
+      "ts": -0.2516539557,
+      "ww": 0.3953213671,
+      "weq": 0.1354106116
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "add",
+            [
+              "sub",
+              [
+                "pow",
+                [
+                  "ifpos",
+                  "x",
+                  "Pge",
+                  "Ple"
+                ],
+                "d"
+              ],
+              [
+                "pow",
+                [
+                  "ifpos",
+                  "x",
+                  "Pgt",
+                  "Plt"
+                ],
+                "d2"
+              ]
+            ],
+            [
+              "div",
+              "weq",
+              "n"
+            ]
+          ],
+          [
+            "@u",
+            [
+              "sub",
+              "x",
+              "c0"
+            ]
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "add",
+              "pB",
+              [
+                "div",
+                "weq",
+                "nB"
+              ]
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "@u",
+          "pB"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ]
+    },
+    "egitim_hatasi": 0.009084
+  },
+  {
+    "ad": "fsp_cpt_neoadd_upb_tied9p_78d_9p",
+    "aciklama": "Deger, referans olasilik ve kazanma olasiligi egriliklerini tek us (ap) altinda birlestirerek 78 dugum ve 9 parametrede yuksek tutumluluk saglayan CPT-NeoAdd-BEAST modeli",
+    "parametreler": {
+      "ap": 0.6055660539,
+      "bsc": 0.819423812,
+      "c1": 0.951281858,
+      "d": 0.8686698888,
+      "d2": 0.8503756354,
+      "kn": -0.1778425562,
+      "ts": -0.2611473032,
+      "ww": 0.3973599454,
+      "weq": 0.1415317873
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "ap"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "add",
+            [
+              "sub",
+              [
+                "pow",
+                [
+                  "ifpos",
+                  "x",
+                  "Pge",
+                  "Ple"
+                ],
+                "d"
+              ],
+              [
+                "pow",
+                [
+                  "ifpos",
+                  "x",
+                  "Pgt",
+                  "Plt"
+                ],
+                "d2"
+              ]
+            ],
+            [
+              "div",
+              "weq",
+              "n"
+            ]
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "add",
+              "pB",
+              [
+                "div",
+                "weq",
+                "nB"
+              ]
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "@u",
+          "pB"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ]
+    },
+    "egitim_hatasi": 0.00912
+  }
+]

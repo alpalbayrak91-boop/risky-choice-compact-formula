@@ -36,6 +36,9 @@ MODELS = {
     "c4": (C.predict_c4, C.C4_NAMES, C.C4_START),
     "c5": (C.predict_c5, C.C5_NAMES, C.C5_START),
     "c6": (C.predict_c6, C.C6_NAMES, C.C6_START),
+    "fsp12": (C.predict_fsp12, C.FSP12_NAMES, C.FSP12_START),
+    "fsp11": (C.predict_fsp11, C.FSP11_NAMES, C.FSP11_START),
+    "fsp9": (C.predict_fsp9, C.FSP9_NAMES, C.FSP9_START),
 }
 # Component removal for the 12-parameter formula: parameters fixed at a value ("fix") or tied to another one ("tie").
 VARIANTS = {
@@ -141,6 +144,8 @@ def work_list(tasks):
             out += [(m, seed, 0) for m in ("c4", "c5", "c6")]
         if "T3" in tasks:
             out += [(m, seed, k) for m in VARIANTS for k in (0, 1)]
+        if "T5" in tasks:
+            out += [(m, seed, 0) for m in ("fsp12", "fsp11", "fsp9")]
     return out
 
 
@@ -193,6 +198,7 @@ def cmd_check(a):
     v, y = load_data(a.cache)
     ids, tr, hid = ids_and_hidden(a.cache)
     reported = {"c1": 0.0090866, "c2": 0.009212, "c3": 0.009341, "c4": 0.009853, "c5": 0.010279, "c6": 0.010228,
+                "fsp12": 0.009063, "fsp11": 0.009084, "fsp9": 0.009120,
                 "p8": None, "p12": None}
     out = {"n_train_leaderboard": len(tr), "n_hidden_leaderboard": len(hid), "models": {}}
     for m, (predict, names, start) in MODELS.items():
