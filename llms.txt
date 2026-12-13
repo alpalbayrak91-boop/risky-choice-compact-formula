@@ -1,0 +1,82 @@
+# risky-choice-compact-formula
+
+> Compact closed-form models (an 8-parameter primary formula and a 12-parameter second formula) for the aggregate choice share (`bRate`) of option B in binary risky-choice problems, evaluated on choices13k (9,831 feedback, non-ambiguity problems) and transferred with frozen parameters to CPC18.
+
+This repository contains the technical note (`README.md`), NumPy/SciPy model implementations, fitting and evaluation scripts, robustness checks, unit tests, and stored result logs for release v1.0.0 (12 December 2026). On choices13k (50 random 90/10 splits, re-fitted per split), the 8-parameter formula achieves a test MSE of 0.009640 (SE 0.000064; independent v1.0.0 re-run via `fit_eval.py`: 0.009634, SE 0.000059), compared with 0.00843 for BEAST-GB under the same protocol; the 12-parameter formula achieves 0.00913 in the stored 50-split log. Datasets (choices13k and CPC18 calibration data) are not bundled in this repository and are downloaded at runtime by the scripts. Technical note and software; not peer reviewed.
+
+## Key Files
+
+- [README.md](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/README.md): Full technical note covering problem setup, 8-parameter and 12-parameter formulas, choices13k 50-split results, CPC18 transfer, robustness checks, limits, and references.
+- [model.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/model.py): 8-parameter closed-form formula in plain NumPy, including the CPC15/CPC18 distribution generator.
+- [model12.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/model12.py): 12-parameter second closed-form formula implementation.
+- [fit_eval.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/fit_eval.py): Runtime dataset downloader, 50-split evaluation protocol, optional `--ablation` runs, and `--cpc18` transfer evaluation.
+- [reproduce_12p.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/reproduce_12p.py): Reproduces the 50-split 8-parameter vs. 12-parameter comparison and CPC18 transfer, or summarizes stored logs via `--from-log`.
+- [check_scale_invariance.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/check_scale_invariance.py): Numerical scale (gauge) invariance check for the 12-parameter formula and spread report over the stored 50-split log.
+- [robustness.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/robustness.py): Sharded robustness runner (`run`, `smoke`, `check`, `aggregate`) for multi-start fits, alternative candidate formulas, and component removals.
+- [aggregate_robustness.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/aggregate_robustness.py): Aggregates sharded robustness JSONL outputs into `results_robustness.json`.
+- [candidates.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/candidates.py): Loader and evaluator for alternative candidate formulas stored in `candidates/`.
+- [results.json](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/results.json): Stored aggregate metrics for the 8-parameter model.
+- [results_12p.json](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/results_12p.json): Stored aggregate metrics for the 12-parameter model and CPC18 transfer.
+- [results_robustness.json](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/results_robustness.json): Stored aggregated outputs from the 2,500-fit robustness matrix.
+- [results/choices13k_50splits_8p_vs_12p.jsonl](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/results/choices13k_50splits_8p_vs_12p.jsonl): Per-split test/train MSE and fitted parameters for the 8-parameter (`p8`) and 12-parameter (`p12`) models.
+- [tests/test_model12.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/tests/test_model12.py): Offline unit and accuracy tests for `model12.py`.
+- [tests/test_candidates.py](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/tests/test_candidates.py): Offline unit tests verifying candidate formulas against `tests/candidate_reference.json`.
+- [.github/workflows/robustness.yml](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/.github/workflows/robustness.yml): GitHub Actions workflow running unit tests and smoke fit on pull requests, and the 30-shard robustness matrix on manual dispatch.
+- [CITATION.cff](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/CITATION.cff): Machine-readable citation metadata (CFF 1.2.0).
+- [LICENSE](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/LICENSE): MIT License for repository code.
+
+## How to Verify
+
+Install Python 3.12 dependencies:
+
+```bash
+pip install numpy scipy pandas
+```
+
+Run offline unit tests (no network required):
+
+```bash
+python -m unittest discover -s tests
+```
+
+Summarize the stored 50-split 8p vs. 12p log (offline, seconds):
+
+```bash
+python reproduce_12p.py --from-log results/choices13k_50splits_8p_vs_12p.jsonl
+```
+
+Run the CI smoke fit (downloads choices13k at runtime; 1 split, 1 start):
+
+```bash
+python robustness.py smoke --models c5,c1
+```
+
+Reproduce the 8-parameter 50-split benchmark and frozen CPC18 transfer:
+
+```bash
+python fit_eval.py --splits 50
+python fit_eval.py --splits 0 --cpc18
+```
+
+Run a quick 3-split or full 50-split 12-parameter reproduction:
+
+```bash
+python reproduce_12p.py --splits 3
+python reproduce_12p.py
+```
+
+Run the 12-parameter scale invariance check:
+
+```bash
+python check_scale_invariance.py
+```
+
+## Citation and DOI
+
+- **Author:** Alp Albayrak (Independent researcher, Istanbul, Türkiye)
+- **ORCID:** `0009-0008-9737-4477`
+- **Version:** 1.0.0 (2026-12-12)
+- **Version DOI:** https://doi.org/10.5281/zenodo.25130729
+- **Concept DOI (latest version):** https://doi.org/10.5281/zenodo.25130728
+- **Repository:** https://github.com/alpalbayrak91-boop/risky-choice-compact-formula
+- **Citation metadata:** [CITATION.cff](https://github.com/alpalbayrak91-boop/risky-choice-compact-formula/blob/main/CITATION.cff)
