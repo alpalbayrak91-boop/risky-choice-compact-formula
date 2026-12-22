@@ -216,6 +216,9 @@ selection, so this is an inference from the trial count. Remaining differences: 
 the formula for the 15 menus where A is a lottery, and the formula ignores the correlation between the options' payoffs
 (11 of the 182 games have Corr different from 0), as it does in choices13k.
 
+See Section 14 for the December 2026 extension of this frozen-parameter transfer test to the 48 pure-risk games of the
+held-out CPC18 competition test set (Zenodo record 2571510) and to the later 80-node search families.
+
 ## 7. Limits
 
 - One training data set; the target is an aggregate choice share per problem, not individual behaviour.
@@ -568,6 +571,122 @@ systems used here, decided which results to release, and is responsible for the 
 systems contributed substantially to the search for formulas and arguments, to writing and running the programs, and to
 drafting the text.
 
+## 14. Out-of-domain transfer of December 2026 search families to CPC18 calibration and held-out competition test sets
+
+Status: addition of 22 December 2026. Not peer reviewed. Nothing above was changed except a one-sentence cross-reference
+at the end of Section 6 and one entry in References. Numbers in this section come from the standalone pure-stdlib
+evaluator `konu5/is_karar_model_01_cpc18_transfer_20261218.py` (SHA-256 `f97765575c6093846ce61a4a251594475d95d26290938b81263d969009a5e939`)
+and its stored output `konu5/is_karar_model_01_cpc18_transfer_20261222_results.json`
+(SHA-256 `e24b825c735a8ff3f06149b43fc872f933609a4bdc99d124ef29904f2f88e4f5`), cross-checked item by item against the
+numpy expression verifier `karar/yerel_puanla.py` (maximum per-problem probability difference below 2.1e-15).
+
+### 14.1 Question and evaluation protocol
+
+Subsequent search rounds in December 2026 (capped at 80 expression-tree nodes and 12 parameters, fitted only on the
+6,882-problem training subset of choices13k, seed 20261128, with no re-fitting on all 9,831 problems) produced four new
+mechanisms on top of a common 78-node cumulative-prospect-theory / rank-dependent-utility backbone with power mixing
+weight `q = c_1 p_A^(c_2)` and probability-weighted regret exponent `p_j^(delta_3)`:
+
+1. **Correlated low-outcome regret threshold (`La-Corr`, 18 December 2026):** replaces `L_A` inside the low-branch win
+   comparison `sign(x_j - L_A)` by `L_A - Corr`, where `Corr` in `{-1, 0, +1}` is the generator's payoff-correlation
+   flag (`faruki_cpt_rdu_qp_corr_lac_80d_10p`, 10 parameters, 80 nodes).
+2. **Continuous signed-power win magnitude (`powek`, 22 December 2026):** replaces the binary step comparisons
+   `sign(x_j - H_A)` and `sign(x_j - L_A)` inside the win term `E` by continuous signed powers
+   `spow(x_j - H_A, e_s)` and `spow(x_j - L_A, e_s)` (`alplab_cpt_powek_c1_d3_80d_12p`, 12 parameters, 80 nodes,
+   `e_s = 0.05219`; and a 10-parameter tied variant `alplab_cpt_powek_c1_tiec2_80d_10p` with `c_2 = alpha`,
+   `w_win = 0.5`, `e_s = 0.00577`).
+
+```math
+E_{\text{powek}} = w_{\text{win}} \sum_j p_j^{\delta_3} \Big[\, \operatorname{spow}(x_j - L_A,\, e_s) + c_1 p_A^{c_2}\big(\operatorname{spow}(x_j - H_A,\, e_s) - \operatorname{spow}(x_j - L_A,\, e_s)\big) \,\Big]
+```
+
+3. **Global option-B intercept (`b_0`, 22 December 2026):** adds a constant logit bias `b_0 = -0.01560` while keeping
+   step `sign` comparisons (`alplab_cpt_c1_d3_b0_79d_12p`, 12 parameters, 79 nodes).
+4. **Inside-utility aspiration shift (`u(v - c_0)`, 22 December 2026):** shifts every outcome by `c_0` around `0.23-0.25`
+   before applying power utility (`faruki_cpt_asp_c1_d3_80d_12p` and `faruki_cpt_asp_c1_tie_80d_10p`).
+
+Because all structures and parameters were chosen on choices13k, in-domain 5-fold cross-validation cannot separate a
+transferable behavioural regularity from an artefact of the choices13k problem generator. Each frozen JSON model was
+therefore evaluated without re-fitting on two external CPC18 pure-risk (`Amb = 0`) data sets (`karar/cpc18_menus_20261218.csv`,
+SHA-256 `5ce86a63fbbc7d718fb32aec2c5977bc6851bd1da77879c181a8786a77f3d862`):
+
+- **CPC18 calibration set (`Zenodo 845873`):** 180 distinct pure-risk menus (165 simple option A, 15 compound-lottery
+  option A; 169 with `Corr = 0`, 11 with `Corr != 0`; mean feedback B-rate `0.5051`; median payoff spread `48`).
+- **CPC18 held-out competition test set (`Zenodo 2571510`, `GameID 211..270`):** 48 pure-risk competition test games
+  never used in calibration or model design (35 simple option A, 13 compound-lottery option A; 45 with `Corr = 0`,
+  3 with `Corr != 0`; mean feedback B-rate `0.3766`; median payoff spread `65`).
+
+All expression-tree models evaluate option A's full generated distribution in `V_A` and literal generator scalars
+`(H_A, p_A, L_A)` inside `S` and `E`, as in Section 11.1 (for the 8-parameter baseline fitted on the 6,882 subset,
+literal treatment on the 15 compound-A menus gives `0.014914` on the 180 calibration menus, matching the `0.01490`
+literal-treatment check noted in Section 11.3). Alongside frozen zero-shot MSE on feedback blocks 2-5, we report a
+2-parameter affine-logit 5-fold cross-validation (`sigmoid(a_0 + a_1 * logit(p))`, seed `20261218`), which absorbs any
+constant base-rate or overall temperature shift across experiments while holding the model's ranking of menus fixed, and
+paired menu-level bootstrap 95 % confidence intervals (2,000 resamples, seed `20261218`) against the 18 December
+out-of-domain reference `La-Corr`.
+
+### 14.2 Results across 10 canonical frozen models (plus inside-utility aspiration negative control)
+
+In the table below, "train 6,882" is the MSE on the 6,882-problem choices13k search subset (every model agrees with its
+stored submission MSE to `< 1e-6`, and the last seven to `<= 4.3e-9`). "Paired diff vs La-Corr (Test 48)" is
+`MSE(La-Corr) - MSE(model)` on the 48 held-out competition games, so positive values mean lower error than `La-Corr`.
+
+| model (`nodes / params`) | train 6,882 MSE | CPC18 Calib 180, Blk 2-5 zero-shot | Calib `Corr != 0` (11 menus) | Calib 180 `2p-5CV` | CPC18 Held-out Test 48, Blk 2-5 zero-shot | Test 48 `2p-5CV` | paired diff vs `La-Corr` on Test 48 [95 % bootstrap CI] |
+|---|---|---|---|---|---|---|---|
+| `cpt_prelec2_rms_powwin` (`10p` baseline) | 0.009875 | 0.015229 | 0.026053 | 0.013625 | 0.017633 | 0.016390 | -0.001690 [-0.005684, +0.001890] |
+| `rdu_prelec_olcek_kazanma_v1` (`79d, 8p`, search fit, literal A) | 0.009662 | 0.014914 | 0.024305 | 0.012658 | 0.018500 | 0.014493 | -0.002557 [-0.006158, +0.001736] |
+| `faruki_kompakt_asimetri_korelasyon_70d_10p` (`70d, 10p`, 15 Dec) | 0.009399 | 0.014298 | 0.024429 | 0.012223 | 0.017429 | 0.015109 | -0.001486 [-0.003174, -0.000073] |
+| `faruki_blok_ucegrilik_cpt_rdus_80d_11p` (`80d, 11p`, `Block^tb`, 15 Dec) | 0.009200 | 0.014013 | 0.024743 | 0.011691 | 0.016227 | 0.013537 | -0.000284 [-0.001228, +0.000648] |
+| `faruki_aspirasyon_hayalkirikligi_cpt_80d_10p` (`80d, 10p`, 15 Dec) | 0.009112 | 0.013991 | 0.024376 | 0.012123 | 0.016600 | 0.013363 | -0.000657 [-0.001911, +0.000590] |
+| `alcheng_cpt_rdu_aspiration_c0_80d_12p` (`80d, 12p`, 17 Dec) | 0.009017 | 0.013887 | 0.025439 | 0.012031 | 0.016362 | 0.013669 | -0.000419 [-0.001495, +0.000255] |
+| `faruki_cpt_rdu_qp_corr_lac_80d_10p` (`80d, 10p`, **`La-Corr` ref**, 18 Dec) | 0.009045 | 0.013606 | **0.024083** | **0.011669** | 0.015943 | 0.013438 | reference (0) |
+| `alplab_cpt_powek_c1_d3_80d_12p` (`80d, 12p`, `e_s = 0.05219`, 22 Dec) | 0.009039 | 0.013669 | 0.025018 | 0.011753 | **0.015649** | **0.013086** | **+0.000294 [+0.000016, +0.000602]** |
+| `alplab_cpt_powek_c1_tiec2_80d_10p` (`80d, 10p`, `c_2 = alpha`, `e_s = 0.00577`, 22 Dec) | 0.009055 | **0.013586** | 0.024954 | 0.011730 | 0.015706 | 0.013294 | +0.000237 [-0.000003, +0.000595] |
+| `alplab_cpt_c1_d3_b0_79d_12p` (`79d, 12p`, `b_0 = -0.01560`, 22 Dec) | 0.009042 | 0.013751 | 0.025190 | 0.011886 | 0.015926 | 0.013441 | +0.000017 [-0.000155, +0.000209] |
+| *negative control:* `faruki_cpt_asp_c1_d3_80d_12p` (`80d, 12p`, `u(v - c_0)`, 22 Dec) | *0.009017* | *0.013882* | *0.025431* | *0.012023* | *0.016376* | *0.013687* | *-0.000433 (degrades OOD)* |
+
+### 14.3 Interpretation and boundary notes (what transfers and what does not)
+
+1. **Continuous win magnitude `(x_B - H_A)^(e_s)` (`alplab_cpt_powek_c1_d3_80d_12p`) — regime split against `La-Corr`, not uniform dominance.**
+   On the 48 held-out competition test games (`Zenodo 2571510`), `powek_c1_d3` lowers zero-shot MSE below `La-Corr` from
+   `0.015943` to `0.015649` (paired difference `+0.000294`, 95 % bootstrap interval `[+0.000016, +0.000602]`, closer on
+   25 of 48 games; `-15.4 %` relative to the 8-parameter search baseline `0.018500`) and reaches the lowest error on
+   every held-out slice: Block 1 without feedback (`0.011682` vs `0.011844`), all Blocks 1-5 (`0.013390` vs `0.013657`),
+   the 13 compound-A games (`0.016081` vs `0.016711`), Pearson correlation (`0.8594` vs `0.8554`), and 2-parameter
+   affine-logit 5-fold CV (`0.013086` vs `0.013438`, also below the previous `0.013363` mark). The gain is concentrated
+   in wide-payoff games (`spread > 65`, 23 games: `0.016371` vs `0.017055`, e.g. `GameID 253`, `269`, `251` with spreads
+   `173-251`), where `spow(Delta x, 0.052)` distinguishes a `+150` payoff advantage from a `+1` advantage whereas `sign`
+   treats both equally.
+   On the 180 calibration menus (`Zenodo 845873`), however, `powek_c1_d3` **does not beat** `La-Corr` (`0.013669` vs
+   `0.013606`, paired difference `-0.000063`, 95 % interval `[-0.000395, +0.000200]`; `2p-5CV` `0.011753` vs `0.011669`).
+   Sub-slice decomposition shows why: on the 169 uncorrelated calibration menus (`Corr = 0`) the two models are virtually
+   identical (`0.012930` vs `0.012924`), and **91 %** of the `0.000063` calibration gap comes from the 11 correlated
+   menus (`Corr != 0`: `0.025018` vs `0.024083`). Under the 80-node expression cap, spending 2 extra nodes on `pow(..., e_s)`
+   leaves no room for `sub(L_A, Corr)`. Thus `e_s` and `La-Corr` capture distinct, non-redundant experimental cues
+   (payoff-gap magnitude vs state correlation) that trade off solely because of the 80-node budget.
+2. **Tied 10-parameter `powek` (`alplab_cpt_powek_c1_tiec2_80d_10p`) — statistical tie with `La-Corr`.**
+   Tying `c_2 = alpha` and `w_win = 0.5` yields the lowest point zero-shot MSE on the 180 calibration menus (`0.013586`
+   vs `0.013606`, closer on 101 of 180 menus, 95 % interval `[-0.000280, +0.000267]`) and ranks second on the 48 held-out
+   test games (`0.015706`, 95 % interval `[-0.000003, +0.000595]`; `2p-5CV` `0.013294`). Both confidence intervals
+   against `La-Corr` span zero, so the `-0.000020` calibration edge is within sampling noise. Moreover, setting
+   `e_s = 0` with all other parameters frozen gives `0.013659` (calibration) and `0.015828` (held-out test) against
+   `0.013645` and `0.015945` for the unconstrained 78-node backbone (`faruki_cpt_rdu_qp_c2free_78d_10p`), indicating
+   that roughly half of `tiec2`'s gain comes from parameter regularisation (`c_2 = alpha`, `w_win = 0.5`) and half from
+   the small positive exponent `e_s = 0.00577`.
+3. **Option-B intercept `b_0` (`alplab_cpt_c1_d3_b0_79d_12p`) — non-transferring base-rate offset.**
+   Adding `b_0 = -0.01560` worsens CPC18 calibration error (`0.013751` vs `0.013606`) and matches `La-Corr` on the
+   held-out test (`0.015926` vs `0.015943`, interval `[-0.000155, +0.000209]`) only because the mean human B-choice share
+   happens to drop from `0.5051` in calibration to `0.3766` in the held-out set. Under 2-parameter affine-logit
+   recalibration (`2p-5CV`), `b_0 = -0.01560` and the `b_0 = 0` ablation produce identical MSEs to six decimal places
+   (`0.011886` on calibration, `0.013441` on held-out test), confirming that `b_0` is a data-set base-rate intercept
+   rather than a structural choice mechanism.
+4. **Inside-utility aspiration shift `u(v - c_0)` — explicit choices13k overfitting boundary.**
+   Models fitted on 22 December that subtract `c_0 ~ 0.23-0.25` inside power utility reach the lowest in-domain
+   choices13k errors (`0.009017` training MSE, `0.009041` 5-fold CV), where zero payoffs are common and heavily weighted,
+   but degrade out-of-domain transfer on both CPC18 sets (`0.013882` / `0.016376` zero-shot; `0.012023` / `0.013687`
+   `2p-5CV`), underperforming the unshifted 78-node backbone (`0.013645` / `0.015945`). Lower in-domain CV error below
+   `0.00905` on choices13k therefore does not imply better out-of-domain generalisation.
+
 ## References
 
 - Peterson, J. C., Bourgin, D. D., Agrawal, M., Reichman, D., & Griffiths, T. L. (2021). Using large-scale
@@ -579,6 +698,8 @@ drafting the text.
   doi:10.1037/rev0000062
 - Plonsky, O., Erev, I., & Ert, E. (2017). Calibration data for Choice Prediction Competition 2018 (CPC18). Zenodo,
   record 845873.
+- Plonsky, O., Erev, I., & Ert, E. (2019). Raw data for Choice Prediction Competition 2018 (CPC18) competition test set.
+  Zenodo, record 2571510. https://doi.org/10.5281/zenodo.2571510
 - Plonsky, O., et al. Predicting human decisions with behavioral theories and machine learning. arXiv:1904.06866 (v3).
 - Seror, A. (2026). A Random Rule Model. arXiv:2603.04105 (v3).
 - Shoshan, V., Hazan, T., & Plonsky, O. (2024). Decision. doi:10.1037/dec0000247
