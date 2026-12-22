@@ -640,30 +640,48 @@ stored submission MSE to `< 1e-6`, and the last seven to `<= 4.3e-9`). "Paired d
 | `faruki_aspirasyon_hayalkirikligi_cpt_80d_10p` (`80d, 10p`, 15 Dec) | 0.009112 | 0.013991 | 0.024376 | 0.012123 | 0.016600 | 0.013363 | -0.000657 [-0.001911, +0.000590] |
 | `alcheng_cpt_rdu_aspiration_c0_80d_12p` (`80d, 12p`, 17 Dec) | 0.009017 | 0.013887 | 0.025439 | 0.012031 | 0.016362 | 0.013669 | -0.000419 [-0.001495, +0.000255] |
 | `faruki_cpt_rdu_qp_corr_lac_80d_10p` (`80d, 10p`, **`La-Corr` ref**, 18 Dec) | 0.009045 | 0.013606 | **0.024083** | **0.011669** | 0.015943 | 0.013438 | reference (0) |
-| `alplab_cpt_powek_c1_d3_80d_12p` (`80d, 12p`, `e_s = 0.05219`, 22 Dec) | 0.009039 | 0.013669 | 0.025018 | 0.011753 | **0.015649** | **0.013086** | **+0.000294 [+0.000016, +0.000602]** |
+| `alplab_cpt_powek_c1_d3_80d_12p` (`80d, 12p`, `e_s = 0.05219`, 22 Dec) | 0.009039 | 0.013669 | 0.025018 | 0.011753 | **0.015649** | **0.013086** | +0.000294 [+0.000016, +0.000602] |
 | `alplab_cpt_powek_c1_tiec2_80d_10p` (`80d, 10p`, `c_2 = alpha`, `e_s = 0.00577`, 22 Dec) | 0.009055 | **0.013586** | 0.024954 | 0.011730 | 0.015706 | 0.013294 | +0.000237 [-0.000003, +0.000595] |
 | `alplab_cpt_c1_d3_b0_79d_12p` (`79d, 12p`, `b_0 = -0.01560`, 22 Dec) | 0.009042 | 0.013751 | 0.025190 | 0.011886 | 0.015926 | 0.013441 | +0.000017 [-0.000155, +0.000209] |
 | *negative control:* `faruki_cpt_asp_c1_d3_80d_12p` (`80d, 12p`, `u(v - c_0)`, 22 Dec) | *0.009017* | *0.013882* | *0.025431* | *0.012023* | *0.016376* | *0.013687* | *-0.000433 (degrades OOD)* |
 
 ### 14.3 Interpretation and boundary notes (what transfers and what does not)
 
-1. **Continuous win magnitude `(x_B - H_A)^(e_s)` (`alplab_cpt_powek_c1_d3_80d_12p`) — regime split against `La-Corr`, not uniform dominance.**
-   On the 48 held-out competition test games (`Zenodo 2571510`), `powek_c1_d3` lowers zero-shot MSE below `La-Corr` from
-   `0.015943` to `0.015649` (paired difference `+0.000294`, 95 % bootstrap interval `[+0.000016, +0.000602]`, closer on
-   25 of 48 games; `-15.4 %` relative to the 8-parameter search baseline `0.018500`) and reaches the lowest error on
-   every held-out slice: Block 1 without feedback (`0.011682` vs `0.011844`), all Blocks 1-5 (`0.013390` vs `0.013657`),
-   the 13 compound-A games (`0.016081` vs `0.016711`), Pearson correlation (`0.8594` vs `0.8554`), and 2-parameter
-   affine-logit 5-fold CV (`0.013086` vs `0.013438`, also below the previous `0.013363` mark). The gain is concentrated
-   in wide-payoff games (`spread > 65`, 23 games: `0.016371` vs `0.017055`, e.g. `GameID 253`, `269`, `251` with spreads
-   `173-251`), where `spow(Delta x, 0.052)` distinguishes a `+150` payoff advantage from a `+1` advantage whereas `sign`
-   treats both equally.
-   On the 180 calibration menus (`Zenodo 845873`), however, `powek_c1_d3` **does not beat** `La-Corr` (`0.013669` vs
-   `0.013606`, paired difference `-0.000063`, 95 % interval `[-0.000395, +0.000200]`; `2p-5CV` `0.011753` vs `0.011669`).
-   Sub-slice decomposition shows why: on the 169 uncorrelated calibration menus (`Corr = 0`) the two models are virtually
-   identical (`0.012930` vs `0.012924`), and **91 %** of the `0.000063` calibration gap comes from the 11 correlated
-   menus (`Corr != 0`: `0.025018` vs `0.024083`). Under the 80-node expression cap, spending 2 extra nodes on `pow(..., e_s)`
-   leaves no room for `sub(L_A, Corr)`. Thus `e_s` and `La-Corr` capture distinct, non-redundant experimental cues
-   (payoff-gap magnitude vs state correlation) that trade off solely because of the 80-node budget.
+1. **Continuous win magnitude `(x_B - H_A)^(e_s)` (`alplab_cpt_powek_c1_d3_80d_12p`) — overall difference against `La-Corr` is statistically inconclusive; gain is concentrated in wide-spread uncorrelated games.**
+   On the 48 held-out competition test games (`Zenodo 2571510`), `powek_c1_d3` has lower mean zero-shot MSE than
+   `La-Corr` (`0.015649` vs `0.015943`, mean per-game squared-error difference `powek_c1_d3 - La-Corr = -0.000294`, i.e.
+   reduction `+0.000294`; `2p-5CV` `0.013086` vs `0.013438`), and paired percentile bootstrap 95 % intervals for the mean
+   reduction exclude zero across three independent seeds (`2,000` resamples: seed `20261218` `[+0.000016, +0.000602]`,
+   seed `20261219` `[+0.000028, +0.000618]`, seed `20261220` `[+0.000026, +0.000591]`; `10,000` resamples: lower bounds
+   `+0.000020` to `+0.000022`, empirical `P(boot mean <= 0) = 0.014-0.018`).
+   However, per-game and non-parametric checks show that **overall superiority over `La-Corr` is statistically
+   inconclusive**: `powek_c1_d3` is closer on only **25 of 48 games** (`La-Corr` on 23, 0 ties; exact two-sided binomial
+   sign test `p = 0.885`, one-sided `p = 0.443`; median per-game difference `-0.000028`; two-sided Wilcoxon signed-rank
+   test `p = 0.107`, `z = 1.61`). The positive mean difference is right-skewed and driven by the three widest-spread
+   games (`GameID 253`, `269`, `251`, spreads `251`, `183`, `173`, contributing `64.7 %` of the total squared-error
+   reduction; dropping `GameID 253` lowers the mean gap from `+0.000294` to `+0.000203`, and dropping all three lowers it
+   to `+0.000110`).
+   Sub-slice checks on Test 48 isolate where the term acts: on the 3 correlated games (`Corr != 0`), `La-Corr` wins all
+   3 of 3 (`0.001859` vs `0.001995`, reduction `-0.000136`); removing those 3 games (`n = 45`, `Corr = 0`) raises the
+   mean reduction to `+0.000322` (`0.016559` vs `0.016882`, 3-seed CIs `[+0.000020, +0.000665]`), though the game split
+   remains `25` of `45` (two-sided sign test `p = 0.552`). Within wide-spread games (`spread > 65`, `n = 23`), the mean
+   reduction is `+0.000685` (`0.016371` vs `0.017055`, `16` of `23` games closer, two-sided sign test `p = 0.093`,
+   3-seed CIs `[+0.000285, +0.001193]`), and on uncorrelated wide-spread games (`Corr = 0` and `spread > 65`, `n = 21`)
+   it reaches `+0.000764` (`0.017650` vs `0.018415`, `16` of `21` closer, two-sided sign test `p = 0.027`). Conversely,
+   on narrow-spread games (`spread <= 65`, `n = 25`), the direction reverses slightly in favour of `La-Corr` (`-0.000066`,
+   `0.014985` vs `0.014920`, `powek_c1_d3` closer on `9` of `25`, sign test `p = 0.230`).
+   On the 180 calibration menus (`Zenodo 845873`), `powek_c1_d3` trails `La-Corr` (`0.013669` vs `0.013606`, exact gap
+   `+0.00006335`, 3-seed bootstrap CIs `[-0.000395, +0.000201]`; `2p-5CV` `0.011753` vs `0.011669`). By weighted
+   arithmetic, `90.16 %` (`+0.00005712` of `+0.00006335`) of that calibration gap sits in the 11 correlated menus
+   (`Corr != 0`: `0.025018` vs `0.024083`) and `9.84 %` (`+0.00000623`) in the 169 uncorrelated menus (`0.012930` vs
+   `0.012924`, `84` of `169` wins), because under the 80-node cap spending 2 nodes on `pow(..., e_s)` precludes
+   `sub(L_A, Corr)`. Even on those 11 correlated calibration menus, however, the difference is noisy rather than uniform:
+   `La-Corr` is closer on 6 of 11 menus (`powek_c1_d3` on 5 of 11), the net sum comes mainly from two opposing outliers
+   (`GameID 30` at `Corr = +1`: `+0.021481` for `La-Corr`, vs `GameID 28` at `Corr = -1`: `-0.012273` for `powek_c1_d3`),
+   and the 11-menu bootstrap 95 % interval (`[-0.005883, +0.003152]`) spans zero widely. Taken together across both CPC18
+   sets, `powek_c1_d3` does not establish overall out-of-domain dominance over `La-Corr`; it provides a narrower,
+   tail-driven error reduction on wide-payoff uncorrelated games while losing the state-correlation cue under the
+   80-node budget.
 2. **Tied 10-parameter `powek` (`alplab_cpt_powek_c1_tiec2_80d_10p`) — statistical tie with `La-Corr`.**
    Tying `c_2 = alpha` and `w_win = 0.5` yields the lowest point zero-shot MSE on the 180 calibration menus (`0.013586`
    vs `0.013606`, closer on 101 of 180 menus, 95 % interval `[-0.000280, +0.000267]`) and ranks second on the 48 held-out
