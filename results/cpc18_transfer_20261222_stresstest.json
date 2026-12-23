@@ -1,0 +1,130 @@
+{
+  "session": "OT-US1-2612221732-dd1c",
+  "turn": 2,
+  "timestamp_utc": "2026-12-22T19:29:00Z",
+  "comparison": "alplab_cpt_powek_c1_d3_80d_12p vs faruki_cpt_rdu_qp_corr_lac_80d_10p (La-Corr)",
+  "overall_verdict": "STATISTICALLY_INCONCLUSIVE_OVERALL_TAIL_DRIVEN_WIDE_SPREAD_GAIN",
+  "test48_zenodo_2571510": {
+    "n_games": 48,
+    "mse_lacorr": 0.01594297,
+    "mse_powek_c1_d3": 0.0156492,
+    "mean_diff_powek_minus_lacorr": -0.00029378,
+    "mean_reduction_lacorr_minus_powek": 0.00029378,
+    "median_diff_powek_minus_lacorr": -0.00002823,
+    "powek_wins": 25,
+    "lacorr_wins": 23,
+    "ties": 0,
+    "sign_test_exact_binomial": {
+      "p_one_sided": 0.442717,
+      "p_two_sided": 0.885433
+    },
+    "wilcoxon_signed_rank": {
+      "W_powek": 745,
+      "W_lacorr": 431,
+      "z": 1.6103,
+      "p_two_sided": 0.107337
+    },
+    "leave_top_outliers_out_mean_reduction": {
+      "full_48": 0.000294,
+      "drop_top1_GameID_253": 0.000203,
+      "drop_top3_GameID_253_269_251": 0.00011,
+      "top3_share_of_total_reduction_pct": 64.75
+    },
+    "paired_bootstrap_95ci_lacorr_minus_powek": {
+      "n_boot_2000": {
+        "seed_20261218": {"ci95": [0.000016, 0.000602], "contains_zero": false, "p_boot_mean_le_0": 0.0165},
+        "seed_20261219": {"ci95": [0.000028, 0.000618], "contains_zero": false, "p_boot_mean_le_0": 0.014},
+        "seed_20261220": {"ci95": [0.000026, 0.000591], "contains_zero": false, "p_boot_mean_le_0": 0.0145}
+      },
+      "n_boot_10000": {
+        "seed_20261218": {"ci95": [0.000022, 0.000595], "contains_zero": false, "p_boot_mean_le_0": 0.0159},
+        "seed_20261219": {"ci95": [0.00002, 0.000598], "contains_zero": false, "p_boot_mean_le_0": 0.0177},
+        "seed_20261220": {"ci95": [0.000022, 0.000596], "contains_zero": false, "p_boot_mean_le_0": 0.0164}
+      }
+    },
+    "sub_slices": {
+      "corr_eq_0_n45": {
+        "n": 45,
+        "mse_lacorr": 0.016882,
+        "mse_powek": 0.016559,
+        "mean_reduction_lacorr_minus_powek": 0.000322,
+        "powek_wins": 25,
+        "sign_p_two_sided": 0.5515,
+        "ci95_3seeds": [[0.000038, 0.000665], [0.00002, 0.000643], [0.000023, 0.000644]]
+      },
+      "corr_ne_0_n3": {
+        "n": 3,
+        "mse_lacorr": 0.001859,
+        "mse_powek": 0.001995,
+        "mean_reduction_lacorr_minus_powek": -0.000136,
+        "powek_wins": 0,
+        "sign_p_two_sided": 0.25,
+        "ci95_3seeds": [[-0.000172, -0.000103], [-0.000172, -0.000103], [-0.000172, -0.000103]]
+      },
+      "spread_gt_65_n23": {
+        "n": 23,
+        "mse_lacorr": 0.017055,
+        "mse_powek": 0.016371,
+        "mean_reduction_lacorr_minus_powek": 0.000685,
+        "powek_wins": 16,
+        "sign_p_two_sided": 0.0931,
+        "ci95_3seeds": [[0.000291, 0.001183], [0.00029, 0.001193], [0.000285, 0.001162]]
+      },
+      "spread_le_65_n25": {
+        "n": 25,
+        "mse_lacorr": 0.01492,
+        "mse_powek": 0.014985,
+        "mean_reduction_lacorr_minus_powek": -0.000066,
+        "powek_wins": 9,
+        "sign_p_two_sided": 0.2295,
+        "ci95_3seeds": [[-0.000376, 0.000248], [-0.000388, 0.000234], [-0.000387, 0.000227]]
+      },
+      "corr_eq_0_and_spread_gt_65_n21": {
+        "n": 21,
+        "mse_lacorr": 0.018415,
+        "mse_powek": 0.01765,
+        "mean_reduction_lacorr_minus_powek": 0.000764,
+        "powek_wins": 16,
+        "sign_p_two_sided": 0.0266,
+        "ci95_3seeds": [[0.000326, 0.001276], [0.000328, 0.001263], [0.000336, 0.00127]]
+      }
+    }
+  },
+  "cal180_zenodo_845873_audit": {
+    "n_menus": 180,
+    "mse_lacorr_exact": 0.01360555,
+    "mse_powek_exact": 0.0136689,
+    "total_gap_powek_minus_lacorr": 0.00006335,
+    "corr_eq_0_n169": {
+      "mse_lacorr": 0.0129236,
+      "mse_powek": 0.01293023,
+      "unweighted_mean_diff": 0.00000664,
+      "weighted_contrib_to_180": 0.00000623,
+      "exact_share_pct": 9.84,
+      "powek_wins": 84,
+      "lacorr_wins": 85
+    },
+    "corr_ne_0_n11": {
+      "mse_lacorr": 0.02408283,
+      "mse_powek": 0.02501755,
+      "unweighted_mean_diff": 0.00093472,
+      "weighted_contrib_to_180": 0.00005712,
+      "exact_share_pct": 90.16,
+      "powek_wins": 5,
+      "lacorr_wins": 6,
+      "outlier_GameID_30_diff_pow_minus_lac": 0.021481,
+      "outlier_GameID_28_diff_pow_minus_lac": -0.012273,
+      "ci95_3seeds_lacorr_minus_powek": [[-0.00588, 0.003152], [-0.005883, 0.003086], [-0.00588, 0.00302]]
+    },
+    "all180_ci95_3seeds_lacorr_minus_powek": [[-0.000395, 0.0002], [-0.000371, 0.000201], [-0.000376, 0.000198]]
+  },
+  "readme_commit": {
+    "branch": "feat/cpc18-ood-powek-20261222",
+    "commit_sha": "7039f9ecad7232cd9490ddf9df8247fc0a417a8a",
+    "readme_bytes": 58591,
+    "readme_sha256": "53bb57cc0aa1aa64686f68c0278202e1cd7a829420875a5e88469ba4964119a4",
+    "icerik_sha256": "edd45421b6846f1ca8b3d21c061f01930b8827c2988fb0e141b07f1c79555d85",
+    "kb_yayin_kimlik": "EL:PR-RCCF-CPC18-OOD-POWEK-20261222",
+    "pushed_to_remote": false
+  }
+}

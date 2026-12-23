@@ -727,3 +727,11 @@ stored submission MSE to `< 1e-6`, and the last seven to `<= 4.3e-9`). "Paired d
 - Hong, Fan & Wang (2026). Decision-Making under Combinatorial Risk. arXiv:2606.10092.
 - Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. Machine Learning 52, 239-281. doi:10.1023/A:1024068626366
 - Prelec, D. (1998). The probability weighting function. Econometrica 66(3), 497-527.
+
+### 14.4 Reproducing Section 14 from this repository
+
+The pure-Python evaluator (`cpc18_transfer/evaluate_cpc18_transfer.py`), the 10 frozen JSON expression-tree models (`cpc18_transfer/frozen_10_models.json`), the pure-risk CPC18 menus compiled from Zenodo 845873 and 2571510 (`cpc18_transfer/cpc18_menus_20261218.csv`), and the archived result/stress-test tables (`results/cpc18_transfer_20261222_results.json`, `results/cpc18_transfer_20261222_stresstest.json`) are included directly in this repository:
+
+```bash
+python3 -O cpc18_transfer/evaluate_cpc18_transfer.py
+```

@@ -1,0 +1,1962 @@
+[
+  {
+    "ad": "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p",
+    "aciklama": "Pozitif icsel aspirasyon esigi (u(x-c0)) ile sifir-odeme (0 USD) hayal kirikligini kayip bolgesine kodlayan; isarete duyarli CPT, ust-sira RDU yayilim normalizasyonu ve bilesik-piyango gurultusu (exp(ts/LotNumB)) iceren 80-dugum 10-parametre model.",
+    "parametreler": {
+      "ap": 0.5990324108,
+      "bsc": 0.8187827423,
+      "c0": 0.2067649402,
+      "c2": 0.7120877516,
+      "d": 0.8314171181,
+      "d2": 0.8135660547,
+      "kn": -0.2023993697,
+      "ts": -0.2467783744,
+      "ww": 0.3873318063,
+      "weq": 0.1166394218
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "P1",
+          "pv",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "P1",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "P1",
+                "pv"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "pow",
+              "pHa",
+              "c2"
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            [
+              "sub",
+              "x",
+              "c0"
+            ]
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              "nB"
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "@u",
+          "pB"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ]
+    },
+    "egitim_hatasi": 0.00911158
+  },
+  {
+    "ad": "faruki_blok_ucegrilik_cpt_rdus_80d_11p",
+    "aciklama": "Geri-bildirim blogu guc-yasasi sogumali secim sicakligi (Block^tb) ile odul egriligi (x^ap), neo-additif referans olasilik kapasitesi (c1*pHa^c2) ve deneyimsel kazanma olasiligi egriligini (pB^q) ayristiran; isarete duyarli CPT ve ust-sira RDU yayilim normalizasyonlu 80-dugum 11-parametre model.",
+    "parametreler": {
+      "ap": 0.5806260721,
+      "bsc": 0.8199998485,
+      "c1": 0.9556991461,
+      "c2": 0.6341795609,
+      "q": 0.7616525495,
+      "d": 0.8086853891,
+      "d2": 0.7928231016,
+      "kn": -0.225834593,
+      "tb": -0.1122599256,
+      "ww": 0.4980778299,
+      "weq": 0.1641856242
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "P1",
+          "pv",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "P1",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "P1",
+                "pv"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              "nB"
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "q"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "pow",
+        "Block",
+        "tb"
+      ]
+    },
+    "egitim_hatasi": 0.00919953
+  },
+  {
+    "ad": "faruki_kompakt_asimetri_korelasyon_70d_10p",
+    "aciklama": "Kazanc ve kayip bolgelerinde farkli marjinal duyarlilik egriligi (ifpos(v,ap,an)), nadir-olay tabanli (pB+cl) kiyaslamali fayda-yayilim normalizasyonu, bilesik-piyango sicakligi ve durum korelasyonu (kc*Corr) sapmasini tek-integral RDU yapisinda birlestiren 70-dugum 10-parametre kompakt model.",
+    "parametreler": {
+      "ap": 0.5984342552,
+      "an": 0.6347283669,
+      "bsc": 0.7395299113,
+      "c1": 0.8985292925,
+      "cl": 0.0461820385,
+      "d": 0.8302416382,
+      "ts": -0.0106756765,
+      "ww": 0.4955558323,
+      "weq": 0.2037866293,
+      "kc": 0.0202759513
+    },
+    "fonksiyonlar": {
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          [
+            "ifpos",
+            "v",
+            "ap",
+            "an"
+          ]
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "ap"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "wsum",
+      [
+        "add",
+        [
+          "sub",
+          [
+            "pow",
+            "Pge",
+            "d"
+          ],
+          [
+            "pow",
+            "Pgt",
+            "d"
+          ]
+        ],
+        [
+          "div",
+          "weq",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "div",
+          [
+            "@u",
+            "x"
+          ],
+          [
+            "pow",
+            [
+              "wsum",
+              [
+                "add",
+                "pB",
+                "cl"
+              ],
+              [
+                "@m",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    [
+                      "@u",
+                      "xB"
+                    ],
+                    [
+                      "@u",
+                      "Ha"
+                    ]
+                  ]
+                ],
+                [
+                  "abs",
+                  [
+                    "sub",
+                    [
+                      "@u",
+                      "xB"
+                    ],
+                    [
+                      "@u",
+                      "La"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "bsc"
+          ]
+        ],
+        [
+          "mul",
+          "ww",
+          [
+            "@m",
+            [
+              "sign",
+              [
+                "sub",
+                "x",
+                "Ha"
+              ]
+            ],
+            [
+              "sign",
+              [
+                "sub",
+                "x",
+                "La"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": [
+        "exp",
+        [
+          "div",
+          "ts",
+          "LotNumB"
+        ]
+      ],
+      "sapma": [
+        "mul",
+        "kc",
+        "Corr"
+      ]
+    },
+    "egitim_hatasi": 0.00939937
+  },
+  {
+    "ad": "rdu_prelec_olcek_kazanma_v1",
+    "aciklama": "Baglamsal olcek-normlu Prelec RDU + deneyimsel kazanma avantaji + sifir-esik isaret tercihi + cok-sonuclu piyango etkisi [lider tablosu 28 Kasim 2026: gizli MSE 0.0096; tohum olarak kullan]",
+    "parametreler": {
+      "g": 0.6584864446218511,
+      "d": 0.7921010366410883,
+      "a": 0.7684843845294657,
+      "bsc": 0.9054999379896341,
+      "w_rdu": 2.5255804668176625,
+      "w_win": 0.5559475217081705,
+      "tau_s": 4.334568235872028,
+      "w_lot": 0.12963839740711164
+    },
+    "fonksiyonlar": {
+      "w": {
+        "argumanlar": [
+          "P"
+        ],
+        "govde": [
+          "exp",
+          [
+            "mul",
+            "d",
+            [
+              "pow",
+              [
+                "log",
+                "P"
+              ],
+              "g"
+            ]
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "a"
+        ]
+      },
+      "mix": {
+        "argumanlar": [
+          "w",
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            "w",
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "wsum",
+      "p",
+      [
+        "sign",
+        "x"
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau_s",
+      "sapma": [
+        "mul",
+        "w_lot",
+        [
+          "sign",
+          "LotShapeB"
+        ]
+      ]
+    },
+    "ek": [
+      "add",
+      [
+        "mul",
+        "w_rdu",
+        [
+          "div",
+          [
+            "sub",
+            [
+              "wsum",
+              [
+                "sub",
+                [
+                  "@w",
+                  "PgeB"
+                ],
+                [
+                  "@w",
+                  "PgtB"
+                ]
+              ],
+              [
+                "@u",
+                "xB"
+              ]
+            ],
+            [
+              "@mix",
+              [
+                "@w",
+                "pHa"
+              ],
+              [
+                "@u",
+                "Ha"
+              ],
+              [
+                "@u",
+                "La"
+              ]
+            ]
+          ],
+          [
+            "pow",
+            [
+              "wsum",
+              [
+                "sub",
+                [
+                  "@w",
+                  "PgeB"
+                ],
+                [
+                  "@w",
+                  "PgtB"
+                ]
+              ],
+              [
+                "@mix",
+                [
+                  "@w",
+                  "pHa"
+                ],
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    "Ha"
+                  ]
+                ],
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    "La"
+                  ]
+                ]
+              ]
+            ],
+            "bsc"
+          ]
+        ]
+      ],
+      [
+        "mul",
+        "w_win",
+        [
+          "wsum",
+          "pB",
+          [
+            "@mix",
+            "pHa",
+            [
+              "sign",
+              [
+                "sub",
+                "xB",
+                "Ha"
+              ]
+            ],
+            [
+              "sign",
+              [
+                "sub",
+                "xB",
+                "La"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "egitim_hatasi": 0.009662
+  },
+  {
+    "ad": "cpt_prelec2_rms_powwin",
+    "aciklama": "Kumulatif Prelec-2 olasilik agirliklandirma + kazanc/kayip guc faydasi + olcek-uyarli ikinci moment normalizasyonu (E[(xB-xA)^2]^rho) + sonuc sayisi log(n) + guc-agirlikli ikili kazanma avantaji. [lider tablosu 28 Kasim 2026: gizli MSE 0.0099; tohum olarak kullan]",
+    "parametreler": {
+      "a": 0.62541,
+      "lam": 0.836902,
+      "dn": -0.786282,
+      "g": 0.67606,
+      "tau": 0.280027,
+      "rho": 0.401813,
+      "kw": 0.451847,
+      "eta": 0.164522,
+      "kn": 0.039712,
+      "bias": -0.045847
+    },
+    "fonksiyonlar": {
+      "w": {
+        "argumanlar": [
+          "P"
+        ],
+        "govde": [
+          "exp",
+          [
+            "mul",
+            "dn",
+            [
+              "pow",
+              [
+                "neg",
+                [
+                  "log",
+                  "P"
+                ]
+              ],
+              "g"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "sub",
+            [
+              "@w",
+              [
+                "ifpos",
+                "x",
+                "Pge",
+                "Ple"
+              ]
+            ],
+            [
+              "@w",
+              [
+                "ifpos",
+                "x",
+                "Pgt",
+                "Plt"
+              ]
+            ]
+          ],
+          [
+            "mul",
+            [
+              "ifpos",
+              "x",
+              1,
+              "lam"
+            ],
+            [
+              "pow",
+              "x",
+              "a"
+            ]
+          ]
+        ],
+        [
+          "pow",
+          [
+            "sub",
+            [
+              "add",
+              [
+                "wsum",
+                "p",
+                [
+                  "mul",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                "wsum",
+                "po",
+                [
+                  "mul",
+                  "xo",
+                  "xo"
+                ]
+              ]
+            ],
+            [
+              "mul",
+              2,
+              [
+                "mul",
+                [
+                  "wsum",
+                  "p",
+                  "x"
+                ],
+                [
+                  "wsum",
+                  "po",
+                  "xo"
+                ]
+              ]
+            ]
+          ],
+          "rho"
+        ]
+      ],
+      [
+        "mul",
+        "kn",
+        [
+          "log",
+          "n"
+        ]
+      ]
+    ],
+    "ek": [
+      "mul",
+      "kw",
+      [
+        "wsum",
+        "pB",
+        [
+          "add",
+          [
+            "mul",
+            "pHa",
+            [
+              "pow",
+              [
+                "sub",
+                "xB",
+                "Ha"
+              ],
+              "eta"
+            ]
+          ],
+          [
+            "mul",
+            [
+              "sub",
+              1,
+              "pHa"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "xB",
+                "La"
+              ],
+              "eta"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau",
+      "sapma": "bias"
+    },
+    "egitim_hatasi": 0.009875
+  },
+  {
+    "ad": "alcheng_cpt_rdu_aspiration_c0_80d_12p",
+    "aciklama": "80-dugum 12-parametre Icsel-Beklenti Referansli (u(v)=(v-c0)^ap, c0~0.233) CPT-RDU-BEAST modeli: sifir-sonuc hayal kirikligini dogrudan fayda referans noktasiyla kodlar, bagimsiz pHa^c2 ve pB^g2 agirliklariyla egitim MSE 0.009017 degerine ulasir.",
+    "yazan": "alchengtang7@gmail.com",
+    "parametreler": {
+      "ap": 0.58095303,
+      "d": 0.81235326,
+      "d2": 0.79579329,
+      "weq": 0.14787833,
+      "bsc": 0.82538876,
+      "c1": 0.9531864,
+      "c2": 0.631671,
+      "g2": 0.74123685,
+      "ww": 0.47405593,
+      "kn": -0.23696835,
+      "tau": 0.85406383,
+      "c0": 0.23338699
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "Q",
+          "pp",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "Q",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "Q",
+                "pp"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          [
+            "sub",
+            "v",
+            "c0"
+          ],
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              3.5
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "g2"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau"
+    },
+    "egitim_hatasi": 0.00901675,
+    "notlar": "egitim.csv N=6882 train_mse=0.00901675 dugum=80 parametre=12 derinlik=9 parity_diff=1.73e-18"
+  },
+  {
+    "ad": "faruki_cpt_rdu_qp_corr_lac_80d_10p",
+    "aciklama": "80-dugum 10-parametre korelasyonlu CPT-RDU-BEAST modeli: tek ifpos Q-p sira yansimasi, serbest c2/ww olceklemesi ve ek kazanma teriminde sign(xB-(La-Corr)) ile secenekler arasi korelasyonu (Corr) pismanlik esigine baglayarak egitim MSE=0.00904467 ve 5-katli CV=0.00906017 saglar.",
+    "yazan": "faruki985310@gmail.com",
+    "parametreler": {
+      "ap": 0.5789776608,
+      "bsc": 0.827277818,
+      "c1": 0.9503952095,
+      "c2": 0.6228874182,
+      "d": 0.805770608,
+      "d2": 0.7892281188,
+      "kn": -0.2529060641,
+      "tau": 0.8540973217,
+      "weq": 0.1547422712,
+      "ww": 0.4940161319
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "Q",
+          "pp",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "Q",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "Q",
+                "pp"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              3.5
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "d2"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              [
+                "sub",
+                "La",
+                "Corr"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau"
+    },
+    "egitim_hatasi": 0.00904467,
+    "notlar": "egitim.csv N=6882 train_mse=0.00904467, 5fold_cv_mse=0.00906017, Corr=La-Corr"
+  },
+  {
+    "ad": "alplab_cpt_powek_c1_d3_80d_12p",
+    "aciklama": "CPT-RDU-QP + c1*pHa^c2 + pB^d3 + surekli isaretli-uslu kazanma buyuklugu (xB-Ha)^es (80d, 12p) | egitim=0.009039, CV5=0.009075+/-0.000319",
+    "parametreler": {
+      "ap": 0.57367034,
+      "bsc": 0.83149262,
+      "c1": 0.9521159,
+      "c2": 0.63330274,
+      "d": 0.81165842,
+      "d2": 0.79490342,
+      "d3": 0.7574399,
+      "kn": -0.24699931,
+      "tau": 0.85946164,
+      "weq": 0.15206755,
+      "ww": 0.44993195,
+      "es": 0.05218761
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "Q",
+          "pp",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "Q",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "Q",
+                "pp"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              3.5
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "d3"
+        ],
+        [
+          "@m",
+          [
+            "pow",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ],
+            "es"
+          ],
+          [
+            "pow",
+            [
+              "sub",
+              "xB",
+              "La"
+            ],
+            "es"
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau"
+    },
+    "egitim_hatasi": 0.00903923
+  },
+  {
+    "ad": "alplab_cpt_powek_c1_tiec2_80d_10p",
+    "aciklama": "Yalin CPT-RDU-QP + c1*pHa^ap + sabit ww=0.5 + pB^d3 + surekli (xB-Ha)^es kazanma buyuklugu (80d, 10p) | egitim=0.009055, CV5=0.009080+/-0.000323",
+    "parametreler": {
+      "ap": 0.57950235,
+      "bsc": 0.8250033,
+      "c1": 0.94225381,
+      "d": 0.80921308,
+      "d2": 0.79187958,
+      "d3": 0.76694065,
+      "kn": -0.24980032,
+      "tau": 0.85787312,
+      "weq": 0.15939133,
+      "es": 0.00577049
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "Q",
+          "pp",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "Q",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "Q",
+                "pp"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "ap"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              3.5
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      0.5,
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "d3"
+        ],
+        [
+          "@m",
+          [
+            "pow",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ],
+            "es"
+          ],
+          [
+            "pow",
+            [
+              "sub",
+              "xB",
+              "La"
+            ],
+            "es"
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau"
+    },
+    "egitim_hatasi": 0.00905469
+  },
+  {
+    "ad": "alplab_cpt_c1_d3_b0_79d_12p",
+    "aciklama": "CPT-RDU-QP + c1*pHa^c2 + pB^d3 + global B-secenegi konum sapmasi b0 (79d, 12p) | egitim=0.009042, CV5=0.009082+/-0.000314",
+    "parametreler": {
+      "ap": 0.57989696,
+      "bsc": 0.827327,
+      "c1": 0.95456012,
+      "c2": 0.64409126,
+      "d": 0.81060608,
+      "d2": 0.79390328,
+      "d3": 0.74244974,
+      "kn": -0.26222336,
+      "tau": 0.85210534,
+      "weq": 0.14738936,
+      "ww": 0.4724054,
+      "b0": -0.01560344
+    },
+    "fonksiyonlar": {
+      "wb": {
+        "argumanlar": [
+          "Q",
+          "pp",
+          "nn"
+        ],
+        "govde": [
+          "add",
+          [
+            "sub",
+            [
+              "pow",
+              "Q",
+              "d"
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "Q",
+                "pp"
+              ],
+              "d2"
+            ]
+          ],
+          [
+            "div",
+            "weq",
+            "nn"
+          ]
+        ]
+      },
+      "u": {
+        "argumanlar": [
+          "v"
+        ],
+        "govde": [
+          "pow",
+          "v",
+          "ap"
+        ]
+      },
+      "m": {
+        "argumanlar": [
+          "a1",
+          "b1"
+        ],
+        "govde": [
+          "add",
+          "b1",
+          [
+            "mul",
+            [
+              "mul",
+              "c1",
+              [
+                "pow",
+                "pHa",
+                "c2"
+              ]
+            ],
+            [
+              "sub",
+              "a1",
+              "b1"
+            ]
+          ]
+        ]
+      }
+    },
+    "deger": [
+      "add",
+      [
+        "div",
+        [
+          "wsum",
+          [
+            "@wb",
+            [
+              "ifpos",
+              "x",
+              "Pge",
+              "Ple"
+            ],
+            "p",
+            "n"
+          ],
+          [
+            "@u",
+            "x"
+          ]
+        ],
+        [
+          "pow",
+          [
+            "wsum",
+            [
+              "@wb",
+              "PgeB",
+              "pB",
+              3.5
+            ],
+            [
+              "@m",
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "Ha"
+                  ]
+                ]
+              ],
+              [
+                "abs",
+                [
+                  "sub",
+                  [
+                    "@u",
+                    "xB"
+                  ],
+                  [
+                    "@u",
+                    "La"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "bsc"
+        ]
+      ],
+      [
+        "div",
+        "kn",
+        "n"
+      ]
+    ],
+    "ek": [
+      "mul",
+      "ww",
+      [
+        "wsum",
+        [
+          "pow",
+          "pB",
+          "d3"
+        ],
+        [
+          "@m",
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "Ha"
+            ]
+          ],
+          [
+            "sign",
+            [
+              "sub",
+              "xB",
+              "La"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": "tau",
+      "sapma": "b0"
+    },
+    "egitim_hatasi": 0.00904249
+  }
+]
