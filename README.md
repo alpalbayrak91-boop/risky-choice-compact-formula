@@ -574,11 +574,14 @@ drafting the text.
 ## 14. Out-of-domain transfer of December 2026 search families to CPC18 calibration and held-out competition test sets
 
 Status: addition of 22 December 2026. Not peer reviewed. Nothing above was changed except a one-sentence cross-reference
-at the end of Section 6 and one entry in References. Numbers in this section come from the standalone pure-stdlib
-evaluator `konu5/is_karar_model_01_cpc18_transfer_20261218.py` (SHA-256 `f97765575c6093846ce61a4a251594475d95d26290938b81263d969009a5e939`)
-and its stored output `konu5/is_karar_model_01_cpc18_transfer_20261222_results.json`
-(SHA-256 `e24b825c735a8ff3f06149b43fc872f933609a4bdc99d124ef29904f2f88e4f5`), cross-checked item by item against the
-numpy expression verifier `karar/yerel_puanla.py` (maximum per-problem probability difference below 2.1e-15).
+at the end of Section 6 and one entry in References. Numbers in this section come from a standalone pure-stdlib
+expression-tree evaluator (archived script SHA-256 `f97765575c6093846ce61a4a251594475d95d26290938b81263d969009a5e939`;
+10-model evaluation output JSON SHA-256 `e24b825c735a8ff3f06149b43fc872f933609a4bdc99d124ef29904f2f88e4f5`; 3-seed
+stress-test JSON SHA-256 `512f532b74f250119ba46ec551833248de36221f3d060678a767debcc05c50b5`), cross-checked item by
+item against an independent NumPy expression evaluator (maximum per-problem probability difference below 2.1e-15).
+Four auxiliary ablation and negative-control checks reported alongside the 10-model table in Sections 14.2 and 14.3
+(inside-utility aspiration shift, unconstrained 78-node backbone, frozen `e_s = 0`, and frozen `b_0 = 0`) were
+evaluated under the identical frozen protocol.
 
 ### 14.1 Question and evaluation protocol
 
@@ -607,14 +610,14 @@ E_{\text{powek}} = w_{\text{win}} \sum_j p_j^{\delta_3} \Big[\, \operatorname{sp
 
 Because all structures and parameters were chosen on choices13k, in-domain 5-fold cross-validation cannot separate a
 transferable behavioural regularity from an artefact of the choices13k problem generator. Each frozen JSON model was
-therefore evaluated without re-fitting on two external CPC18 pure-risk (`Amb = 0`) data sets (`karar/cpc18_menus_20261218.csv`,
-SHA-256 `5ce86a63fbbc7d718fb32aec2c5977bc6851bd1da77879c181a8786a77f3d862`):
+therefore evaluated without re-fitting on two public external CPC18 pure-risk (`Amb = 0`) data sets from Zenodo records
+845873 and 2571510 (combined 228-menu table SHA-256 `5ce86a63fbbc7d718fb32aec2c5977bc6851bd1da77879c181a8786a77f3d862`):
 
 - **CPC18 calibration set (`Zenodo 845873`):** 180 distinct pure-risk menus (165 simple option A, 15 compound-lottery
   option A; 169 with `Corr = 0`, 11 with `Corr != 0`; mean feedback B-rate `0.5051`; median payoff spread `48`).
 - **CPC18 held-out competition test set (`Zenodo 2571510`, `GameID 211..270`):** 48 pure-risk competition test games
   never used in calibration or model design (35 simple option A, 13 compound-lottery option A; 45 with `Corr = 0`,
-  3 with `Corr != 0`; mean feedback B-rate `0.3766`; median payoff spread `65`).
+  3 with `Corr != 0`; mean feedback B-rate `0.3766`; upper-median payoff spread `65`, midpoint median `60.5`).
 
 All expression-tree models evaluate option A's full generated distribution in `V_A` and literal generator scalars
 `(H_A, p_A, L_A)` inside `S` and `E`, as in Section 11.1 (for the 8-parameter baseline fitted on the 6,882 subset,
@@ -653,12 +656,12 @@ stored submission MSE to `< 1e-6`, and the last seven to `<= 4.3e-9`). "Paired d
    reduction `+0.000294`; `2p-5CV` `0.013086` vs `0.013438`), and paired percentile bootstrap 95 % intervals for the mean
    reduction exclude zero across three independent seeds (`2,000` resamples: seed `20261218` `[+0.000016, +0.000602]`,
    seed `20261219` `[+0.000028, +0.000618]`, seed `20261220` `[+0.000026, +0.000591]`; `10,000` resamples: lower bounds
-   `+0.000020` to `+0.000022`, empirical `P(boot mean <= 0) = 0.014-0.018`).
+   `+0.000020` to `+0.000022`, empirical `P(boot mean <= 0) = 0.016-0.018`; `0.014-0.017` at `2,000` resamples).
    However, per-game and non-parametric checks show that **overall superiority over `La-Corr` is statistically
    inconclusive**: `powek_c1_d3` is closer on only **25 of 48 games** (`La-Corr` on 23, 0 ties; exact two-sided binomial
    sign test `p = 0.885`, one-sided `p = 0.443`; median per-game difference `-0.000028`; two-sided Wilcoxon signed-rank
    test `p = 0.107`, `z = 1.61`). The positive mean difference is right-skewed and driven by the three widest-spread
-   games (`GameID 253`, `269`, `251`, spreads `251`, `183`, `173`, contributing `64.7 %` of the total squared-error
+   games (`GameID 253`, `269`, `251`, spreads `251`, `183`, `173`, contributing `64.8 %` (`64.75 %`) of the total squared-error
    reduction; dropping `GameID 253` lowers the mean gap from `+0.000294` to `+0.000203`, and dropping all three lowers it
    to `+0.000110`).
    Sub-slice checks on Test 48 isolate where the term acts: on the 3 correlated games (`Corr != 0`), `La-Corr` wins all
