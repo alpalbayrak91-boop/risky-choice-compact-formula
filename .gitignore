@@ -4,3 +4,5 @@ cache/
 *.csv
 shards/
 out/
+
+!cpc18_transfer/cpc18_menus_20261218.csv
