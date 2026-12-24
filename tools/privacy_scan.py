@@ -64,11 +64,11 @@ EMAIL = re.compile(
 )
 # Not addresses: the macro name in "\csname n@x.y\endcsname" and the user part of "scheme://user:word@host".
 NOT_AN_ADDRESS_AFTER = re.compile(r"(?:\\csname |://[^\s/@\"'<>]{0,80})\Z")
-HOME = re.compile(r"(?:/home/|/Users/|\b[A-Za-z]:(?:\\{1,4}|/)Users(?:\\{1,4}|/))([A-Za-z][A-Za-z0-9._-]*)")
+HOME = re.compile(r"(?:/(?:home|Users)/|\b[A-Za-z]:(?:\\{1,4}|/)Users(?:\\{1,4}|/))([A-Za-z][A-Za-z0-9._-]*)")
 PLAIN_RULES = {
     "key": re.compile(
-        r"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{24,}"
-        r"|glpat-[A-Za-z0-9_-]{20,}|ntn_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{30,}"
+        r"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github[_]pat_[A-Za-z0-9_]{24,}"
+        r"|glpat-[A-Za-z0-9_-]{20,}|ntn[_][A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{30,}"
         r"|(?:AKIA|ASIA)[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{20,}|tskey-[A-Za-z0-9-]{16,}"
         r"|ya29\.[A-Za-z0-9_-]{20,})|-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----"
     ),

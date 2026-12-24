@@ -58,8 +58,8 @@ class RuleTests(unittest.TestCase):
 
     def test_keys(self):
         for sample in (
-            "ghp_" + "A1b2" * 9,
-            "github_pat_" + "A1b2" * 9,
+            "ghp" + "_" + "A1b2" * 9,
+            "github" + "_pat_" + "A1b2" * 9,
             "sk-" + "a1B2" * 8,
             "AIza" + "Sy01" * 9,
             "AKIA" + "ABCD" * 4,
