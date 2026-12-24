@@ -1,7 +1,7 @@
 # Redactions
 
-The files below are cited by SHA-256 in this repository and were edited on 2026-12-24.
-Reason in every case: internal contact details and internal labels removed. No data, result or proof changed.
+Each file below is cited by SHA-256 in this repository and was edited on 2026-12-24.
+Reason in every case: internal contact details, internal labels and machine paths removed. No data, result or proof changed.
 Every citation in the tree now uses the new digest. The original files are archived under their old digests.
 
 | File | Old SHA-256 | New SHA-256 |
