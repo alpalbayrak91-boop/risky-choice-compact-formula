@@ -1,7 +1,7 @@
 {
  "ad": "rdu_d1d2_beast_asympow_uL1_phapowap_pbd2_expinvlot_invn_79d_10p",
  "aciklama": "79-dugum 10-parametre Lider Tablosu #1 esitlik bozucu kompakt model: u(v) olcek katsayisi su logaritmik sicaklik haritasi exp(ts/LotNumB) icine absorbe edilerek (-1 dugum, -1 parametre) ve pHa^c2 ussu kazancli deger ussu ap ile baglanarak (-1 parametre) 80d/12p siniri kirildi.",
- "yazan": "hortazork@gmail.com",
+ "yazan": "AlpLab",
  "parametreler": {
   "an": 0.6401589,
   "ap": 0.5840071,

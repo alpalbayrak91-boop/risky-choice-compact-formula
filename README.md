@@ -576,8 +576,9 @@ drafting the text.
 Status: addition of 22 December 2026. Not peer reviewed. Nothing above was changed except a one-sentence cross-reference
 at the end of Section 6 and one entry in References. Numbers in this section come from a standalone pure-stdlib
 expression-tree evaluator (archived script SHA-256 `f97765575c6093846ce61a4a251594475d95d26290938b81263d969009a5e939`;
-10-model evaluation output JSON SHA-256 `e24b825c735a8ff3f06149b43fc872f933609a4bdc99d124ef29904f2f88e4f5`; 3-seed
-stress-test JSON SHA-256 `512f532b74f250119ba46ec551833248de36221f3d060678a767debcc05c50b5`), cross-checked item by
+10-model evaluation output JSON SHA-256 `483bfa4e82d44bfea423bf70bd2752996f481707874510498ca441a99c7606a1`; 3-seed
+stress-test JSON SHA-256 `4747a8a7b4f83b481cb8aa8c2eda65cd1886cc4f54aa2494344257002afe172b`; earlier digests in
+`docs/REDACTIONS.md`), cross-checked item by
 item against an independent NumPy expression evaluator (maximum per-problem probability difference below 2.1e-15).
 Four auxiliary ablation and negative-control checks reported alongside the 10-model table in Sections 14.2 and 14.3
 (inside-utility aspiration shift, unconstrained 78-node backbone, frozen `e_s = 0`, and frozen `b_0 = 0`) were
@@ -592,7 +593,7 @@ weight `q = c_1 p_A^(c_2)` and probability-weighted regret exponent `p_j^(delta_
 
 1. **Correlated low-outcome regret threshold (`La-Corr`, 18 December 2026):** replaces `L_A` inside the low-branch win
    comparison `sign(x_j - L_A)` by `L_A - Corr`, where `Corr` in `{-1, 0, +1}` is the generator's payoff-correlation
-   flag (`faruki_cpt_rdu_qp_corr_lac_80d_10p`, 10 parameters, 80 nodes).
+   flag (`cpt_rdu_qp_corr_lac_80d_10p`, 10 parameters, 80 nodes).
 2. **Continuous signed-power win magnitude (`powek`, 22 December 2026):** replaces the binary step comparisons
    `sign(x_j - H_A)` and `sign(x_j - L_A)` inside the win term `E` by continuous signed powers
    `spow(x_j - H_A, e_s)` and `spow(x_j - L_A, e_s)` (`alplab_cpt_powek_c1_d3_80d_12p`, 12 parameters, 80 nodes,
@@ -606,7 +607,7 @@ E_{\text{powek}} = w_{\text{win}} \sum_j p_j^{\delta_3} \Big[\, \operatorname{sp
 3. **Global option-B intercept (`b_0`, 22 December 2026):** adds a constant logit bias `b_0 = -0.01560` while keeping
    step `sign` comparisons (`alplab_cpt_c1_d3_b0_79d_12p`, 12 parameters, 79 nodes).
 4. **Inside-utility aspiration shift (`u(v - c_0)`, 22 December 2026):** shifts every outcome by `c_0` around `0.23-0.25`
-   before applying power utility (`faruki_cpt_asp_c1_d3_80d_12p` and `faruki_cpt_asp_c1_tie_80d_10p`).
+   before applying power utility (`cpt_asp_c1_d3_80d_12p` and `cpt_asp_c1_tie_80d_10p`).
 
 Because all structures and parameters were chosen on choices13k, in-domain 5-fold cross-validation cannot separate a
 transferable behavioural regularity from an artefact of the choices13k problem generator. Each frozen JSON model was
@@ -638,15 +639,15 @@ stored submission MSE to `< 1e-6`, and the last seven to `<= 4.3e-9`). "Paired d
 |---|---|---|---|---|---|---|---|
 | `cpt_prelec2_rms_powwin` (`10p` baseline) | 0.009875 | 0.015229 | 0.026053 | 0.013625 | 0.017633 | 0.016390 | -0.001690 [-0.005684, +0.001890] |
 | `rdu_prelec_olcek_kazanma_v1` (`79d, 8p`, search fit, literal A) | 0.009662 | 0.014914 | 0.024305 | 0.012658 | 0.018500 | 0.014493 | -0.002557 [-0.006158, +0.001736] |
-| `faruki_kompakt_asimetri_korelasyon_70d_10p` (`70d, 10p`, 15 Dec) | 0.009399 | 0.014298 | 0.024429 | 0.012223 | 0.017429 | 0.015109 | -0.001486 [-0.003174, -0.000073] |
-| `faruki_blok_ucegrilik_cpt_rdus_80d_11p` (`80d, 11p`, `Block^tb`, 15 Dec) | 0.009200 | 0.014013 | 0.024743 | 0.011691 | 0.016227 | 0.013537 | -0.000284 [-0.001228, +0.000648] |
-| `faruki_aspirasyon_hayalkirikligi_cpt_80d_10p` (`80d, 10p`, 15 Dec) | 0.009112 | 0.013991 | 0.024376 | 0.012123 | 0.016600 | 0.013363 | -0.000657 [-0.001911, +0.000590] |
-| `alcheng_cpt_rdu_aspiration_c0_80d_12p` (`80d, 12p`, 17 Dec) | 0.009017 | 0.013887 | 0.025439 | 0.012031 | 0.016362 | 0.013669 | -0.000419 [-0.001495, +0.000255] |
-| `faruki_cpt_rdu_qp_corr_lac_80d_10p` (`80d, 10p`, **`La-Corr` ref**, 18 Dec) | 0.009045 | 0.013606 | **0.024083** | **0.011669** | 0.015943 | 0.013438 | reference (0) |
+| `kompakt_asimetri_korelasyon_70d_10p` (`70d, 10p`, 15 Dec) | 0.009399 | 0.014298 | 0.024429 | 0.012223 | 0.017429 | 0.015109 | -0.001486 [-0.003174, -0.000073] |
+| `blok_ucegrilik_cpt_rdus_80d_11p` (`80d, 11p`, `Block^tb`, 15 Dec) | 0.009200 | 0.014013 | 0.024743 | 0.011691 | 0.016227 | 0.013537 | -0.000284 [-0.001228, +0.000648] |
+| `aspirasyon_hayalkirikligi_cpt_80d_10p` (`80d, 10p`, 15 Dec) | 0.009112 | 0.013991 | 0.024376 | 0.012123 | 0.016600 | 0.013363 | -0.000657 [-0.001911, +0.000590] |
+| `cpt_rdu_aspiration_c0_80d_12p` (`80d, 12p`, 17 Dec) | 0.009017 | 0.013887 | 0.025439 | 0.012031 | 0.016362 | 0.013669 | -0.000419 [-0.001495, +0.000255] |
+| `cpt_rdu_qp_corr_lac_80d_10p` (`80d, 10p`, **`La-Corr` ref**, 18 Dec) | 0.009045 | 0.013606 | **0.024083** | **0.011669** | 0.015943 | 0.013438 | reference (0) |
 | `alplab_cpt_powek_c1_d3_80d_12p` (`80d, 12p`, `e_s = 0.05219`, 22 Dec) | 0.009039 | 0.013669 | 0.025018 | 0.011753 | **0.015649** | **0.013086** | +0.000294 [+0.000016, +0.000602] |
 | `alplab_cpt_powek_c1_tiec2_80d_10p` (`80d, 10p`, `c_2 = alpha`, `e_s = 0.00577`, 22 Dec) | 0.009055 | **0.013586** | 0.024954 | 0.011730 | 0.015706 | 0.013294 | +0.000237 [-0.000003, +0.000595] |
 | `alplab_cpt_c1_d3_b0_79d_12p` (`79d, 12p`, `b_0 = -0.01560`, 22 Dec) | 0.009042 | 0.013751 | 0.025190 | 0.011886 | 0.015926 | 0.013441 | +0.000017 [-0.000155, +0.000209] |
-| *negative control:* `faruki_cpt_asp_c1_d3_80d_12p` (`80d, 12p`, `u(v - c_0)`, 22 Dec) | *0.009017* | *0.013882* | *0.025431* | *0.012023* | *0.016376* | *0.013687* | *-0.000433 (degrades OOD)* |
+| *negative control:* `cpt_asp_c1_d3_80d_12p` (`80d, 12p`, `u(v - c_0)`, 22 Dec) | *0.009017* | *0.013882* | *0.025431* | *0.012023* | *0.016376* | *0.013687* | *-0.000433 (degrades OOD)* |
 
 ### 14.3 Interpretation and boundary notes (what transfers and what does not)
 
@@ -691,7 +692,7 @@ stored submission MSE to `< 1e-6`, and the last seven to `<= 4.3e-9`). "Paired d
    test games (`0.015706`, 95 % interval `[-0.000003, +0.000595]`; `2p-5CV` `0.013294`). Both confidence intervals
    against `La-Corr` span zero, so the `-0.000020` calibration edge is within sampling noise. Moreover, setting
    `e_s = 0` with all other parameters frozen gives `0.013659` (calibration) and `0.015828` (held-out test) against
-   `0.013645` and `0.015945` for the unconstrained 78-node backbone (`faruki_cpt_rdu_qp_c2free_78d_10p`), indicating
+   `0.013645` and `0.015945` for the unconstrained 78-node backbone (`cpt_rdu_qp_c2free_78d_10p`), indicating
    that roughly half of `tiec2`'s gain comes from parameter regularisation (`c_2 = alpha`, `w_win = 0.5`) and half from
    the small positive exponent `e_s = 0.00577`.
 3. **Option-B intercept `b_0` (`alplab_cpt_c1_d3_b0_79d_12p`) — non-transferring base-rate offset.**
