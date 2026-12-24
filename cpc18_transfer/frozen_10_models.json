@@ -1,6 +1,6 @@
 [
   {
-    "ad": "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p",
+    "ad": "aspirasyon_hayalkirikligi_cpt_80d_10p",
     "aciklama": "Pozitif icsel aspirasyon esigi (u(x-c0)) ile sifir-odeme (0 USD) hayal kirikligini kayip bolgesine kodlayan; isarete duyarli CPT, ust-sira RDU yayilim normalizasyonu ve bilesik-piyango gurultusu (exp(ts/LotNumB)) iceren 80-dugum 10-parametre model.",
     "parametreler": {
       "ap": 0.5990324108,
@@ -201,7 +201,7 @@
     "egitim_hatasi": 0.00911158
   },
   {
-    "ad": "faruki_blok_ucegrilik_cpt_rdus_80d_11p",
+    "ad": "blok_ucegrilik_cpt_rdus_80d_11p",
     "aciklama": "Geri-bildirim blogu guc-yasasi sogumali secim sicakligi (Block^tb) ile odul egriligi (x^ap), neo-additif referans olasilik kapasitesi (c1*pHa^c2) ve deneyimsel kazanma olasiligi egriligini (pB^q) ayristiran; isarete duyarli CPT ve ust-sira RDU yayilim normalizasyonlu 80-dugum 11-parametre model.",
     "parametreler": {
       "ap": 0.5806260721,
@@ -401,7 +401,7 @@
     "egitim_hatasi": 0.00919953
   },
   {
-    "ad": "faruki_kompakt_asimetri_korelasyon_70d_10p",
+    "ad": "kompakt_asimetri_korelasyon_70d_10p",
     "aciklama": "Kazanc ve kayip bolgelerinde farkli marjinal duyarlilik egriligi (ifpos(v,ap,an)), nadir-olay tabanli (pB+cl) kiyaslamali fayda-yayilim normalizasyonu, bilesik-piyango sicakligi ve durum korelasyonu (kc*Corr) sapmasini tek-integral RDU yapisinda birlestiren 70-dugum 10-parametre kompakt model.",
     "parametreler": {
       "ap": 0.5984342552,
@@ -962,9 +962,9 @@
     "egitim_hatasi": 0.009875
   },
   {
-    "ad": "alcheng_cpt_rdu_aspiration_c0_80d_12p",
+    "ad": "cpt_rdu_aspiration_c0_80d_12p",
     "aciklama": "80-dugum 12-parametre Icsel-Beklenti Referansli (u(v)=(v-c0)^ap, c0~0.233) CPT-RDU-BEAST modeli: sifir-sonuc hayal kirikligini dogrudan fayda referans noktasiyla kodlar, bagimsiz pHa^c2 ve pB^g2 agirliklariyla egitim MSE 0.009017 degerine ulasir.",
-    "yazan": "alchengtang7@gmail.com",
+    "yazan": "AlpLab",
     "parametreler": {
       "ap": 0.58095303,
       "d": 0.81235326,
@@ -1165,9 +1165,9 @@
     "notlar": "egitim.csv N=6882 train_mse=0.00901675 dugum=80 parametre=12 derinlik=9 parity_diff=1.73e-18"
   },
   {
-    "ad": "faruki_cpt_rdu_qp_corr_lac_80d_10p",
+    "ad": "cpt_rdu_qp_corr_lac_80d_10p",
     "aciklama": "80-dugum 10-parametre korelasyonlu CPT-RDU-BEAST modeli: tek ifpos Q-p sira yansimasi, serbest c2/ww olceklemesi ve ek kazanma teriminde sign(xB-(La-Corr)) ile secenekler arasi korelasyonu (Corr) pismanlik esigine baglayarak egitim MSE=0.00904467 ve 5-katli CV=0.00906017 saglar.",
-    "yazan": "faruki985310@gmail.com",
+    "yazan": "AlpLab",
     "parametreler": {
       "ap": 0.5789776608,
       "bsc": 0.827277818,

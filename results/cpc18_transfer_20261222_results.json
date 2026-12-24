@@ -2,17 +2,17 @@
   "status": "IS_KARAR_MODEL_01_CPC18_TRANSFER_DEC22_POWEK_VERIFIED_OK",
   "n_models": 10,
   "egitim_6882_exact_parity": {
-    "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+    "aspirasyon_hayalkirikligi_cpt_80d_10p": {
       "computed_mse": 0.00911158,
       "claimed_mse": 0.00911158,
       "abs_diff": 4.1e-09
     },
-    "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+    "blok_ucegrilik_cpt_rdus_80d_11p": {
       "computed_mse": 0.00919953,
       "claimed_mse": 0.00919953,
       "abs_diff": 3e-09
     },
-    "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+    "kompakt_asimetri_korelasyon_70d_10p": {
       "computed_mse": 0.00939937,
       "claimed_mse": 0.00939937,
       "abs_diff": 3.8e-09
@@ -27,12 +27,12 @@
       "claimed_mse": 0.009875,
       "abs_diff": 1.465e-07
     },
-    "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+    "cpt_rdu_aspiration_c0_80d_12p": {
       "computed_mse": 0.00901675,
       "claimed_mse": 0.00901675,
       "abs_diff": 3e-09
     },
-    "faruki_cpt_rdu_qp_corr_lac_80d_10p": {
+    "cpt_rdu_qp_corr_lac_80d_10p": {
       "computed_mse": 0.00904467,
       "claimed_mse": 0.00904467,
       "abs_diff": 3.1e-09
@@ -65,7 +65,7 @@
     "median_payoff_spread": 48.0,
     "const_0.5_fb_mse": 0.07203,
     "models": {
-      "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+      "aspirasyon_hayalkirikligi_cpt_80d_10p": {
         "zero_shot_fb_blocks2to5_mse": 0.013991,
         "zero_shot_block1_nofb_mse": 0.011269,
         "zero_shot_blocks1to5_all_mse": 0.011952,
@@ -81,7 +81,7 @@
         "pearson_r_fb": 0.917886,
         "few_shot_2param_5cv_fb_mse": 0.012123
       },
-      "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+      "blok_ucegrilik_cpt_rdus_80d_11p": {
         "zero_shot_fb_blocks2to5_mse": 0.014013,
         "zero_shot_block1_nofb_mse": 0.013612,
         "zero_shot_blocks1to5_all_mse": 0.012348,
@@ -97,7 +97,7 @@
         "pearson_r_fb": 0.920695,
         "few_shot_2param_5cv_fb_mse": 0.011691
       },
-      "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+      "kompakt_asimetri_korelasyon_70d_10p": {
         "zero_shot_fb_blocks2to5_mse": 0.014298,
         "zero_shot_block1_nofb_mse": 0.012288,
         "zero_shot_blocks1to5_all_mse": 0.012401,
@@ -145,7 +145,7 @@
         "pearson_r_fb": 0.902237,
         "few_shot_2param_5cv_fb_mse": 0.013625
       },
-      "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+      "cpt_rdu_aspiration_c0_80d_12p": {
         "zero_shot_fb_blocks2to5_mse": 0.013887,
         "zero_shot_block1_nofb_mse": 0.011798,
         "zero_shot_blocks1to5_all_mse": 0.011975,
@@ -161,7 +161,7 @@
         "pearson_r_fb": 0.917919,
         "few_shot_2param_5cv_fb_mse": 0.012031
       },
-      "faruki_cpt_rdu_qp_corr_lac_80d_10p": {
+      "cpt_rdu_qp_corr_lac_80d_10p": {
         "zero_shot_fb_blocks2to5_mse": 0.013606,
         "zero_shot_block1_nofb_mse": 0.01193,
         "zero_shot_blocks1to5_all_mse": 0.011776,
@@ -227,7 +227,7 @@
       }
     },
     "paired_bootstrap_vs_8p_baseline": {
-      "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+      "aspirasyon_hayalkirikligi_cpt_80d_10p": {
         "mean_mse_reduction_vs_8p": 0.000923,
         "ci95": [
           -0.000525,
@@ -236,7 +236,7 @@
         "cand_wins": 94,
         "n_menus": 180
       },
-      "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+      "blok_ucegrilik_cpt_rdus_80d_11p": {
         "mean_mse_reduction_vs_8p": 0.000901,
         "ci95": [
           -0.000464,
@@ -245,7 +245,7 @@
         "cand_wins": 98,
         "n_menus": 180
       },
-      "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+      "kompakt_asimetri_korelasyon_70d_10p": {
         "mean_mse_reduction_vs_8p": 0.000616,
         "ci95": [
           -0.000991,
@@ -263,7 +263,7 @@
         "cand_wins": 98,
         "n_menus": 180
       },
-      "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+      "cpt_rdu_aspiration_c0_80d_12p": {
         "mean_mse_reduction_vs_8p": 0.001026,
         "ci95": [
           -0.000442,
@@ -272,7 +272,7 @@
         "cand_wins": 99,
         "n_menus": 180
       },
-      "faruki_cpt_rdu_qp_corr_lac_80d_10p": {
+      "cpt_rdu_qp_corr_lac_80d_10p": {
         "mean_mse_reduction_vs_8p": 0.001308,
         "ci95": [
           -0.000115,
@@ -310,7 +310,7 @@
       }
     },
     "paired_bootstrap_vs_lacorr": {
-      "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+      "aspirasyon_hayalkirikligi_cpt_80d_10p": {
         "mean_mse_reduction_vs_lacorr": -0.000385,
         "ci95": [
           -0.001042,
@@ -319,7 +319,7 @@
         "cand_wins": 77,
         "n_menus": 180
       },
-      "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+      "blok_ucegrilik_cpt_rdus_80d_11p": {
         "mean_mse_reduction_vs_lacorr": -0.000407,
         "ci95": [
           -0.001132,
@@ -328,7 +328,7 @@
         "cand_wins": 87,
         "n_menus": 180
       },
-      "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+      "kompakt_asimetri_korelasyon_70d_10p": {
         "mean_mse_reduction_vs_lacorr": -0.000692,
         "ci95": [
           -0.00147,
@@ -355,7 +355,7 @@
         "cand_wins": 86,
         "n_menus": 180
       },
-      "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+      "cpt_rdu_aspiration_c0_80d_12p": {
         "mean_mse_reduction_vs_lacorr": -0.000282,
         "ci95": [
           -0.000738,
@@ -403,7 +403,7 @@
     "median_payoff_spread": 65.0,
     "const_0.5_fb_mse": 0.063169,
     "models": {
-      "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+      "aspirasyon_hayalkirikligi_cpt_80d_10p": {
         "zero_shot_fb_blocks2to5_mse": 0.0166,
         "zero_shot_block1_nofb_mse": 0.012479,
         "zero_shot_blocks1to5_all_mse": 0.01431,
@@ -419,7 +419,7 @@
         "pearson_r_fb": 0.858465,
         "few_shot_2param_5cv_fb_mse": 0.013363
       },
-      "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+      "blok_ucegrilik_cpt_rdus_80d_11p": {
         "zero_shot_fb_blocks2to5_mse": 0.016227,
         "zero_shot_block1_nofb_mse": 0.0124,
         "zero_shot_blocks1to5_all_mse": 0.013889,
@@ -435,7 +435,7 @@
         "pearson_r_fb": 0.858239,
         "few_shot_2param_5cv_fb_mse": 0.013537
       },
-      "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+      "kompakt_asimetri_korelasyon_70d_10p": {
         "zero_shot_fb_blocks2to5_mse": 0.017429,
         "zero_shot_block1_nofb_mse": 0.012944,
         "zero_shot_blocks1to5_all_mse": 0.015066,
@@ -483,7 +483,7 @@
         "pearson_r_fb": 0.82874,
         "few_shot_2param_5cv_fb_mse": 0.01639
       },
-      "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+      "cpt_rdu_aspiration_c0_80d_12p": {
         "zero_shot_fb_blocks2to5_mse": 0.016362,
         "zero_shot_block1_nofb_mse": 0.011927,
         "zero_shot_blocks1to5_all_mse": 0.014009,
@@ -499,7 +499,7 @@
         "pearson_r_fb": 0.852286,
         "few_shot_2param_5cv_fb_mse": 0.013669
       },
-      "faruki_cpt_rdu_qp_corr_lac_80d_10p": {
+      "cpt_rdu_qp_corr_lac_80d_10p": {
         "zero_shot_fb_blocks2to5_mse": 0.015943,
         "zero_shot_block1_nofb_mse": 0.011844,
         "zero_shot_blocks1to5_all_mse": 0.013657,
@@ -565,7 +565,7 @@
       }
     },
     "paired_bootstrap_vs_8p_baseline": {
-      "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+      "aspirasyon_hayalkirikligi_cpt_80d_10p": {
         "mean_mse_reduction_vs_8p": 0.0019,
         "ci95": [
           -0.002383,
@@ -574,7 +574,7 @@
         "cand_wins": 35,
         "n_menus": 48
       },
-      "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+      "blok_ucegrilik_cpt_rdus_80d_11p": {
         "mean_mse_reduction_vs_8p": 0.002273,
         "ci95": [
           -0.001484,
@@ -583,7 +583,7 @@
         "cand_wins": 33,
         "n_menus": 48
       },
-      "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+      "kompakt_asimetri_korelasyon_70d_10p": {
         "mean_mse_reduction_vs_8p": 0.001071,
         "ci95": [
           -0.00318,
@@ -601,7 +601,7 @@
         "cand_wins": 26,
         "n_menus": 48
       },
-      "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+      "cpt_rdu_aspiration_c0_80d_12p": {
         "mean_mse_reduction_vs_8p": 0.002138,
         "ci95": [
           -0.00246,
@@ -610,7 +610,7 @@
         "cand_wins": 35,
         "n_menus": 48
       },
-      "faruki_cpt_rdu_qp_corr_lac_80d_10p": {
+      "cpt_rdu_qp_corr_lac_80d_10p": {
         "mean_mse_reduction_vs_8p": 0.002557,
         "ci95": [
           -0.00173,
@@ -648,7 +648,7 @@
       }
     },
     "paired_bootstrap_vs_lacorr": {
-      "faruki_aspirasyon_hayalkirikligi_cpt_80d_10p": {
+      "aspirasyon_hayalkirikligi_cpt_80d_10p": {
         "mean_mse_reduction_vs_lacorr": -0.000657,
         "ci95": [
           -0.001911,
@@ -657,7 +657,7 @@
         "cand_wins": 19,
         "n_menus": 48
       },
-      "faruki_blok_ucegrilik_cpt_rdus_80d_11p": {
+      "blok_ucegrilik_cpt_rdus_80d_11p": {
         "mean_mse_reduction_vs_lacorr": -0.000284,
         "ci95": [
           -0.001228,
@@ -666,7 +666,7 @@
         "cand_wins": 26,
         "n_menus": 48
       },
-      "faruki_kompakt_asimetri_korelasyon_70d_10p": {
+      "kompakt_asimetri_korelasyon_70d_10p": {
         "mean_mse_reduction_vs_lacorr": -0.001486,
         "ci95": [
           -0.003174,
@@ -693,7 +693,7 @@
         "cand_wins": 26,
         "n_menus": 48
       },
-      "alcheng_cpt_rdu_aspiration_c0_80d_12p": {
+      "cpt_rdu_aspiration_c0_80d_12p": {
         "mean_mse_reduction_vs_lacorr": -0.000419,
         "ci95": [
           -0.001495,

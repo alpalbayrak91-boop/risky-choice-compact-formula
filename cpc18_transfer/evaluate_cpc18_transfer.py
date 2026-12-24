@@ -6,16 +6,16 @@ expression-tree models on real CPC18 datasets (Zenodo 845873 calibration
 180 pure-risk menus + Zenodo 2571510 held-out test 48 pure-risk games).
 
 Evaluates 10 frozen models (7 Dec 15-18 reference models + 3 Dec 22 powek/b0 models):
-  - 3 Dec 15 frozen models (karar/modeller_faruki985310_20261215.json):
-      1. faruki_aspirasyon_hayalkirikligi_cpt_80d_10p (c0=0.2068, train=0.00911158)
-      2. faruki_blok_ucegrilik_cpt_rdus_80d_11p (Block^tb cooling, train=0.00919953)
-      3. faruki_kompakt_asimetri_korelasyon_70d_10p (70d kc*Corr, train=0.00939937)
+  - 3 Dec 15 frozen models (modeller_20261215.json):
+      1. aspirasyon_hayalkirikligi_cpt_80d_10p (c0=0.2068, train=0.00911158)
+      2. blok_ucegrilik_cpt_rdus_80d_11p (Block^tb cooling, train=0.00919953)
+      3. kompakt_asimetri_korelasyon_70d_10p (70d kc*Corr, train=0.00939937)
   - 4 frozen reference / frontier baselines:
       4. rdu_prelec_olcek_kazanma_v1 (8p published baseline, train=0.009662)
       5. cpt_prelec2_rms_powwin (10p CPT-RMS baseline, train=0.009875)
-      6. alcheng_cpt_rdu_aspiration_c0_80d_12p (12p aspiration frontier, train=0.00901675)
-      7. faruki_cpt_rdu_qp_corr_lac_80d_10p (10p La-Corr OOD reference, train=0.00904467)
-  - 3 Dec 22 powek / b0 frozen models (karar/alpalbayrak91_20261222_models.json):
+      6. cpt_rdu_aspiration_c0_80d_12p (12p aspiration frontier, train=0.00901675)
+      7. cpt_rdu_qp_corr_lac_80d_10p (10p La-Corr OOD reference, train=0.00904467)
+  - 3 Dec 22 powek / b0 frozen models (20261222_models.json):
       8. alplab_cpt_powek_c1_d3_80d_12p (12p (xB-Ha)^es, es=0.052188, train=0.00903923)
       9. alplab_cpt_powek_c1_tiec2_80d_10p (10p tied c2=ap, ww=0.5, es=0.005770, train=0.00905469)
      10. alplab_cpt_c1_d3_b0_79d_12p (12p global B-bias b0=-0.015603, train=0.00904249)
@@ -609,7 +609,7 @@ def eval_suite_on_cpc18(evaluators: dict[str, ExprEval], menus: list[dict[str, A
             k: paired_bootstrap_ci(sq_err_fb[ref_8p], sq_err_fb[k], seed=20261218, diff_key="mean_mse_reduction_vs_8p")
             for k in sq_err_fb if k != ref_8p
         }
-    ref_lac = "faruki_cpt_rdu_qp_corr_lac_80d_10p"
+    ref_lac = "cpt_rdu_qp_corr_lac_80d_10p"
     if ref_lac in sq_err_fb:
         out["paired_bootstrap_vs_lacorr"] = {
             k: paired_bootstrap_ci(sq_err_fb[ref_lac], sq_err_fb[k], seed=20261218, diff_key="mean_mse_reduction_vs_lacorr")
@@ -682,21 +682,21 @@ def main(argv: list[str] | None = None) -> int:
         "cpc18_heldout_test_48_risk_games": res_te,
         "dec22_powek_vs_lacorr_verdict": {
             "alplab_cpt_powek_c1_d3_80d_12p": {
-                "beats_lacorr_cal180_zeroshot": res_cal["models"]["alplab_cpt_powek_c1_d3_80d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_cal["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
-                "beats_lacorr_test48_zeroshot": res_te["models"]["alplab_cpt_powek_c1_d3_80d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_te["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
-                "beats_lacorr_test48_2p5cv": res_te["models"]["alplab_cpt_powek_c1_d3_80d_12p"]["few_shot_2param_5cv_fb_mse"] < res_te["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["few_shot_2param_5cv_fb_mse"],
+                "beats_lacorr_cal180_zeroshot": res_cal["models"]["alplab_cpt_powek_c1_d3_80d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_cal["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
+                "beats_lacorr_test48_zeroshot": res_te["models"]["alplab_cpt_powek_c1_d3_80d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_te["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
+                "beats_lacorr_test48_2p5cv": res_te["models"]["alplab_cpt_powek_c1_d3_80d_12p"]["few_shot_2param_5cv_fb_mse"] < res_te["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["few_shot_2param_5cv_fb_mse"],
                 "verdict": "SPLIT_REGIME_COMPLEMENT: loses Cal180 by +0.000063 (91% from 11 Corr!=0 menus, CI spans 0), sets new HeldOut48 record 0.015649 zero-shot (CI [+0.000016, +0.000602]) and 0.013086 2p-5CV via wide-payoff games",
             },
             "alplab_cpt_powek_c1_tiec2_80d_10p": {
-                "beats_lacorr_cal180_zeroshot": res_cal["models"]["alplab_cpt_powek_c1_tiec2_80d_10p"]["zero_shot_fb_blocks2to5_mse"] < res_cal["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
-                "beats_lacorr_test48_zeroshot": res_te["models"]["alplab_cpt_powek_c1_tiec2_80d_10p"]["zero_shot_fb_blocks2to5_mse"] < res_te["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
-                "beats_lacorr_test48_2p5cv": res_te["models"]["alplab_cpt_powek_c1_tiec2_80d_10p"]["few_shot_2param_5cv_fb_mse"] < res_te["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["few_shot_2param_5cv_fb_mse"],
+                "beats_lacorr_cal180_zeroshot": res_cal["models"]["alplab_cpt_powek_c1_tiec2_80d_10p"]["zero_shot_fb_blocks2to5_mse"] < res_cal["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
+                "beats_lacorr_test48_zeroshot": res_te["models"]["alplab_cpt_powek_c1_tiec2_80d_10p"]["zero_shot_fb_blocks2to5_mse"] < res_te["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
+                "beats_lacorr_test48_2p5cv": res_te["models"]["alplab_cpt_powek_c1_tiec2_80d_10p"]["few_shot_2param_5cv_fb_mse"] < res_te["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["few_shot_2param_5cv_fb_mse"],
                 "verdict": "STATISTICAL_TIE_SLIGHT_POINT_EDGE: lower point MSE on both Cal180 (0.013586 vs 0.013606) and HeldOut48 (0.015706 vs 0.015943), both 95% CIs span 0; Cal180 2p-5CV trails slightly (0.011730 vs 0.011669)",
             },
             "alplab_cpt_c1_d3_b0_79d_12p": {
-                "beats_lacorr_cal180_zeroshot": res_cal["models"]["alplab_cpt_c1_d3_b0_79d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_cal["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
-                "beats_lacorr_test48_zeroshot": res_te["models"]["alplab_cpt_c1_d3_b0_79d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_te["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
-                "beats_lacorr_test48_2p5cv": res_te["models"]["alplab_cpt_c1_d3_b0_79d_12p"]["few_shot_2param_5cv_fb_mse"] < res_te["models"]["faruki_cpt_rdu_qp_corr_lac_80d_10p"]["few_shot_2param_5cv_fb_mse"],
+                "beats_lacorr_cal180_zeroshot": res_cal["models"]["alplab_cpt_c1_d3_b0_79d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_cal["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
+                "beats_lacorr_test48_zeroshot": res_te["models"]["alplab_cpt_c1_d3_b0_79d_12p"]["zero_shot_fb_blocks2to5_mse"] < res_te["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["zero_shot_fb_blocks2to5_mse"],
+                "beats_lacorr_test48_2p5cv": res_te["models"]["alplab_cpt_c1_d3_b0_79d_12p"]["few_shot_2param_5cv_fb_mse"] < res_te["models"]["cpt_rdu_qp_corr_lac_80d_10p"]["few_shot_2param_5cv_fb_mse"],
                 "verdict": "FAILS_BASE_RATE_INTERCEPT_DRIFT: loses Cal180 (0.013751 vs 0.013606), tied on HeldOut48 (0.015926), zero structural effect under 2p-5CV affine recalibration (0.011886 / 0.013441)",
             },
         },
