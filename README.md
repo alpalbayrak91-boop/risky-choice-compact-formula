@@ -390,10 +390,11 @@ the repository owner is responsible for the content.
 ### 11.6 Reproduce and test
 
 ```
-python -m unittest discover -s tests         # accuracy tests, no network
-python reproduce_12p.py --from-log results/choices13k_50splits_8p_vs_12p.jsonl   # summarise stored per-split log (seconds)
-python reproduce_12p.py --splits 3           # quick re-fit check (about 6 minutes)
-python reproduce_12p.py                      # full: 50 splits x 2 models + CPC18 (about one hour, single thread)
+python3 -m pip install numpy scipy           # the only dependencies
+python3 -m unittest discover -s tests         # accuracy tests, no network
+python3 reproduce_12p.py --from-log results/choices13k_50splits_8p_vs_12p.jsonl   # summarise stored per-split log (seconds)
+python3 reproduce_12p.py --splits 3           # quick re-fit check (about 6 minutes)
+python3 reproduce_12p.py                      # full: 50 splits x 2 models + CPC18 (about one hour, single thread)
 ```
 
 Files added: `model12.py` (the formula), `reproduce_12p.py`, `tests/test_model12.py`, `results_12p.json`,
@@ -407,8 +408,8 @@ Status: addition of 2 December 2026. Not peer reviewed. Nothing above was change
 the main experiment; Appendix B reports 8,931 problems). Numbers come from `results_robustness.json`, computed from the
 per-fit records in `results/robustness_all_fits.jsonl` (2,500 fits). The fits were run by this repository's workflow
 `.github/workflows/robustness.yml` (GitHub Actions run 46760872191, started manually, 30 shards of about 83 fits each). The workflow now runs only unit
-tests and a smoke fit on pull requests and the full matrix only on manual dispatch; to repeat the full run, execute `python robustness.py run --nshards 1 --procs N --out shards/all.jsonl`
-locally or on another machine (about 23 core-hours) and then `python robustness.py aggregate --in-dir shards`. `results_robustness.json` was produced by running `python robustness.py aggregate` on the downloaded
+tests and a smoke fit on pull requests and the full matrix only on manual dispatch; to repeat the full run, execute `python3 robustness.py run --nshards 1 --procs N --out shards/all.jsonl`
+locally or on another machine (about 23 core-hours) and then `python3 robustness.py aggregate --in-dir shards`. `results_robustness.json` was produced by running `python3 robustness.py aggregate` on the downloaded
 shard files (the run's own aggregation job used an earlier version of `aggregate_robustness.py` without the convergence
 counts in 12.1). SHA-256: `results_robustness.json` 91f0c06784daad9d083b4f2ae6f264162a0a47d75811e35aec8459af68567dd5; `results/robustness_all_fits.jsonl` 158d3f21d15d88e2ede981e985490d14480f27a2af41364e4c3a4c02d4220ca0.
 
