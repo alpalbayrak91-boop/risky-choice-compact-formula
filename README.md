@@ -737,3 +737,123 @@ The pure-Python evaluator (`cpc18_transfer/evaluate_cpc18_transfer.py`), the 10 
 ```bash
 python3 -O cpc18_transfer/evaluate_cpc18_transfer.py
 ```
+
+## 15. Ultra-compact Pareto frontier, zero-parameter rational rule, and label-swap symmetry audit
+
+Status: addendum draft of 25 December 2026. Not peer reviewed. Nothing in Sections 1-14 was altered. All models in this
+section were searched and fitted solely on the 6,882-problem training subset of choices13k (seed `20261128`, no access
+to the 30 % held-out choices13k split) and evaluated zero-shot on the two external CPC18 pure-risk (`Amb = 0`) data sets
+using the exact Section 14 protocol (`bRate_blocks2to5_fb` primary zero-shot column and 2-parameter affine-logit 5-fold
+CV with seed `20261218`).
+
+### 15.1 Motivation: parsimony frontier below 40 nodes and A/B label-swap invariance
+
+Sections 11-14 focused on 70-80 node, 8-12 parameter formulas reaching `0.0090-0.0097` training MSE. Two structural
+questions remained open at the compact end of the frontier (below `0.0106` training MSE, under 40 expression-tree nodes
+and 6 parameters):
+
+1. **Minimal complexity and parameter count:** How many expression-tree nodes and fitted parameters are actually needed
+   to stay below `0.0106` MSE on the 6,882-problem training set without losing zero-shot out-of-domain accuracy on CPC18?
+2. **Exact option-label symmetry (`P(B | A, B) + P(B | B, A) = 1`):** Many high-accuracy expression trees normalize
+   payoffs by an asymmetric denominator built from option A's generator scalars `(H_A, p_A, L_A)` against option B's
+   outcomes `x_B`. When options A and B are swapped on the 6,882 training problems, those asymmetric denominators produce
+   large label-order violations (`max |P(B | A, B) + P(B | B, A) - 1|` between `0.445` and `0.496`).
+
+### 15.2 Compact formulas (33-40 nodes, 0-3 parameters)
+
+Every model below shares a single three-piece value function with fixed logistic temperature `tau = 1/2`:
+(i) BEAST-like sampling weight `p + c / n`, (ii) power utility `spow(x / S, a)` scaled by a cross-option `L1` spread `S`,
+and (iii) a rival-ceiling sign bonus `c * sign(x - max(x_rival))`.
+
+```math
+V(X \mid Y) = \sum_{i=1}^{n_X} \left(p_i + \frac{c}{n_X}\right)\left[\operatorname{spow}\!\left(\frac{x_i}{S(A,B)},\, a\right) + c \cdot \operatorname{sign}\!\left(x_i - \max_j y_j\right)\right], \qquad P(B) = \sigma\!\left(\frac{V_B - V_A}{1/2}\right)
+```
+
+Three scale choices `S(A, B)` span the frontier:
+
+1. **Mode-anchored scale (`modeA_cdl_33d_2p`, 33 nodes, 2 parameters: `c = 0.091300`, `a = 0.682726`):**
+   `S = E_B[|x_B - mode(A)|] + c * (H_A - L_A)`, where `mode(A) = argmax_p(x_A)`. Freeing the spread weight `d`
+   (`modeA_ddl_33d_3p`, 33 nodes, 3 parameters) lowers training MSE from `0.010572` to `0.010519` (`-0.000053`).
+2. **Zero-fitted-parameter rational discretization (`modeA_dl10_37d_0p`, 37 nodes, 0 parameters; `l1b_exact_40d_0p`, 40 nodes, 0 parameters):**
+   Fixing the three constants to simple rationals `a = 2/3`, `tau = 1/2`, and `c = d = 1/10` removes all free parameters
+   while keeping training MSE at `0.010598` (mode-anchored, 37 nodes) and `0.010387` (exact two-branch `L1` scale, 40 nodes).
+   *Caveat:* these rational constants were discretized from fitted values on the 6,882-problem training subset rather than
+   derived a priori; zero-parameter counts reflect the frozen formula, not zero prior data exposure.
+3. **Exact A/B-symmetric mutual mode scale (`sym_maxmode_36d_2p`, 36 nodes, 2 parameters: `c = 0.089515`, `a = 0.682021`):**
+   `S(A, B) = max(E_A[|x_A - mode(B)|], E_B[|x_B - mode(A)|])`. Because `S(A, B) = S(B, A)` identically,
+   `P(B | A, B) + P(B | B, A) = 1` holds to machine precision (`max` deviation `2.22e-16` across all 6,882 training problems).
+
+### 15.3 Term-by-term refitted ablation (6-step removal from `modeA_ddl_33d_3p`)
+
+Starting from the 33-node, 3-parameter mode-anchored baseline `modeA_ddl_33d_3p` (`0.010519` training MSE on the 6,882
+choices13k training problems), each structural component was removed one at a time and all remaining free parameters were
+refitted on the same 6,882 problems (Nelder-Mead, 3 random restarts, seed `42`; when removing the entire scale denominator
+`S`, a free logistic temperature `tau` was allowed so the unscaled comparison does not confound missing normalization with
+a mismatched fixed temperature):
+
+| removed component | nodes / params | train 6,882 MSE | MSE increase (`Delta MSE`) | refitted parameters |
+|---|---:|---:|---:|---|
+| none (full `modeA_ddl_33d_3p`) | 33 / 3 | 0.010519 | +0.000000 | `c=0.092607, a=0.680086, d=0.052364` |
+| `- d * (H_A - L_A)` spread floor | 27 / 2 | 0.011011 | +0.000492 | `c=0.089899, a=0.676367` |
+| `- c * sign(x - max(x_rival))` rival ceiling | 25 / 3 | 0.011764 | +0.001244 | `c=0.088137, a=0.749185, d=0.056917` |
+| `- c / n` BEAST equal-weight term | 29 / 3 | 0.012784 | +0.002265 | `c=0.105695, a=0.716948, d=0.035535` |
+| `- tau = 0.5` fixed temperature (`tau = 1`) | 32 / 3 | 0.015006 | +0.004487 | `c=0.204576, a=0.608036, d=0.007483` |
+| `- power concavity a` (`a = 1` linear) | 31 / 2 | 0.018072 | +0.007553 | `c=0.015372, d=0.143504` |
+| `- full scale denominator S` (unscaled, free `tau`) | 18 / 3 | 0.018680 | +0.008161 | `c=0.149663, a=0.757245, tau=3.738525` |
+
+The contribution ranking mirrors Section 12.3 on the 12-parameter model: **scale normalization (`+0.008161`) > power
+concavity (`+0.007553`) > logistic sharpness (`+0.004487`) > BEAST `c / n` sampling (`+0.002265`) > rival-ceiling sign
+(`+0.001244`) > option-A spread floor (`+0.000492`)**.
+
+### 15.4 In-domain training, CPC18 zero-shot transfer, and A/B swap invariance
+
+**Metric alignment note (Blocks 2-5 vs Blocks 1-5):** Following Section 14, the primary zero-shot CPC18 columns below use
+feedback blocks 2-5 (`bRate_blocks2to5_fb`). Because block 1 (no feedback) has systematically lower MSE across all models,
+evaluating on all five blocks (`bRate_blocks1to5`) shifts Test 48 MSE downward by roughly `0.0022-0.0025` for every model.
+Both `bRate_blocks2to5_fb` and `bRate_blocks1to5` (plus `bRate_block1`) are therefore shown in separate columns below so
+Section 14 and Section 15 figures remain directly comparable. Parity with Section 14 was verified on
+`rdu_prelec_olcek_kazanma_v1` to 6 decimal places (`Calib 180 Blk 2-5 = 0.014914`, `Test 48 Blk 2-5 = 0.018500`).
+
+| model (`nodes / params`) | train 6,882 MSE | CPC18 Calib 180, Blk 2-5 zero-shot | Calib 180 `2p-5CV` | CPC18 Test 48, Blk 2-5 zero-shot | Test 48 `2p-5CV` | Test 48, Blk 1-5 zero-shot | Test 48, Blk 1 zero-shot | max A/B swap dev (`N=6,882`) |
+|---|---|---|---|---|---|---|---|---|
+| `ev_lojistik` (`4d, 1p` baseline) | 0.026510 | 0.032967 | 0.028868 | 0.032715 | 0.032655 | 0.030999 | 0.031461 | 0.0000 |
+| `cpt_tk92` (`45d, 6p` baseline) | 0.020780 | 0.032384 | 0.031738 | 0.035774 | 0.043788 | 0.032524 | 0.026854 | 0.0000 |
+| `rdu_prelec_olcek_kazanma_v1` (`79d, 8p`, Sec 14 ref) | 0.009662 | 0.014914 | 0.012658 | 0.018500 | 0.014493 | 0.016327 | 0.014966 | 0.4453 |
+| `cpt_rdu_aspiration_c0_80d_12p` (`80d, 12p`, Sec 14 ref) | 0.009017 | 0.013887 | 0.012031 | 0.016362 | 0.013669 | 0.014009 | 0.011927 | 0.4739 |
+| `prior_artik_beast_l1_tavan_36d_2p` (`36d, 2p`, prior short ref) | 0.010360 | 0.015911 | 0.014377 | 0.018353 | 0.016339 | 0.015979 | 0.013809 | 0.4925 |
+| `modeA_ddl_33d_3p` (`33d, 3p`) | 0.010519 | 0.016468 | 0.015286 | 0.018304 | 0.017153 | 0.015923 | 0.013728 | 0.2746 |
+| `modeA_cdl_33d_2p` (`33d, 2p`) | 0.010572 | 0.016188 | 0.014741 | **0.017567** | 0.016042 | **0.015255** | **0.013339** | 0.2911 |
+| `modeA_dl10_35d_1p` (`35d, 1p`, `a=2/3, d=1/10`) | 0.010596 | 0.016610 | 0.015292 | 0.018300 | 0.016823 | 0.015886 | 0.013562 | 0.2945 |
+| `modeA_dl10_37d_0p` (`37d, 0p`, `2/3, 1/2, 1/10`) | 0.010598 | 0.016645 | 0.015367 | 0.018459 | 0.016970 | 0.016036 | 0.013674 | 0.2944 |
+| `sym_maxmode_36d_2p` (`36d, 2p`, exact A/B symmetric) | 0.010446 | 0.016079 | 0.014430 | 0.018821 | 0.016688 | 0.016394 | 0.014014 | **0.0000** |
+| `l1b_exact_38d_1p` (`38d, 1p`, `a=2/3`) | 0.010376 | 0.016328 | 0.014919 | 0.018966 | 0.017091 | 0.016495 | 0.013942 | 0.4929 |
+| `l1b_exact_40d_0p` (`40d, 0p`, `2/3, 1/2, 1/10`) | 0.010387 | 0.016421 | 0.015126 | 0.019452 | 0.017539 | 0.016952 | 0.014278 | 0.4956 |
+
+### 15.5 Interpretation and explicit limits
+
+1. **Zero-shot OOD parsimony (`modeA_cdl_33d_2p` and `modeA_dl10_37d_0p`):** On CPC18 Held-out Test 48 (Blocks 2-5),
+   `modeA_cdl_33d_2p` (33 nodes, 2 parameters) achieves `0.017567` zero-shot MSE (`+0.000786` lower than `prior_36d_2p`,
+   paired bootstrap 95 % CI `[-0.000497, +0.002574]`, 2,000 resamples, seed `20261218`, 22/48 game wins; and `0.000933` lower than the 79-node 8-parameter
+   baseline `0.018500`). The zero-parameter rule `modeA_dl10_37d_0p` reaches `0.018459`, matching the 8-parameter baseline
+   zero-shot. However, on CPC18 Calib 180 (`0.016188-0.016645` vs `0.014914`) and after 2-parameter affine-logit
+   recalibration (`2p-5CV`), the 8-12 parameter models remain substantially more accurate (`0.013086-0.014493` vs
+   `0.016042-0.016970` on Test 48). Thus the compact rules serve as interpretable parsimony benchmarks rather than
+   replacements for the 80-node frontier.
+2. **Label-swap symmetry vs mean Test 48 MSE (`sym_maxmode_36d_2p`):** Restoring exact A/B symmetry (`max` swap deviation
+   `2.22e-16` vs `0.4925` for `prior_36d_2p`) costs only `+0.000086` on choices13k training MSE (`0.010446` vs `0.010360`)
+   and wins **33 of 48** CPC18 Test 48 games against `prior_36d_2p`, yet trails slightly on mean Test 48 MSE (`0.018821`
+   vs `0.018353`, paired bootstrap 95 % CI `[-0.001722, +0.000291]`, 2,000 resamples, seed `20261218`) due to a small number of high-spread outliers.
+3. **What is not yet verified:** The 25 December compact models have not yet been evaluated on the 30 % held-out
+   choices13k test split or under the 50-split refit protocol of Section 12. All claims in this section are therefore
+   scoped strictly to the 6,882-problem choices13k training split (plus 5-fold internal CV within those 6,882 problems)
+   and the frozen zero-shot CPC18 OOD sets above.
+
+### 15.6 Reproducing Section 15 from this repository
+
+The pure-Python evaluator (`short_pareto/evaluate_short_pareto.py`), the 7 frozen compact Pareto models (`short_pareto/compact_pareto_20261225_models.json`), and the 36-node 2-parameter reference (`short_pareto/reference_prior_36d_2p.json`) reproduce the CPC18 zero-shot/2p-5CV benchmarks, 2,000-resample paired bootstrap CIs, and A/B symmetry checks directly from this repository:
+
+```bash
+python3 -O short_pareto/evaluate_short_pareto.py
+```
+
+When a local `choices13k` training split CSV (`N=6,882`, seed `20261128`) is available, pass `--train-csv <path>` (and optionally `--refit-ablation` for live Nelder-Mead refits) to also reproduce the `choices13k` training MSEs, `N=6,882` swap-symmetry check, and 6-step ablation table.
