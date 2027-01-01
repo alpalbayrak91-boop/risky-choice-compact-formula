@@ -1,0 +1,86 @@
+[
+  {
+    "ad": "prior_artik_beast_l1_tavan_36d_2p",
+    "aciklama": "36-node 2-parameter reference BEAST L1-ceiling model used for Section 15 paired-bootstrap comparison.",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "c",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "wsum",
+              "pB",
+              [
+                "add",
+                [
+                  "mul",
+                  "pHa",
+                  [
+                    "abs",
+                    [
+                      "sub",
+                      "xB",
+                      "Ha"
+                    ]
+                  ]
+                ],
+                [
+                  "mul",
+                  [
+                    "sub",
+                    1,
+                    "pHa"
+                  ],
+                  [
+                    "abs",
+                    [
+                      "sub",
+                      "xB",
+                      "La"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "a"
+        ],
+        [
+          "mul",
+          "c",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {
+      "c": 0.090559,
+      "a": 0.682822
+    }
+  }
+]
