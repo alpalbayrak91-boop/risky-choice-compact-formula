@@ -1,0 +1,586 @@
+[
+  {
+    "ad": "modeA_ddl_33d_3p",
+    "aciklama": "33-node 3-parameter compact BEAST rule with modeA denominator and spread floor d*(Ha-La).",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "c",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "add",
+              [
+                "wsum",
+                "pB",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    [
+                      "argmax_al",
+                      "pA",
+                      "xA"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "d",
+                [
+                  "sub",
+                  "Ha",
+                  "La"
+                ]
+              ]
+            ]
+          ],
+          "a"
+        ],
+        [
+          "mul",
+          "c",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {
+      "c": 0.092607,
+      "a": 0.680086,
+      "d": 0.052364
+    },
+    "egitim_hatasi": 0.010519
+  },
+  {
+    "ad": "modeA_cdl_33d_2p",
+    "aciklama": "33-node 2-parameter compact BEAST rule reusing c for the spread floor c*(Ha-La).",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "c",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "add",
+              [
+                "wsum",
+                "pB",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    [
+                      "argmax_al",
+                      "pA",
+                      "xA"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "c",
+                [
+                  "sub",
+                  "Ha",
+                  "La"
+                ]
+              ]
+            ]
+          ],
+          "a"
+        ],
+        [
+          "mul",
+          "c",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {
+      "c": 0.0913,
+      "a": 0.682726
+    },
+    "egitim_hatasi": 0.010572
+  },
+  {
+    "ad": "modeA_dl10_35d_1p",
+    "aciklama": "35-node 1-parameter compact BEAST rule with fixed a=2/3 and d=1/10.",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "c",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "add",
+              [
+                "wsum",
+                "pB",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    [
+                      "argmax_al",
+                      "pA",
+                      "xA"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "div",
+                [
+                  "sub",
+                  "Ha",
+                  "La"
+                ],
+                10
+              ]
+            ]
+          ],
+          [
+            "div",
+            2,
+            3
+          ]
+        ],
+        [
+          "mul",
+          "c",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {
+      "c": 0.098387
+    },
+    "egitim_hatasi": 0.010596
+  },
+  {
+    "ad": "modeA_dl10_37d_0p",
+    "aciklama": "37-node 0-parameter rational compact BEAST rule with fixed rational constants 2/3, 1/2, 1/10.",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          0.5,
+          [
+            "mul",
+            5,
+            "n"
+          ]
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "add",
+              [
+                "wsum",
+                "pB",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xB",
+                    [
+                      "argmax_al",
+                      "pA",
+                      "xA"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "div",
+                [
+                  "sub",
+                  "Ha",
+                  "La"
+                ],
+                10
+              ]
+            ]
+          ],
+          [
+            "div",
+            2,
+            3
+          ]
+        ],
+        [
+          "div",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ],
+          10
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {},
+    "egitim_hatasi": 0.010598
+  },
+  {
+    "ad": "sym_maxmode_36d_2p",
+    "aciklama": "36-node 2-parameter exactly A/B label-swap symmetric BEAST rule with reciprocal max-mode scale.",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "c",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "max",
+              [
+                "wsum",
+                "p",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "x",
+                    [
+                      "argmax_al",
+                      "po",
+                      "xo"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "wsum",
+                "po",
+                [
+                  "abs",
+                  [
+                    "sub",
+                    "xo",
+                    [
+                      "argmax_al",
+                      "p",
+                      "x"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "a"
+        ],
+        [
+          "mul",
+          "c",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {
+      "c": 0.089515,
+      "a": 0.682021
+    },
+    "egitim_hatasi": 0.010446
+  },
+  {
+    "ad": "l1b_exact_38d_1p",
+    "aciklama": "38-node 1-parameter exact L1-ceiling BEAST rule with fixed a=2/3.",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          "c",
+          "n"
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "wsum",
+              "pB",
+              [
+                "add",
+                [
+                  "mul",
+                  "pHa",
+                  [
+                    "abs",
+                    [
+                      "sub",
+                      "xB",
+                      "Ha"
+                    ]
+                  ]
+                ],
+                [
+                  "mul",
+                  [
+                    "sub",
+                    1,
+                    "pHa"
+                  ],
+                  [
+                    "abs",
+                    [
+                      "sub",
+                      "xB",
+                      "La"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "div",
+            2,
+            3
+          ]
+        ],
+        [
+          "mul",
+          "c",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {
+      "c": 0.095496
+    },
+    "egitim_hatasi": 0.010376
+  },
+  {
+    "ad": "l1b_exact_40d_0p",
+    "aciklama": "40-node 0-parameter rational exact L1-ceiling BEAST rule with fixed rational constants 2/3, 1/2, 1/10.",
+    "deger": [
+      "wsum",
+      [
+        "add",
+        "p",
+        [
+          "div",
+          0.5,
+          [
+            "mul",
+            5,
+            "n"
+          ]
+        ]
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "div",
+            "x",
+            [
+              "wsum",
+              "pB",
+              [
+                "add",
+                [
+                  "mul",
+                  "pHa",
+                  [
+                    "abs",
+                    [
+                      "sub",
+                      "xB",
+                      "Ha"
+                    ]
+                  ]
+                ],
+                [
+                  "mul",
+                  [
+                    "sub",
+                    1,
+                    "pHa"
+                  ],
+                  [
+                    "abs",
+                    [
+                      "sub",
+                      "xB",
+                      "La"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "div",
+            2,
+            3
+          ]
+        ],
+        [
+          "div",
+          [
+            "sign",
+            [
+              "sub",
+              "x",
+              [
+                "omax",
+                "xo"
+              ]
+            ]
+          ],
+          10
+        ]
+      ]
+    ],
+    "secim": {
+      "sicaklik": 0.5
+    },
+    "parametreler": {},
+    "egitim_hatasi": 0.010387
+  }
+]
